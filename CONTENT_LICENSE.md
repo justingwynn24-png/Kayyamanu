@@ -1,0 +1,2 @@
+# Content rights
+The project's name, original writing, media, source code and research materials have not yet been assigned an explicit public reuse license. Public visibility does not itself grant permission to reuse copyrighted material. Attribution and permissions for third-party material must be established before publication. Select a code license, a research-text/data license, and media permissions separately with the owner.

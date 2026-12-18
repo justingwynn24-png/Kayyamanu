@@ -1,0 +1,49 @@
+schema_version: 1
+as_of: "2026-12-18"
+project: Kayyamanu
+claims:
+  - id: POV-001
+    title: "Different observers can access different aspects of one event"
+    statement: "A fixed event may present different visible features to observers at different locations."
+    status: analogy
+    assumptions: "Ordinary optical observation, limited sightlines."
+    evidence: "Illustrative street-corner scenario; not a novel physical law."
+    alternative: "All observations may be explained by ordinary geometry and occlusion."
+    next_test: "Use a fixed scene and calibrated viewpoints; compare visible information."
+    falsification: "A claimed missing feature is actually visible under the stated geometry."
+    origin: "Justin Gwynn's four-observer illustration; fifth viewpoint is an editorial extension."
+    ai_disclosure: "AI-assisted explanatory draft."
+    revision: 1
+  - id: MOT-001
+    title: "Nested translating reference frames"
+    statement: "For collinear nonrelativistic translating frames, relative velocities add algebraically."
+    status: established_physics
+    assumptions: "Classical mechanics; common axes; speeds small compared with light."
+    evidence: "Galilean velocity transformations."
+    alternative: "Rotating frames or relativistic speeds require appropriate transformations."
+    next_test: "Change the illustrative speeds and compare coordinate transformations."
+    falsification: "A failure of the stated classical relation under its stated domain requires investigation."
+    ai_disclosure: "AI-assisted interactive teaching example."
+    revision: 1
+  - id: GEAR-001
+    title: "Nested motion and relational measures"
+    statement: "Investigate whether expressing motion through linked, dimensionless ratios can reveal useful structure or testable invariants beyond a chosen local measurement convention."
+    status: conjecture
+    assumptions: "Relationships and measurement conventions must be explicitly defined."
+    evidence: "No new empirical law established by this entry."
+    alternative: "Standard kinematics and dimensionless analysis may account for the proposed relationships."
+    next_test: "Define observables and compare predictions of the proposed representation with standard models on withheld data."
+    falsification: "A specific claimed invariant or prediction fails under its predeclared test conditions."
+    ai_disclosure: "AI-assisted formulation of Justin Gwynn's research question."
+    revision: 1
+  - id: SAT-001
+    title: "The Saturnian thought experiment"
+    statement: "A hypothetical observer living on a Saturnian moon might use a different locally natural calendar and units."
+    status: analogy
+    assumptions: "Counterfactual society; units and conventions do not change physical laws."
+    evidence: "Different local periodic phenomena motivate different conventions."
+    alternative: "Observers can transform between units and coordinate conventions."
+    next_test: "Compare dimensionless ratios and physical predictions under two explicit clocks."
+    falsification: "Any claimed physical difference must survive a consistent conversion of units and frames."
+    ai_disclosure: "AI-assisted thought experiment."
+    revision: 1

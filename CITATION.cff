@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this project, cite the specific version and relevant research entry."
+title: "Kayyamanu: Learning and Questioning Everything"
+authors:
+  - family-names: Gwynn
+    given-names: Justin
+type: software
+version: 0.1.0
+date-released: 2026-12-18
+abstract: "An independent research notebook and educational website exploring perspective, measurement, and nested motion. Initial entries include established mechanics, analogies and open conjectures."
