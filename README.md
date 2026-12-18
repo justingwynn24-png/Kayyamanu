@@ -15,6 +15,7 @@ It is not a declaration that physics is wrong. The purpose is to learn from esta
 - [Reviews](reviews/)
 - [Media](media/)
 - [Changelog](CHANGELOG.md)
+- [Editorial and website coordination](COORDINATION.md)
 
 ## Run or host
 This static site has no backend, accounts, trackers, external runtime dependencies or required build step. Serve the repository root with any static web host. For Netlify, use the included configuration. The three domain names are intended to resolve to one site; redirects and DNS must be set up at the host.
