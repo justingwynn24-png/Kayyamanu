@@ -2,6 +2,7 @@
 
 > **Review-Only Editorial Draft — Not Approved for Production.**
 > Prepared by Hypatia for Justin Gwynn's review, 2026-12-18 (Pacific Time), for [Issue #17](https://github.com/justingwynn24-png/Kayyamanu/issues/17). Companion to [`causal-research-history-bridge.md`](causal-research-history-bridge.md).
+> **Revision 2 — 2026-12-18 (Pacific Time):** incorporates Justin's founder correction on #17 ([comment](https://github.com/justingwynn24-png/Kayyamanu/issues/17#issuecomment-7859024410)) and the archive-recovery note ([comment](https://github.com/justingwynn24-png/Kayyamanu/issues/17#issuecomment-7859042257)). NR-17-07 is updated from the earlier single-explosion wording to the corrected multi-source framing, and NR-17-09 and NR-17-10 are added. Archival dates are marked **pending verification**. All other entries are unchanged.
 > Purpose: show the documented mistakes, failed candidate expressions, and open tests as part of the research history. No original manuscript, failed experiment, unstated date, or gravity mechanism is reconstructed. No merge or deploy without Justin's approval.
 
 ## How to read this register
@@ -28,7 +29,9 @@ Issue #17 asks that each relevant hypothesis show: original question, original e
 | NR-17-04 · March 22 (year not stated) | viXra submission *"Reframing Planck's Constant as a Function of Momentum"* | Missing record | Not stated | #17 |
 | NR-17-05 · March 30 (year not stated) | Wien's law / pressure / thermodynamics inquiry, attempts to remove time | Missing record; not yet tested as recovered | Not stated | #17 |
 | NR-17-06 · July 24 (year not stated) | Proposed replacement of `Δt` | Mathematical inconsistency: time retained through `h` and the derivative | Not stated in #17 | #17 |
-| NR-17-07 · undated in sources | Compression / explosion analogy; converging momentum exchange | Not yet tested (open question) | No | #17, #5, #13 |
+| NR-17-07 · archival dates pending verification | Multi-source expanding blast fronts, convergence, compression (corrected framing; not one single explosion) | Not yet tested (open question / historical hypothesis) | No | #17, #4, #5, #13 |
+| NR-17-09 · June 22, 2025 (archival date pending verification) | NHM draft: gravity identified as compression; numerical modeling of spherical wave convergence proposed | Missing record (historical conjecture) | Not stated | #17, #13 |
+| NR-17-10 · undated | Substrate questions; simulation-theory exploration of a field of ones and zeroes | Missing record (historical hypothesis) | Not stated | #17, #13 |
 | NR-17-08 · `h = pλ` (de Broglie) | Removing an explicit `t` symbol via `h = pλ` | Valid identity; does not remove time dimensionally | No | #17 |
 | NR-09-01 · 2025-07-22 01:37 UTC | Atomic-mass / golden-ratio claim ≈ 1.6179 | Tested failure (arithmetic); retracted | **Yes — prior AI-supported claim, per #9** | #9 |
 | NR-09-02 · 2025-03-08 / 2025-03-09 UTC | NBRAI novelty / premise | Unsupported premise (prior-art correction) | **Yes — assistant overclaim, per #9** | #9 |
@@ -105,7 +108,7 @@ Issue #17 asks that each relevant hypothesis show: original question, original e
 - **Evidence class:** Missing record.
 - **Status & Revision:** #17 later records the July 24 identification (NR-17-06).
 - **Cross-Links:** #17; #13 (later momentum/compression investigation).
-- **Missing Historical Artifacts:** Inquiry record, equations, computations — `historical record unavailable / pending verified primary source`. The pressure/thermodynamics inquiry must not be read as a definition of the later compression/explosion analogy without a source.
+- **Missing Historical Artifacts:** Inquiry record, equations, computations — `historical record unavailable / pending verified primary source`. The pressure/thermodynamics inquiry must not be read as a definition of the later multi-source converging blast-front / compression framing without a source.
 
 ## NR-17-06 · July 24 — time-reparameterization issue
 
@@ -127,18 +130,46 @@ Issue #17 asks that each relevant hypothesis show: original question, original e
 - **Cross-Links:** #17; NR-17-08.
 - **Missing Historical Artifacts:** July 24 record and the proposed `Δt` replacement — `historical record unavailable / pending verified primary source`.
 
-## NR-17-07 · Compression / explosion analogy — open research question
+## NR-17-07 · Multi-source expanding blast fronts and convergence — open research question
 
-- **Entry ID & Date:** NR-17-07 · date of the question not stated in #17, #9 or #5.
-- **Claim / Attempted Form:** Founder analogy / question: whether gravity might be like compression in an explosion. Open research question as worded in #17: "can converging momentum exchange produce the apparent inward acceleration attributed to gravity?"
-- **Status label:** **Open founder question / analogy, not a validated gravity mechanism.** No inward or outward mechanism is assumed.
+- **Entry ID & Date:** NR-17-07 · archival dates pending verification. The #17 archive-recovery note reports March 15, 2025 03:02:42 UTC, March 19, 2025 21:39:09 and 21:48:29 UTC, and June 22, 2025 (UTC).
+- **Earlier wording (superseded):** Revision 1 recorded the founder analogy as "whether gravity might be like compression in an explosion", following the original #17 text. Justin's founder correction on #17 replaces the single-explosion analogy.
+- **Claim / Attempted Form (corrected founder framing):** A *group of outward-expanding blast-wave fronts from multiple sources (suns/stars), meeting/converging between sources*. Per the correction, "It is the geometry of interacting fronts that Justin used to visualize a possible gravity-as-compression mechanism, not a single explosion contracting toward its origin." **Not one single explosion.** Open research question as worded in #17: "can converging momentum exchange produce the apparent inward acceleration attributed to gravity?"
+- **Recovered historical conjectures (as reported in the #17 archive note; archival dates pending verification):**
+  - March 15, 2025 03:02:42 UTC — founder asked whether multiple explosions cause competing momentum waves.
+  - March 19, 2025 21:39:09 UTC — described stars as numerous nearly simultaneous explosions and spherical waves.
+  - March 19, 2025 21:48:29 UTC — described proposed increasing interaction/pressure from convergence and called it spatial pistons.
+  - The archive note states: "These are historical conjectures, not empirical demonstrations."
+- **Status label:** **Open founder question / analogy, not a validated gravity mechanism.** Historical hypothesis, not proven physics. A schematic of interacting fronts is not a derived force law.
 - **Falsifiability / Test Criteria (from #17):** A discriminating test needs a quantitative prediction that differs from established gravity (for example direction, distance scaling, shielding, or energy/momentum balance of a specified mechanism). The candidate law, control, and measurable residual must be stated **before** data fitting. No isotropic pressure model, exact source, or force law is assumed without the founder's actual definitions.
 - **Independent baseline:** Established gravity, including GR. #17: existing GR recoil or wave momentum does not independently confirm the proposed cause of gravity.
 - **Actual Result:** None. No candidate law or test is recorded in the sources used here.
 - **Evidence class:** Not yet tested.
-- **Status & Revision:** Open.
-- **Cross-Links:** #17, #5 (bridge to momentum), #13 (momentum-first chapter and Science Scan).
-- **Missing Historical Artifacts:** Dated statement of the question; founder's definitions — `historical record unavailable / pending verified primary source`.
+- **Status & Revision:** Open. Revision 2 (2026-12-18 PT): framing corrected per Justin's founder correction on #17; earlier single-explosion wording superseded.
+- **Cross-Links:** #17, #4, #5 (bridge to momentum), #13 (momentum-first chapter and Science Scan).
+- **Missing Historical Artifacts:** Primary passages behind the archival dates — reported in the #17 archive note, **archival dates pending verification**, not independently inspected. Founder's definitions (candidate law, sources, force law if any) — `historical record unavailable / pending verified primary source`.
+
+## NR-17-09 · June 22, 2025 — NHM draft: gravity identified as compression
+
+- **Entry ID & Date:** NR-17-09 · June 22, 2025 (**archival date pending verification**), as reported in the #17 archive-recovery note.
+- **Claim / Attempted Form:** The #17 archive note reports that a June 22, 2025 NHM draft "identified gravity as compression and proposed numerical modeling of spherical wave convergence." The draft's text is not reproduced here.
+- **Falsifiability / Test Criteria:** As for NR-17-07 (#17): a discriminating test needs a quantitative prediction that differs from established gravity, with the candidate law, control, and measurable residual stated before data fitting. Any numerical model would need its stated equations, inputs and outputs recovered first.
+- **Actual Result:** No modeling result is reported in the sources used here.
+- **Evidence class:** Missing record. Historical conjecture, not an empirical demonstration.
+- **Status & Revision:** Historical hypothesis, not proven physics.
+- **Cross-Links:** #17, #13.
+- **Missing Historical Artifacts:** NHM draft text, proposed model, any computations — `historical record unavailable / pending verified primary source`. The manuscript stays offline.
+
+## NR-17-10 · Substrate questions and simulation-theory exploration of a field of ones and zeroes
+
+- **Entry ID & Date:** NR-17-10 · undated in the sources used here.
+- **Claim / Attempted Form:** Founder correction (#17): this conceptual branch "led, in his account, to Compression Theory, substrate questions, and simulation-theory exploration of a field of ones and zeroes."
+- **Falsifiability / Test Criteria:** Not yet formulated in the sources used here. The correction requires distinguishing "a binary simulation representation from a claim about physical reality."
+- **Actual Result:** None reported.
+- **Evidence class:** Missing record. Historical hypothesis, not proven physics.
+- **Status & Revision:** Open historical hypothesis. A binary representation is not treated as a claim about physical reality.
+- **Cross-Links:** #17, #13.
+- **Missing Historical Artifacts:** "The exact original binary-field/substrate passage remains to be recovered" (#17 archive note) — `historical record unavailable / pending verified primary source`. Compression Theory records — `historical record unavailable / pending verified primary source`.
 
 ## NR-17-08 · `h = pλ` — valid identity that does not remove time dimensionally
 
