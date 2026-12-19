@@ -480,3 +480,8 @@ button.secondary:hover { background: #223447; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Back-navigation links to main Kayyamanu site */
+.proto-nav { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 13px; }
+.proto-nav a { color: var(--muted, #b8c2d0); text-decoration: none; border-bottom: 1px solid transparent; }
+.proto-nav a:hover, .proto-nav a:focus-visible { color: var(--gold, #e2b970); border-bottom-color: currentColor; outline: none; }
