@@ -41,6 +41,10 @@ The chronology below is quoted or closely paraphrased from Issue #17. Issue #17 
 | March 23–24 (2025 per #5) | Momentum-first / wave-convergence phase. | #5 records the same dates for momentum-first physics and gravity/wave-convergence research, discussed as conjectures. |
 | March 30 (year not stated in #17) | Inquiry into Wien's law and pressure/thermodynamics, including attempts to remove time. | See NR-17-05. |
 | July 24 (year not stated in #17) | Founder explicitly identified that a proposed replacement of `Δt` still retained time through `h` and the derivative. A reparameterization is not physical elimination of time. | See NR-17-06. |
+| March 22 (year not stated in #17) | Archived correspondence identifies a viXra submission titled *"Reframing Planck's Constant as a Function of Momentum"*; public acceptance/publication and complete manuscript not independently verified yet. | Manuscript: `historical record unavailable / pending verified primary source`. |
+| March 23–24 (2025 per #5) | Momentum-first / wave-convergence phase. | #5 records the same dates for momentum-first physics and gravity/wave-convergence research, discussed as conjectures. |
+| March 30 (year not stated in #17) | Inquiry into Wien's law and pressure/thermodynamics, including attempts to remove time. | See NR-17-04. |
+| July 24 (year not stated in #17) | Founder explicitly identified that a proposed replacement of `Δt` still retained time through `h` and the derivative. A reparameterization is not physical elimination of time. | See NR-17-05. |
 | Later | Revisions and failed planetary fit (see #5), other correction cases (#9), and current momentum/compression investigation (#13). | Summary pointers only; #5 and #9 records are not altered here. |
 
 Where #17 does not state a year, none is supplied here.
