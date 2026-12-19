@@ -11,6 +11,14 @@
 
 This document proposes a sustainable, low-cost storage and human-moderation architecture for **The Fifth Corner** — the Kayyamanu Community Research section (`community.html`) compatible with the existing **GitHub + Netlify** stack.
 
+### Founder purpose (Issue #11 correction, recorded 2026-12-18 Pacific)
+
+- Recorded founder direction: “Justin describes Kayyamanu as a social research community for physics—an open place to share an idea, discover existing work, challenge it, collaborate, and develop it before it is a publication-ready paper.” ([Issue #11 comment](https://github.com/justingwynn24-png/Kayyamanu/issues/11#issuecomment-7859034693))
+- “No one must wait for formal validation to post an idea here, but posting is not validation.” Moderation before public display is an abuse/safety/format check and attribution step; it is **not** scientific validation. Published community entries must keep community feedback, preprints, peer-reviewed evidence, and confirmed results distinct.
+- Purpose of The Fifth Corner: **prior art, challenges, negative results, collaboration, and attribution**. Related/duplicate suggestions are an invitation to collaborate, not a gatekeeping rejection; contributors are attributed and version history is retained.
+- Motivation includes Justin's personal experience of barriers to submitting to arXiv/academic venues and attempts to publish. Do not describe this as a ban, a formal rejection, or a universal arXiv policy. Recovered history dates (reported 2025-03-21, 2025-03-22, 2025-06-22, UTC) are **archival dates pending verification**.
+- The founder direction asks for the invitation to be visible on the homepage **and** The Fifth Corner. This draft PR shows it only on `community.html`; homepage placement (`index.html` / `home.html`) is deferred because editing existing pages could conflict with other open review PRs and needs Justin's decision.
+
 Hard constraints:
 - **Zero new paid services** in Phase 1 (stay strictly within existing included GitHub and Netlify free/included tiers).
 - **No auto-publication before human review.** Unmoderated visitor input must never write directly to `main` or render publicly.

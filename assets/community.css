@@ -81,3 +81,9 @@
   .cr-card,.cr-search-box,.cr-topic-header,.cr-perspective-card,.cr-preview-box{padding:16px}
   .cr-perspectives-grid{grid-template-columns:1fr}
 }
+
+/* Founder purpose block (Issue #11 correction) */
+.cr-founder-quote{margin:0;padding:14px 18px;border-left:3px solid var(--gold);background:#0d1620;border-radius:0 4px 4px 0}
+.cr-founder-quote p{color:#e6e2d8;font-family:var(--serif);font-size:18px;line-height:1.5;margin-bottom:10px}
+.cr-founder-quote footer a{color:var(--gold);text-decoration:underline}
+.cr-invite-line{margin:18px 0 0;color:#dfe5eb;font-size:15px}
