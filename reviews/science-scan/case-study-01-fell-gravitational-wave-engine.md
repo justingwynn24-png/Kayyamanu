@@ -9,6 +9,7 @@
 | **Tracks** | Refs #13 |
 | **Placement** | Belongs to the future momentum-first chapter, **after** Gear Theory and the actual contested planetary evidence audit (#5). See `reviews/science-scan/editorial-outline.md` §2. |
 | **Evidence label** | **Research connection / comparison — NOT validation.** |
+| **Revision** | 2026-12-18 (Pacific Time): founder correction on the origin framing added (§ "Founder correction — origin framing"); see revision log at the end. |
 
 ---
 
@@ -85,6 +86,22 @@ Only public, already-recorded statements are used here. Hypatia has not opened p
 | Follow-up "three-orbiting-pairs" and "black-hole momentum convergence" analyses | Named in #13 as follow-up work, to be shown only as approved, source-checked excerpts after review. | **`unavailable / pending verified primary source`** — not used in this draft. |
 | Planetary relation under audit (#5) | Reported fit N = 2431.01 × (orbital distance)^1.0082; reconstructed check fails badly for Mercury, Venus, Earth and Mars and is closest for Saturn. | Review-only audit; original April inputs missing. |
 
+### Founder correction — origin framing (added 2026-12-18 PT)
+
+Source: [#13 founder correction comment](https://github.com/justingwynn24-png/Kayyamanu/issues/13#issuecomment-7859024604) (posted 2026-12-18, 6:10 PM PT; the same text is recorded on [#17](https://github.com/justingwynn24-png/Kayyamanu/issues/17#issuecomment-7859024410)). Quoted verbatim:
+
+> **Founder correction — 2026-12-18 (Pacific)**: Replace the single-explosion analogy in the origin story with a *group of outward-expanding blast-wave fronts from multiple sources (suns/stars), meeting/converging between sources*. It is the geometry of interacting fronts that Justin used to visualize a possible gravity-as-compression mechanism, not a single explosion contracting toward its origin. This conceptual branch led, in his account, to Compression Theory, substrate questions, and simulation-theory exploration of a field of ones and zeroes. Keep these as historical hypotheses, not proven physics; distinguish a schematic of interacting fronts from a derived force law, and a binary simulation representation from a claim about physical reality. Design the graphic with several outward arrows and a clearly labeled convergence region. Preserve the prior failed Planck/time-removal attempts and their corrections. Cross-reference #4, #13, #17. Original dates and primary passages still need verification.
+
+**How this draft applies the correction:**
+
+- **Corrected framing, in founder language:** a *group of outward-expanding blast-wave fronts from multiple sources (suns/stars), meeting/converging between sources* — **not one single explosion**, and "not a single explosion contracting toward its origin." This draft contained no single-explosion wording before this revision; the correction is recorded here so that later edits and any graphic do not introduce it.
+- **Conceptual branch, as Justin describes it:** interacting fronts → Compression Theory → substrate questions → simulation-theory exploration of "a field of ones and zeroes." These are kept as **historical hypotheses**.
+- **Status label:** **open founder question / analogy — not validated physics and not a validated gravity mechanism.** A schematic of interacting fronts is not a derived force law, and a binary (ones-and-zeroes) simulation representation is not a claim about physical reality.
+- **Graphic note (for later design, not produced here):** several outward arrows from multiple sources, with a clearly labeled convergence region between sources.
+- **Prior failed attempts preserved:** the earlier failed Planck-constant and time-removal attempts and their corrections stay on record (tracked in #17); this correction does not replace or soften them.
+- **Archival dates:** the original dates and primary passages of this framing are **archival dates pending verification** ("Original dates and primary passages still need verification").
+- **Relation to this case study:** the correction concerns the origin-story framing of Justin's gravity-as-compression question. Fell's preprint (arXiv:2612.13617v1) is about thrust from asymmetric gravitational-wave **emission**; nothing verified in it addresses blast-wave fronts, compression, a substrate, or a simulation field. The correction does not change the evidence label below.
+
 Because the original momentum-first and wave-convergence records are not verified here, the comparison below is limited to the **question** as publicly described in #5 and #13. It must be revisited when Justin approves specific source excerpts.
 
 ### Similarities and differences
@@ -92,7 +109,7 @@ Because the original momentum-first and wave-convergence records are not verifie
 | Similarities (shared topic, vocabulary, or question) | Differences (physics, mathematics, evidence, scope) |
 |---|---|
 | **Momentum is central.** Justin's earlier work includes "momentum-first physics" as a conjecture (#5, March 2025). Fell's paper is built on gravitational waves carrying linear momentum and the source recoiling. | **Different question.** Fell asks whether a source can emit gravitational waves asymmetrically to produce steady thrust, and how efficiently. Justin's recorded question asks whether momentum bears on gravity, planetary spin/orbit relations, and apparent attraction. Fell does not address the cause of gravitational attraction. |
-| **Waves and gravity.** Justin's earlier conjectures include "gravity/wave-convergence" (#5). Fell's mechanism is gravitational-wave emission. | **"Emission / recoil" vs. "convergence".** In Fell, momentum leaves the source with the outgoing radiation, and the source recoils opposite to the net flux. A "convergence" picture would concern momentum arriving toward a body. These are different directions and different claims; the preprint does not analyse convergent momentum transfer. |
+| **Waves and gravity.** Justin's earlier conjectures include "gravity/wave-convergence" (#5). Fell's mechanism is gravitational-wave emission. | **"Emission / recoil" vs. "convergence".** In Fell, momentum leaves the source with the outgoing radiation, and the source recoils opposite to the net flux. Justin's corrected origin framing is a *group of outward-expanding blast-wave fronts from multiple sources (suns/stars), meeting/converging between sources* (see the founder correction above) — an open founder question / analogy, not validated physics. Fell's outward emission with source recoil and Justin's fronts meeting between sources are different pictures and different claims; the preprint does not analyse convergent momentum transfer. |
 | **Orbiting pairs.** Justin's follow-up work reportedly includes a "three-orbiting-pairs" analysis (#13; content unavailable). Fell's second engine stacks phase-locked orbiting pairs. | **Different role of the pairs.** Fell's stacked pairs are phased radiators of gravitational waves; interference between them creates directional emission. Nothing verified here shows Justin's pairs analysis uses the same setup, purpose, or equations. Any resemblance is **pending verified primary source**. |
 | **Black-hole recoil.** Justin's follow-up reportedly includes a "black-hole momentum convergence" analysis (#13; content unavailable). Fell starts from black-hole merger superkicks. | **Framework.** Fell works inside general relativity with standard gravitational-wave momentum flux. Whether Justin's analysis stays within GR or proposes an alternative is not established by any verified public record used here. |
 | **Rotation and orbits.** Gear Theory and the planetary audit concern axial rotation and orbital motion. Fell's engine 1 uses orbital motion plus sphere spins. | **Different quantities.** The audit tracks ATo, solar-cycle counts, size and solar distance of planets. Fell tracks radiated power, linear momentum flux, recoil force and thrust-to-power efficiency of engineered sources. No equation in the verified preprint involves planetary spin/orbit ratios. |
@@ -103,6 +120,7 @@ Because the original momentum-first and wave-convergence records are not verifie
 - When the original March 2025 momentum-first records are available and approved, what exactly did "momentum-first" and "wave convergence" mean there? Which momentum — linear momentum flux, recoil, orbital or spin angular momentum?
 - Does the follow-up pairs analysis concern directional emission, mutual forces, or something else? Compare only from approved excerpts.
 - How does standard GR account for the momentum carried by gravitational waves in each case, before any alternative is considered?
+- In Justin's corrected framing, the convergence region lies **between** multiple sources where outward-expanding fronts meet. How, if at all, does that relate to the "wave convergence" wording reported for March 23–24, 2025 in #5? Original passages are archival dates pending verification.
 - Which published work **disagrees** with or limits Fell's proposal (e.g., structural, power, or theoretical constraints)? Not yet searched; no scan has been run.
 
 ## Stage 4 — Evidence label and non-validation boundary
@@ -127,6 +145,7 @@ No AI agreement is counted as evidence.
 - arXiv PDF v1: https://arxiv.org/pdf/2612.13617v1 (abstract, §2.4, §2.9.2, Conclusion)
 - ScienceAlert article (URL above; HTTP 200, 2026-12-18 PT)
 - Issue #13 and Issue #5 text; `reviews/planetary-gravity-momentum-audit-outline.md` on `main` @ `7fcec709`
+- Founder correction comments on #13 (issuecomment-7859024604) and #17 (issuecomment-7859024410), read 2026-12-18 PT
 
 ## Missing records flagged
 
@@ -134,5 +153,13 @@ No AI agreement is counted as evidence.
 - Follow-up "three-orbiting-pairs" analysis: **unavailable / pending verified primary source**.
 - Follow-up "black-hole momentum convergence" analysis: **unavailable / pending verified primary source**.
 - April 2025 original fit inputs for the planetary relation: missing, as recorded in #5.
+- Original dates and primary passages of the multi-source blast-front / convergence / Compression Theory / substrate / simulation-field framing: **archival dates pending verification**.
+
+## Revision log
+
+| Date (PT) | Change |
+|---|---|
+| 2026-12-18 | Initial review-only draft. |
+| 2026-12-18 | Added the founder correction on the origin framing (multi-source outward-expanding blast-wave fronts meeting/converging between sources; not one single explosion), labeled as an open founder question / analogy; revised the "convergence" comparison row to use the corrected framing; added a follow-up question and a missing-record flag. |
 
 — Hypatia

@@ -10,6 +10,7 @@
 | **Sequence context** | Refs #4 (Corner 1 → Gear Theory storyboard), #5 (contested planetary evidence audit), #11 (The Fifth Corner community — distinct) |
 | **Base** | `main` @ `7fcec709` |
 | **Companion draft** | `reviews/science-scan/case-study-01-fell-gravitational-wave-engine.md` |
+| **Revision** | 2026-12-18 (Pacific Time): added §2a founder correction on the origin framing and the #17 causal research-history bridge placement. |
 
 ---
 
@@ -39,6 +40,24 @@ Consequences for editing:
 - The section is not used to jump to a conclusion about the founder's hypothesis.
 - Case study 01 may be prepared now as a review-only draft, but its public placement waits for the sequence above and for Justin's approval.
 - Cross-links from the Science Scan to the planetary audit must carry that audit's current status (review-only; failures shown alongside matches).
+
+### 2a. Causal research-history bridge (#17) and founder correction on the origin framing
+
+The causal research-history bridge tracked in #17 — Justin's early Planck-constant / time-removal attempts, their failures and corrections, and the question of whether gravity is compression — comes **before** the momentum-first chapter and this Science Scan (#13). It is drafted separately (PR #19) and is not duplicated here.
+
+Founder correction recorded on #13 and #17. Source: [#13 founder correction comment](https://github.com/justingwynn24-png/Kayyamanu/issues/13#issuecomment-7859024604) (posted 2026-12-18, 6:10 PM PT; the same text is recorded on [#17](https://github.com/justingwynn24-png/Kayyamanu/issues/17#issuecomment-7859024410)). Quoted verbatim:
+
+> **Founder correction — 2026-12-18 (Pacific)**: Replace the single-explosion analogy in the origin story with a *group of outward-expanding blast-wave fronts from multiple sources (suns/stars), meeting/converging between sources*. It is the geometry of interacting fronts that Justin used to visualize a possible gravity-as-compression mechanism, not a single explosion contracting toward its origin. This conceptual branch led, in his account, to Compression Theory, substrate questions, and simulation-theory exploration of a field of ones and zeroes. Keep these as historical hypotheses, not proven physics; distinguish a schematic of interacting fronts from a derived force law, and a binary simulation representation from a claim about physical reality. Design the graphic with several outward arrows and a clearly labeled convergence region. Preserve the prior failed Planck/time-removal attempts and their corrections. Cross-reference #4, #13, #17. Original dates and primary passages still need verification.
+
+Editorial rules for the Science Scan and the momentum-first chapter that follow from it:
+
+- Describe Justin's origin framing as a *group of outward-expanding blast-wave fronts from multiple sources (suns/stars), meeting/converging between sources* — **not one single explosion**, and "not a single explosion contracting toward its origin."
+- Keep the branch "Compression Theory, substrate questions, and simulation-theory exploration of a field of ones and zeroes" as **historical hypotheses**: an **open founder question / analogy, not validated physics or a validated gravity mechanism**.
+- Distinguish a schematic of interacting fronts from a derived force law, and a binary simulation representation from a claim about physical reality.
+- Any later graphic uses several outward arrows and a clearly labeled convergence region.
+- Preserve the prior failed Planck/time-removal attempts and their corrections.
+- Original dates and primary passages: **archival dates pending verification**.
+- A literature entry that touches blast waves, compression, substrates or simulation ideas is compared under the same four stages and is **not** treated as validation of this framing.
 
 ## 3. Naming
 
@@ -133,6 +152,7 @@ Proposed for Justin's decision; **no recurring job, routine, or paid service is 
 - Q-2. Which dated records of the earlier momentum-first and gravity/wave-convergence conjectures (March 23–24, 2025, as reported in #5) may be used, and in what minimal excerpt?
 - Q-3. May any approved, source-checked excerpt of the follow-up "three-orbiting-pairs" and "black-hole momentum convergence" analyses be used in case study 01? They are currently **unavailable / pending verified primary source** in this draft.
 - Q-4. Is `reviews/science-scan/` the right folder, given that `reviews/` markdown is currently served publicly from the Netlify publish root (`publish = "."`)? See §8.
+- Q-5. Which original dated passages document the multi-source blast-front framing and its path to Compression Theory, substrate questions and the simulation field of ones and zeroes? Currently **archival dates pending verification**.
 
 ## 8. Publication-exposure note
 
