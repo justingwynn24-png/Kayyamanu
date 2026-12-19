@@ -87,3 +87,26 @@
 .corner-legend .ln{display:inline-block;width:26px;border-top:2px solid var(--gold)}
 .corner-legend .ln.dashed{border-top-style:dashed}
 @media(max-width:760px){.observer.o5{left:88%}.lbl-combined{display:none}.corner-table{min-width:0}.corner-table td,.corner-table th{padding:9px 6px;font-size:12px}.lbl-left{left:13%}.lbl-right{left:87%}}
+
+/* Issue #9 review draft: method page correction ledger and council review table. Appended rules only. */
+.prose{max-width:760px}.prose p:last-child{margin-bottom:0}
+.method-toc{display:flex;flex-wrap:wrap;gap:10px 22px;margin:26px 0 18px;font-size:14px}.method-toc a{color:var(--gold)}
+.cross-links{font-size:14px;margin-top:10px}.cross-links a,.prose a,.ledger-case a,.source-list a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.ledger-case{border:1px solid var(--line);background:var(--paper);border-radius:3px;padding:28px;margin:26px 0}.ledger-case p{max-width:820px}
+.ledger-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:16px}.ledger-head h3{margin:6px 0 0}
+.ledger-case h4{font:650 13px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin:22px 0 8px}
+.ledger-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 24px;margin:0 0 8px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ledger-meta div{min-width:0}.ledger-meta dt{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.ledger-meta dd{margin:3px 0 0;color:var(--ink);font-size:15px;overflow-wrap:anywhere}
+.ledger-case code,.prompt-list code{font:0.95em/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#e5d1af;background:#13232f;padding:1px 5px;border-radius:2px;overflow-wrap:anywhere}
+.ledger-case .formula{font-size:clamp(15px,2vw,20px);overflow-wrap:anywhere}
+.status.status-failed{color:#f0a79a;border-color:#d9705f80}.status.status-unsupported{color:#e7c68b;border-color:#d5b47f80}
+.unavailable{color:#e7c68b;font-style:italic}
+.participant-list{list-style:none;padding:0;margin:14px 0 6px;display:flex;flex-wrap:wrap;gap:10px}.participant-list li{border:1px solid var(--line);background:#13212d;border-radius:2px;padding:6px 12px;font-size:14px}
+.role-note{color:var(--muted);font-weight:400;font-size:.85em}
+.round-list,.prompt-list{padding-left:24px;margin:14px 0 18px;color:var(--muted);max-width:860px}.round-list li,.prompt-list li{margin-bottom:12px;padding-left:4px}.round-list strong{color:var(--ink)}
+.prose-note{max-width:860px;font-size:15px}
+.council-table-wrap{max-width:100%;border:1px solid var(--line);border-radius:3px}.council-table-wrap:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.council-table{min-width:980px;margin:0}.table-hint{font-size:13px;margin:0 0 8px}.council-table th[scope='row']{font-weight:700;color:var(--ink);font-size:14px;border-bottom:1px solid var(--line);padding:15px 13px;vertical-align:top;text-align:left}
+.council-table td{min-width:140px}.council-table td:last-child{font-size:14px}
+@media(max-width:760px){.ledger-case{padding:20px 16px}.council-table{min-width:900px}.council-table th[scope='row']{min-width:110px;max-width:130px}}
+.inline-link{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
