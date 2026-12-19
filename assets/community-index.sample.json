@@ -1,0 +1,194 @@
+{
+  "schema_version": "0.1-review-only",
+  "status": "review-only-seed-example",
+  "updated_pt": "2026-12-18",
+  "notice": "Illustrative review-only seed dataset of already-public references and sample perspectives. These entries are NOT live community submissions and do NOT represent exhaustive or real-time prior-art coverage.",
+  "records": [
+    {
+      "id": "kr-seed-001",
+      "title": "Fuzzy Set Boundaries vs. Classical Observer Partitions",
+      "question": "When observers disagree at a boundary, is the disagreement better modeled by partial membership (fuzzy sets) or by orthogonal perspective projections of a crisp object?",
+      "doi": "10.1016/S0019-9958(65)90241-X",
+      "url": "https://doi.org/10.1016/S0019-9958(65)90241-X",
+      "primary_source": "L. A. Zadeh (1965), Fuzzy Sets, Information and Control 8(3), 338–353.",
+      "topics": [
+        "fuzzy sets",
+        "measurement",
+        "boundaries",
+        "perspective",
+        "zadeh",
+        "classification"
+      ],
+      "status_label": "Open Question / Conjecture",
+      "version_note": "Seed v0.1 (2026-12-18 PT) — illustrative review entry",
+      "unresolved_disagreement": "Whether graded membership captures genuine physical indefiniteness or simply aggregates incomplete vantage information from crisp sub-observations.",
+      "perspectives": [
+        {
+          "id": "p1",
+          "label": "Perspective A · Graded-membership model",
+          "contributor": "Seed example (Established Literature)",
+          "evidence_tier": "Established Literature",
+          "frame": "Mathematical set theory & imprecise-category modeling",
+          "claim": "Zadeh (1965) formalizes classes without sharply defined criteria of membership via a membership function mapping objects to [0, 1], allowing structured reasoning when boundaries are genuinely graded.",
+          "source_label": "Zadeh (1965) DOI 10.1016/S0019-9958(65)90241-X",
+          "source_url": "https://doi.org/10.1016/S0019-9958(65)90241-X",
+          "limitations": "Membership functions must be defined empirically or axiomatically; graded scores alone do not distinguish intrinsic fuzziness from epistemic uncertainty."
+        },
+        {
+          "id": "p2",
+          "label": "Perspective B · Orthogonal-vantage projection",
+          "contributor": "Seed example (Structured Critique)",
+          "evidence_tier": "Structured Critique",
+          "frame": "Four-corner observer geometry (Kayyamanu street-corner analogy)",
+          "claim": "In the four-corner model, each observer reports a crisp local pair (e.g., Black + Blue vs. White + Orange). Apparent contradiction arises from partial line-of-sight projection, not from blurred object boundaries.",
+          "source_label": "Kayyamanu Perspectives page",
+          "source_url": "https://kayyamanu.com/perspectives.html",
+          "limitations": "This is a geometric teaching analogy; it does not replace probabilistic or fuzzy models where measurement noise or continuum transitions are physically present."
+        }
+      ]
+    },
+    {
+      "id": "kr-seed-002",
+      "title": "Credit Assignment & Iterative Error Correction in Layered Systems",
+      "question": "How does structured error feedback across coupled layers compare with physical or observational calibration?",
+      "doi": "10.1038/323533a0",
+      "url": "https://doi.org/10.1038/323533a0",
+      "primary_source": "D. E. Rumelhart, G. E. Hinton & R. J. Williams (1986), Learning representations by back-propagating errors, Nature 323, 533–536.",
+      "topics": [
+        "backpropagation",
+        "error correction",
+        "neural networks",
+        "representation",
+        "calibration",
+        "rumelhart"
+      ],
+      "status_label": "Established Literature",
+      "version_note": "Seed v0.1 (2026-12-18 PT) — illustrative review entry",
+      "unresolved_disagreement": "How far mathematical optimization analogies can be carried into physical inquiry without conflating curve-fitting with mechanistic explanation.",
+      "perspectives": [
+        {
+          "id": "p1",
+          "label": "Perspective A · Gradient-based internal representations",
+          "contributor": "Seed example (Established Literature)",
+          "evidence_tier": "Established Literature",
+          "frame": "Computational learning theory & differentiable networks",
+          "claim": "Repeatedly adjusting internal weights by back-propagating output error constructs useful hidden representations that capture task structure without hand-engineered features.",
+          "source_label": "Rumelhart et al. (1986) DOI 10.1038/323533a0",
+          "source_url": "https://doi.org/10.1038/323533a0",
+          "limitations": "Requires a defined differentiable objective and training signal; predictive accuracy does not automatically establish physical causality."
+        },
+        {
+          "id": "p2",
+          "label": "Perspective B · Calibration vs. physical mechanism",
+          "contributor": "Seed example (Structured Critique)",
+          "evidence_tier": "Structured Critique",
+          "frame": "Adversarial Method B scientific auditing",
+          "claim": "Reducing residual error on a finite dataset is necessary for model checking, but two distinct physical hypotheses can achieve similar fit unless tested on out-of-sample, falsifiable predictions.",
+          "source_label": "Kayyamanu Method page",
+          "source_url": "https://kayyamanu.com/method.html",
+          "limitations": "Critique sets an evidentiary boundary rather than proposing an alternative learning algorithm."
+        }
+      ]
+    },
+    {
+      "id": "kr-seed-003",
+      "title": "Heliospheric Boundary Measurements & Outer-System Reference Frames",
+      "question": "What do in-situ spacecraft measurements from the outer heliosphere show about local plasma boundaries vs. Earth-based remote inference?",
+      "doi": "",
+      "url": "https://science.nasa.gov/mission/voyager/",
+      "primary_source": "NASA Voyager Interstellar Mission — public mission archive and science overview.",
+      "topics": [
+        "voyager",
+        "nasa",
+        "heliosphere",
+        "reference frame",
+        "saturn",
+        "outer solar system",
+        "measurement"
+      ],
+      "status_label": "Established Literature",
+      "version_note": "Seed v0.1 (2026-12-18 PT) — illustrative review entry",
+      "unresolved_disagreement": "How single-trajectory in-situ plasma and magnetic readings should be generalized to the global 3D shape of the heliopause.",
+      "perspectives": [
+        {
+          "id": "p1",
+          "label": "Perspective A · In-situ spacecraft telemetry",
+          "contributor": "Seed example (Established Literature)",
+          "evidence_tier": "Established Literature",
+          "frame": "Spacecraft-local magnetometer, plasma, and cosmic-ray detectors",
+          "claim": "Voyager 1 and Voyager 2 directly sampled distinct transition signatures (termination shock and heliopause crossings) at different heliospheric latitudes and solar-cycle phases.",
+          "source_label": "NASA Voyager Mission",
+          "source_url": "https://science.nasa.gov/mission/voyager/",
+          "limitations": "Only two spatial trajectories exist; local temporal variations during the crossing are coupled with spatial structure."
+        },
+        {
+          "id": "p2",
+          "label": "Perspective B · Global-boundary modeling caution",
+          "contributor": "Seed example (Open Question / Conjecture)",
+          "evidence_tier": "Open Question / Conjecture",
+          "frame": "Comparative multi-vantage observation",
+          "claim": "Combining two localized in-situ tracks with remote energetic-neutral-atom (ENA) maps highlights where global boundary geometry remains under-constrained and open to new missions.",
+          "source_label": "NASA Voyager Mission",
+          "source_url": "https://science.nasa.gov/mission/voyager/",
+          "limitations": "Requires citing specific IBEX/IMAP ENA datasets before making quantitative geometric claims."
+        }
+      ]
+    },
+    {
+      "id": "kr-seed-004",
+      "title": "Nested Motion & Shared-Axis Velocity Addition (Fly / Box / Car / Train / Boat)",
+      "question": "Where does simple Galilean velocity addition along a shared axis remain exact, and where do rotation, non-inertial effects, or relativistic composition become required?",
+      "doi": "",
+      "url": "https://github.com/justingwynn24-png/Kayyamanu/issues/4",
+      "primary_source": "Kayyamanu public Issue #4 — nested-motion and points-vs-lines demonstration scope.",
+      "topics": [
+        "nested motion",
+        "galilean",
+        "velocity addition",
+        "reference frame",
+        "fly",
+        "train",
+        "boat",
+        "gear theory"
+      ],
+      "status_label": "Independent Replication",
+      "version_note": "Seed v0.1 (2026-12-18 PT) — illustrative review entry",
+      "unresolved_disagreement": "Which physical regimes should be foregrounded first when teaching nested frames to non-specialists without obscuring non-inertial or relativistic limits.",
+      "perspectives": [
+        {
+          "id": "p1",
+          "label": "Perspective A · Low-speed 1D Galilean baseline",
+          "contributor": "Seed example (Established Literature)",
+          "evidence_tier": "Established Literature",
+          "frame": "Inertial frames, v << c, collinear velocity vectors",
+          "claim": "At everyday speeds along a shared axis, shore-relative velocity is the algebraic sum of nested velocities; zero net velocity relative to shore does not imply absolute rest relative to Earth, Sun, or galaxy.",
+          "source_label": "Kayyamanu Gear Theory & Issue #4",
+          "source_url": "https://github.com/justingwynn24-png/Kayyamanu/issues/4",
+          "limitations": "Breaks down if frames accelerate/rotate (fictitious forces) or as speeds approach c (Lorentz velocity composition required)."
+        },
+        {
+          "id": "p2",
+          "label": "Perspective B · Independent check on hidden assumptions",
+          "contributor": "Seed example (Independent Replication)",
+          "evidence_tier": "Independent Replication",
+          "frame": "Boundary-condition audit of nested-frame diagrams",
+          "claim": "Explicitly labeling axis alignment, rigid coupling, and zero-acceleration assumptions prevents viewers from mistaking a 1D teaching identity for a universal mechanical law.",
+          "source_label": "Kayyamanu Issue #4",
+          "source_url": "https://github.com/justingwynn24-png/Kayyamanu/issues/4",
+          "limitations": "Pedagogical audit only; quantitative non-inertial extensions require specifying angular velocity and radius vectors."
+        },
+        {
+          "id": "p3",
+          "label": "Perspective C · Points vs. lines representation question",
+          "contributor": "Seed example (Open Question / Conjecture)",
+          "evidence_tier": "Open Question / Conjecture",
+          "frame": "Visual encoding of trajectories vs. instantaneous states",
+          "claim": "Representing an object as a point at one instant vs. a path line over time changes which relative motions are immediately legible to an observer.",
+          "source_label": "Kayyamanu Issue #4",
+          "source_url": "https://github.com/justingwynn24-png/Kayyamanu/issues/4",
+          "limitations": "Visualization choice does not alter underlying kinematics; claims must distinguish visual legibility from new physics."
+        }
+      ]
+    }
+  ]
+}

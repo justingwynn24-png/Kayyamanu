@@ -1,0 +1,89 @@
+/* Kayyamanu Community Research — isolated review-only stylesheet.
+   Harmonized with assets/site.css tokens; does not modify assets/site.css. */
+
+.cr-banner{background:linear-gradient(90deg,#182738 0%,#13202e 100%);border-bottom:1px solid #e2b97055;padding:14px 0}
+.cr-banner-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:#dfe5eb}
+.cr-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);color:var(--ink);background:#0d1722}
+.cr-pill.gold{border-color:#e2b97088;color:var(--gold);background:#261f12}
+.cr-pill.blue{border-color:#8eb5cf88;color:var(--blue);background:#122230}
+.cr-pill.critique{border-color:#d9916688;color:#f0b38d;background:#281912}
+.cr-pill.open{border-color:#9b8ecf88;color:#c7bdf0;background:#1d182b}
+.cr-pill.warn{border-color:#e2b970aa;color:#11202a;background:var(--gold)}
+
+.cr-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cr-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cr-grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cr-card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:24px;min-width:0}
+.cr-card h3{font-size:22px;margin-bottom:10px}
+.cr-card p:last-child{margin-bottom:0}
+.cr-list{margin:0;padding-left:18px;color:var(--muted)}
+.cr-list li{margin-bottom:8px}
+
+/* Search panel */
+.cr-search-box{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:24px}
+.cr-search-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.cr-input,.cr-select,.cr-textarea{width:100%;background:#0a1119;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:11px 14px;font:inherit;line-height:1.45}
+.cr-input:focus-visible,.cr-select:focus-visible,.cr-textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-color:var(--gold)}
+.cr-search-row .cr-input{flex:1 1 280px}
+.cr-examples{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:16px}
+.cr-chip{background:transparent;color:#d6dde4;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;line-height:1.3}
+.cr-chip:hover,.cr-chip[aria-pressed='true']{border-color:var(--gold);color:var(--gold);background:#1b2530}
+.cr-meta-note{font-size:13px;color:var(--muted);margin:0 0 16px}
+.cr-results{display:grid;gap:16px}
+.cr-match-card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:4px;padding:20px;min-width:0}
+.cr-match-card.exact{border-left-color:#8eb5cf}
+.cr-match-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.cr-match-title{font-family:var(--serif);font-size:21px;margin:0;color:var(--ink)}
+.cr-match-meta{font-size:13px;color:var(--muted);overflow-wrap:anywhere;margin-bottom:12px}
+.cr-invite-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid #31404c88}
+.cr-invite-copy{font-size:14px;color:#dfe5eb;margin:0;max-width:660px}
+
+/* Side-by-side perspectives */
+.cr-topic-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.cr-topic-tab{background:var(--paper);color:#cfd7df;border:1px solid var(--line);border-radius:3px;padding:10px 14px;font-size:13px;text-align:left;line-height:1.35}
+.cr-topic-tab[aria-selected='true']{border-color:var(--gold);color:var(--gold);background:#182433}
+.cr-topic-header{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:22px;margin-bottom:20px}
+.cr-topic-header h3{margin-bottom:8px}
+.cr-disagreement{margin-top:12px;padding:12px 14px;background:#0d1620;border-left:3px solid var(--blue);font-size:14px;color:#d6dde4}
+.cr-perspectives-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.cr-perspective-card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.cr-perspective-card h4{font-family:var(--serif);font-size:19px;margin:0;color:var(--ink)}
+.cr-kv{font-size:13px;color:var(--muted);margin:0;overflow-wrap:anywhere}
+.cr-kv strong{color:#dfe5eb}
+.cr-no-votes{margin-top:18px;padding:14px 18px;border:1px dashed #e2b97077;border-radius:4px;background:#141d27;font-size:14px;color:#dfe5eb}
+
+/* Draft composer */
+.cr-form{display:grid;gap:18px}
+.cr-field{display:grid;gap:6px;min-width:0}
+.cr-field label{font-size:14px;font-weight:600;color:#e5e9ed}
+.cr-hint{font-size:12px;color:var(--muted)}
+.cr-check-row{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:#d6dde4}
+.cr-check-row input{margin-top:4px;width:16px;height:16px;flex:0 0 auto}
+.cr-inline-match{padding:12px 14px;border:1px solid #8eb5cf77;background:#10202e;border-radius:4px;font-size:13px;color:#dce6ef}
+.cr-error{padding:12px 14px;border:1px solid #d97766;background:#2a1614;border-radius:4px;font-size:14px;color:#ffd6cf}
+.cr-preview-box{margin-top:20px;background:#091018;border:1px solid var(--gold);border-radius:4px;padding:20px;min-width:0}
+.cr-preview-pre{margin:12px 0 0;padding:14px;background:#050a0f;border:1px solid var(--line);border-radius:3px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.5;color:#dbe4ec;white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto}
+
+/* Status table */
+.cr-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:4px}
+.cr-table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+.cr-table th,.cr-table td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.cr-table th{background:#12202f;color:var(--gold);font-weight:650;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.cr-table td{color:var(--muted)}
+.cr-table tr:last-child td{border-bottom:0}
+
+@media (max-width:960px){
+  .cr-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cr-grid-3{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .cr-grid-2,.cr-grid-4{grid-template-columns:1fr}
+  .cr-card,.cr-search-box,.cr-topic-header,.cr-perspective-card,.cr-preview-box{padding:16px}
+  .cr-perspectives-grid{grid-template-columns:1fr}
+}
+
+/* Founder purpose block (Issue #11 correction) */
+.cr-founder-quote{margin:0;padding:14px 18px;border-left:3px solid var(--gold);background:#0d1620;border-radius:0 4px 4px 0}
+.cr-founder-quote p{color:#e6e2d8;font-family:var(--serif);font-size:18px;line-height:1.5;margin-bottom:10px}
+.cr-founder-quote footer a{color:var(--gold);text-decoration:underline}
+.cr-invite-line{margin:18px 0 0;color:#dfe5eb;font-size:15px}
