@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1119">
+<meta name="description" content="The Fifth Corner — Kayyamanu Community Research review-only prototype for prior-research lookup, side-by-side differing perspectives, and moderated contributions.">
+<title>The Fifth Corner — Community Research (Review Prototype) | Kayyamanu</title>
+<link rel="icon" type="image/png" href="assets/kayyamanu-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/community.css">
+<script defer src="assets/site.js"></script>
+<script defer src="assets/community.js"></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to main content</a>
+<div class="cr-banner" role="region" aria-label="Prototype status notice">
+  <div class="wrap cr-banner-inner">
+    <div><span class="cr-pill warn">Review-Only Prototype</span> <strong>No live public submission endpoint is connected.</strong> Seed records below are illustrative public examples; drafts stay local in your browser and nothing is auto-published.</div>
+    <a class="link-arrow" href="#implementation-status">Implemented vs. Planned</a>
+  </div>
+</div>
+<header class="header"><nav class="nav wrap" aria-label="Main navigation"><a class="brand" aria-label="Kayyamanu introduction" href="index.html"><img class="brand-graphic" src="assets/kayyamanu-logo-dark.png" alt="" width="210" height="50"><span class="brand-fallback" aria-hidden="true">KA<b>YY</b>AMANU</span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-navigation">Menu</button><div class="nav-links" id="site-navigation"><a href="home.html">Home</a><a href="perspectives.html">Perspectives</a><a href="gear-theory.html">Gear Theory</a><a href="saturn.html">Saturn</a><a href="research.html">Research</a><a href="community.html" aria-current="page">The Fifth Corner</a><a href="method.html">Method</a><a href="about.html">About</a></div></nav></header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <div class="eyebrow">The Fifth Corner · Community Research Prototype</div>
+      <h1>Compare vantages, not popularity.</h1>
+      <p class="lede">Kayyamanu is built on the four-corner premise: different accurate, partial, or conflicting accounts can reveal different pieces of the same question. This section is a structured home for prior research, independent replications, critiques, and open questions.</p>
+      <div class="btn-row">
+        <a class="btn" href="#lookup">Search prior research</a>
+        <a class="btn secondary" href="#perspectives-compare">Compare perspectives</a>
+        <a class="btn secondary" href="#contribute">Draft a contribution</a>
+        <a class="btn secondary" href="#why-kayyamanu">Why Kayyamanu exists</a>
+      </div>
+      <p class="cr-invite-line"><strong>Posting ≠ validation.</strong> No one must wait for formal validation to post an idea here.</p>
+    </div>
+  </section>
+
+  <!-- Founder purpose (Issue #11 founder correction, 2026-12-18 Pacific) -->
+  <section class="section rule-top" id="why-kayyamanu" aria-labelledby="why-kayyamanu-title">
+    <div class="wrap">
+      <div class="eyebrow">Why Kayyamanu exists · Founder purpose</div>
+      <h2 id="why-kayyamanu-title">The Fifth Corner: a social research community for physics</h2>
+      <p class="lede">An open place to share an idea, discover existing work, challenge it, collaborate, and develop it before it is a publication-ready paper.</p>
+
+      <div class="cr-grid-2">
+        <div class="cr-card">
+          <div class="eyebrow">Recorded founder direction · Issue #11</div>
+          <blockquote class="cr-founder-quote">
+            <p>“Justin describes Kayyamanu as a social research community for physics—an open place to share an idea, discover existing work, challenge it, collaborate, and develop it before it is a publication-ready paper.”</p>
+            <p>“No one must wait for formal validation to post an idea here, but posting is not validation.”</p>
+            <footer class="cr-kv">Source: <a href="https://github.com/justingwynn24-png/Kayyamanu/issues/11#issuecomment-7859034693" rel="noopener noreferrer">Issue #11 founder-purpose comment</a>, headed “Founder purpose — 2026-12-18 (Pacific)”.</footer>
+          </blockquote>
+          <p style="margin-top:14px;"><strong>Posting ≠ validation.</strong> Sharing an idea here opens it to comparison; it does not establish it.</p>
+          <p class="cr-kv"><strong>Proposed core line (pending Justin's approval):</strong> “an idea should not have to become a finished academic paper before becoming a conversation.”</p>
+        </div>
+        <div class="cr-card">
+          <div class="eyebrow">What The Fifth Corner is for</div>
+          <ul class="cr-list">
+            <li><strong>Prior art:</strong> discover existing work; related or duplicate suggestions are an invitation to collaborate, not a gatekeeping rejection.</li>
+            <li><strong>Challenges:</strong> civil critique of claims, methods, and assumptions.</li>
+            <li><strong>Negative results:</strong> replications, corrections, and failed tests are welcome records.</li>
+            <li><strong>Collaboration:</strong> develop an idea together before it is a publication-ready paper.</li>
+            <li><strong>Attribution:</strong> attribute contributors and retain version history.</li>
+          </ul>
+          <p style="margin-top:14px;"><strong>Welcome before formal publication:</strong> hypotheses, questions, prior research, negative results, corrections, and independent replications.</p>
+        </div>
+      </div>
+
+      <div class="cr-card" style="margin-top:24px;">
+        <div class="eyebrow">Evidence status · keep these distinct</div>
+        <div class="cr-grid-4" style="margin-top:12px;" aria-label="Evidence status distinctions">
+          <div><span class="cr-pill open">Community feedback</span><p style="margin-top:10px;">Discussion, critique, and linked perspectives from participants. Useful, but not evidence by itself.</p></div>
+          <div><span class="cr-pill">Preprint</span><p style="margin-top:10px;">A publicly posted manuscript that has not completed peer review.</p></div>
+          <div><span class="cr-pill gold">Peer-reviewed evidence</span><p style="margin-top:10px;">Work reviewed through a journal or equivalent peer-review process, within its stated scope.</p></div>
+          <div><span class="cr-pill blue">Confirmed results</span><p style="margin-top:10px;">Results established by independent replication or decisive observation — never by posting or popularity.</p></div>
+        </div>
+      </div>
+
+      <div class="cr-card" style="margin-top:24px;">
+        <div class="eyebrow">Founder motivation · archival history</div>
+        <p>The recorded motivation includes Justin's personal experience of barriers to submitting to arXiv and academic venues, and attempts to publish. This is documented as his experienced submission barriers — <strong>not</strong> a formal rejection, a ban, or a claim that arXiv universally excludes independent researchers. Exact attempts are to be documented separately when verified.</p>
+        <ul class="cr-list">
+          <li>Reported 2025-03-21 (UTC) — discussion of preparing submissions to arXiv, viXra, ResearchGate and LinkedIn, including LaTeX/formatting challenges. <em>Archival date pending verification.</em></li>
+          <li>Reported 2025-03-22 (UTC) — reported the arXiv endorsement barrier and said he was posting it elsewhere. <em>Archival date pending verification.</em></li>
+          <li>Reported 2025-06-22 (UTC) — while discussing his manuscript and arXiv, stated he could not submit because he was not attached to a university. <em>Archival date pending verification.</em></li>
+        </ul>
+        <p class="cr-kv">Source: <a href="https://github.com/justingwynn24-png/Kayyamanu/issues/11#issuecomment-7859045641" rel="noopener noreferrer">Issue #11 founder-history comment</a>. Verbatim private quotes are withheld here pending Justin's permission.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: What we seek & what visitors can do -->
+  <section class="section" id="what-we-seek">
+    <div class="wrap">
+      <div class="cr-grid-2">
+        <div class="cr-card">
+          <div class="eyebrow">What are we looking for?</div>
+          <h2>Additional viewpoints and testable relationships</h2>
+          <p>We are not collecting agreement with a predetermined claim. We are looking for observations, published studies, original ideas, counterexamples, reproducible tests, corrections, and questions that show what a different vantage might disclose.</p>
+          <ul class="cr-list">
+            <li><strong>Primary sources &amp; prior literature</strong> that bear on an active Kayyamanu question (with DOI or archival URL).</li>
+            <li><strong>Independent replications &amp; negative results</strong> that test a stated assumption or boundary condition.</li>
+            <li><strong>Structured critiques &amp; counterexamples</strong> showing where an analogy or equation breaks down.</li>
+            <li><strong>Missing historical records &amp; open questions</strong> that clarify what remains unresolved.</li>
+          </ul>
+        </div>
+        <div class="cr-card">
+          <div class="eyebrow">What can I do here?</div>
+          <h2>Four ways to participate</h2>
+          <p>Every contribution is labeled by evidence tier and reviewed by a human editor before publication. Similarity to an existing record invites a new perspective rather than suppressing your note.</p>
+          <ul class="cr-list">
+            <li><strong>Browse &amp; compare:</strong> inspect side-by-side differing views with explicit citations and limitations.</li>
+            <li><strong>Search before drafting:</strong> look up a DOI, URL, or topic in the indexed record to see what is already noted.</li>
+            <li><strong>Add a linked perspective:</strong> attach a replication, critique, or alternative frame to an existing entry.</li>
+            <li><strong>Collaborate:</strong> a related-work match is an invitation to collaborate on the existing topic, not a rejection.</li>
+            <li><strong>Propose a new question:</strong> submit a structured note with method links and falsifiability conditions.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top:24px;" class="cr-grid-4" aria-label="Evidence tier definitions">
+        <div class="cr-card">
+          <span class="cr-pill gold">Established Literature</span>
+          <p style="margin-top:10px;">Peer-reviewed or authoritative primary reference within its stated domain of validity.</p>
+        </div>
+        <div class="cr-card">
+          <span class="cr-pill blue">Independent Replication</span>
+          <p style="margin-top:10px;">Reproducible calculation, dataset check, or experiment testing a stated claim.</p>
+        </div>
+        <div class="cr-card">
+          <span class="cr-pill critique">Structured Critique</span>
+          <p style="margin-top:10px;">Counterexample, assumption audit, or correction showing where a claim fails or narrows.</p>
+        </div>
+        <div class="cr-card">
+          <span class="cr-pill open">Open Question / Conjecture</span>
+          <p style="margin-top:10px;">Clearly framed hypothesis or unresolved comparison awaiting decisive evidence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Prior research lookup -->
+  <section class="section rule-top" id="lookup">
+    <div class="wrap">
+      <div class="eyebrow">Discovery before drafting</div>
+      <h2>Search indexed prior research by DOI, URL, or topic</h2>
+      <p class="lede">Normalize a DOI or URL, or search by keyword. Exact matches and related topics invite you to link a new perspective — never to block or suppress an independent contribution.</p>
+
+      <div class="cr-search-box">
+        <form id="cr-search-form" class="cr-search-row" role="search" aria-label="Search prior research seed index">
+          <label class="skip" for="cr-search-input">Search by DOI, URL, or topic</label>
+          <input id="cr-search-input" class="cr-input" type="search" placeholder="Try a DOI (10.1016/S0019-9958(65)90241-X), URL, or topic (nested motion)..." autocomplete="off">
+          <button type="submit" class="btn">Search</button>
+          <button type="button" id="cr-search-clear" class="btn secondary">Reset</button>
+        </form>
+
+        <div class="cr-examples" aria-label="Example searches">
+          <span>Try an example:</span>
+          <button type="button" class="cr-chip" data-search-example="https://doi.org/10.1016/S0019-9958(65)90241-X">Zadeh 1965 DOI</button>
+          <button type="button" class="cr-chip" data-search-example="10.1038/323533a0">Rumelhart 1986 DOI</button>
+          <button type="button" class="cr-chip" data-search-example="https://science.nasa.gov/mission/voyager/">NASA Voyager URL</button>
+          <button type="button" class="cr-chip" data-search-example="nested motion">Topic: nested motion</button>
+        </div>
+
+        <p id="cr-search-status" class="cr-meta-note" aria-live="polite">Loading review-only seed index...</p>
+        <div id="cr-search-results" class="cr-results"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Structured side-by-side perspectives -->
+  <section class="section rule-top" id="perspectives-compare">
+    <div class="wrap">
+      <div class="eyebrow">Structured comparison · Illustrative seed records</div>
+      <h2>Side-by-side differing perspectives</h2>
+      <p class="lede">Each question holds as many distinct perspectives as the evidence warrants (not forced into four positions), alongside primary citations, stated limitations, and unresolved disagreements.</p>
+
+      <div id="cr-topic-tabs" class="cr-topic-tabs" role="tablist" aria-label="Select a seeded research topic"></div>
+      <div id="cr-topic-panel" role="tabpanel" aria-live="polite"></div>
+
+      <div class="cr-no-votes">
+        <strong>No popularity-as-truth ranking:</strong> Kayyamanu intentionally omits upvotes, likes, star ratings, and vote-sorted truth claims. Scientific standing is tracked through explicit evidence tiers, primary citations, reproducible tests, and dated revision history.
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Moderated submission workflow (review-only draft composer) -->
+  <section class="section rule-top" id="contribute">
+    <div class="wrap">
+      <div class="eyebrow">Moderated submission workflow · Review-Only Preview</div>
+      <h2>Draft a contribution to The Fifth Corner</h2>
+      <p class="lede">This composer validates fields locally and generates a structured Markdown/JSON review bundle. <strong>No live public submission endpoint is connected and nothing is auto-published.</strong></p>
+
+      <div class="cr-card">
+        <form id="cr-draft-form" class="cr-form" novalidate>
+          <div class="cr-grid-2">
+            <div class="cr-field">
+              <label for="cr-title">Research question or title *</label>
+              <input id="cr-title" class="cr-input" type="text" required placeholder="e.g., Boundary conditions on 1D Galilean velocity addition">
+            </div>
+            <div class="cr-field">
+              <label for="cr-display-name">Public display name (or leave blank for Anonymous)</label>
+              <input id="cr-display-name" class="cr-input" type="text" placeholder="Anonymous">
+              <span class="cr-hint">Do not enter an email address or private personal information.</span>
+            </div>
+          </div>
+
+          <div class="cr-grid-2">
+            <div class="cr-field">
+              <label for="cr-type">Contribution type</label>
+              <select id="cr-type" class="cr-select">
+                <option value="Published / Prior Research">Published / Prior Research</option>
+                <option value="Original Research">Original Research</option>
+                <option value="Observation">Observation</option>
+                <option value="Counterexample">Counterexample</option>
+                <option value="Replication">Replication</option>
+                <option value="Correction">Correction</option>
+                <option value="Question">Question</option>
+                <option value="Hypothesis">Hypothesis</option>
+                <option value="Negative Result">Negative Result</option>
+              </select>
+            </div>
+            <div class="cr-field">
+              <label for="cr-tier">Proposed evidence tier</label>
+              <select id="cr-tier" class="cr-select">
+                <option value="Established Literature">Established Literature</option>
+                <option value="Independent Replication">Independent Replication</option>
+                <option value="Structured Critique">Structured Critique</option>
+                <option value="Open Question / Conjecture">Open Question / Conjecture</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cr-grid-2">
+            <div class="cr-field">
+              <label for="cr-source-ref">Primary DOI or source URL (optional, links only)</label>
+              <input id="cr-source-ref" class="cr-input" type="text" placeholder="10.1016/... or https://...">
+              <span class="cr-hint">No file uploads in v1. Normalized automatically against the seed index.</span>
+            </div>
+            <div class="cr-field">
+              <label for="cr-related-id">Related existing topic (optional)</label>
+              <input id="cr-related-id" class="cr-input" type="text" placeholder="Leave blank for a new topic, or click 'Add a new perspective' above">
+            </div>
+          </div>
+
+          <div id="cr-inline-match" class="cr-inline-match" hidden role="status" aria-live="polite"></div>
+
+          <div class="cr-field">
+            <label for="cr-abstract">Abstract / core claim *</label>
+            <textarea id="cr-abstract" class="cr-textarea" rows="4" required placeholder="State clearly what is observed, derived, replicated, or questioned — separating observation from inference."></textarea>
+          </div>
+
+          <div class="cr-grid-2">
+            <div class="cr-field">
+              <label for="cr-frame">Observer / reference frame or context</label>
+              <textarea id="cr-frame" class="cr-textarea" rows="3" placeholder="Assumptions, units, frame of reference, or domain of validity."></textarea>
+            </div>
+            <div class="cr-field">
+              <label for="cr-limitations">Limitations &amp; what would revise this view</label>
+              <textarea id="cr-limitations" class="cr-textarea" rows="3" placeholder="Known uncertainties, scope limits, or falsifying tests."></textarea>
+            </div>
+          </div>
+
+          <div class="cr-field">
+            <label for="cr-links">Method, data, or supporting reference links (optional, one per line)</label>
+            <textarea id="cr-links" class="cr-textarea" rows="2" placeholder="https://..."></textarea>
+          </div>
+
+          <div class="cr-grid-2">
+            <label class="cr-check-row" for="cr-ai-assisted">
+              <input id="cr-ai-assisted" type="checkbox">
+              <span>AI assistance was used in drafting, translating, or summarizing this contribution (disclose below).</span>
+            </label>
+            <div class="cr-field">
+              <label for="cr-ai-note">AI disclosure note (optional)</label>
+              <input id="cr-ai-note" class="cr-input" type="text" placeholder="e.g., Used LLM for copy-editing; citations verified manually.">
+            </div>
+          </div>
+
+          <label class="cr-check-row" for="cr-permission">
+            <input id="cr-permission" type="checkbox" required>
+            <span><strong>Permission &amp; privacy declaration *:</strong> I confirm I have the right to share this text publicly if accepted after moderation, that original/unpublished text is submitted voluntarily, and that no private personal data or credentials are included.</span>
+          </label>
+
+          <div id="cr-form-error" class="cr-error" hidden role="alert"></div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn">Generate local review preview</button>
+            <button type="reset" class="btn secondary">Clear draft</button>
+          </div>
+        </form>
+
+        <div id="cr-preview-box" class="cr-preview-box" hidden aria-live="polite">
+          <div class="cr-match-head">
+            <h3 style="margin:0;">Local Review Preview Bundle</h3>
+            <div class="btn-row">
+              <button type="button" id="cr-toggle-format" class="btn secondary">View JSON payload</button>
+              <button type="button" id="cr-copy-preview" class="btn secondary">Copy preview</button>
+            </div>
+          </div>
+          <p id="cr-preview-ack" class="cr-meta-note" style="margin-top:10px;color:#dfe5eb;"></p>
+          <pre id="cr-preview-pre" class="cr-preview-pre"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Guidelines & Implementation Status -->
+  <section class="section rule-top" id="implementation-status">
+    <div class="wrap">
+      <div class="cr-grid-2">
+        <div class="cr-card">
+          <div class="eyebrow">Community Guidelines &amp; Moderation</div>
+          <h3>How review works</h3>
+          <ul class="cr-list">
+            <li><strong>Civil challenge:</strong> critique claims, methods, and assumptions — never people.</li>
+            <li><strong>Observation vs. inference:</strong> state what was measured or cited separately from what you infer.</li>
+            <li><strong>Disclose AI assistance:</strong> AI agreement is never independent validation.</li>
+            <li><strong>Human moderation before display:</strong> submissions enter a pending review queue; declined items receive a clear reason and a revision/appeal path.</li>
+            <li><strong>Corrections with chronology:</strong> accepted entries keep dated version notes rather than silent rewrites.</li>
+            <li><strong>Posting ≠ validation:</strong> appearing on The Fifth Corner, or receiving community feedback, does not make a claim confirmed.</li>
+            <li><strong>Attribution:</strong> contributors are attributed as they choose (display name or Anonymous), and version history is retained.</li>
+          </ul>
+        </div>
+        <div class="cr-card">
+          <div class="eyebrow">Architecture Proposal</div>
+          <h3>Implemented vs. Planned</h3>
+          <p>See <code>reviews/community-research-architecture-proposal.md</code> in this draft PR for the full Netlify/GitHub storage, free-tier quota, anti-spam, and privacy design.</p>
+          <div class="cr-table-wrap">
+            <table class="cr-table">
+              <thead>
+                <tr><th>Capability</th><th>This Prototype</th><th>Planned Production</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Prior-research lookup</td><td>Client-side normalized DOI/URL/topic search over 4 public seed records</td><td>Static build-time index of approved public records</td></tr>
+                <tr><td>Differing views</td><td>Side-by-side comparison cards with evidence tiers, no voting</td><td>Versioned JSON/Markdown records merged via PR</td></tr>
+                <tr><td>Submissions</td><td>Local-only validation &amp; preview bundle (zero network POST)</td><td>Netlify Forms / Function intake → private moderation queue → human-approved PR</td></tr>
+                <tr><td>Anti-abuse &amp; privacy</td><td>No PII collected; safe DOM rendering (<code>textContent</code>)</td><td>Honeypot + Turnstile + rate limits + CSP + no public emails</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="wrap"><div class="footer-inner"><div><a href="index.html" aria-label="Kayyamanu introduction" class="brand"><img class="brand-graphic" src="assets/kayyamanu-logo-dark.png" alt="" width="210" height="50"><span class="brand-fallback" aria-hidden="true">KA<b>YY</b>AMANU</span></a><p class="foot-sub">Learning and Questioning Everything. Independent inquiry in motion, measurement, and perspective. Scientific claims remain open to correction.</p></div><div class="footer-links"><a href="method.html">Research method</a><a href="research.html">Research record</a><a href="community.html">The Fifth Corner</a><a href="about.html">About</a></div></div><div class="copyright">© 2026 Justin Gwynn · Kayyamanu · Why, Twice.</div></div></footer>
+</body>
+</html>
