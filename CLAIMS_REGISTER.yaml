@@ -4,16 +4,19 @@ project: Kayyamanu
 claims:
   - id: POV-001
     title: "Different observers can access different aspects of one event"
-    statement: "A fixed event may present different visible features to observers at different locations."
+    statement: "A fixed event may present different visible features to observers at different locations. Justin Gwynn has confirmed the four-corners thought experiment as the foundational premise of Kayyamanu: the open question is whether our shared physical vantage point and observational coverage could limit discovery (the Corner 1 conjecture)."
     status: analogy
-    assumptions: "Ordinary optical observation, limited sightlines."
-    evidence: "Illustrative street-corner scenario: a hat divided by a front-to-back seam into black and white halves. The owner corrected this visual detail on 2026-12-18; it is not a novel physical law."
-    alternative: "All observations may be explained by ordinary geometry and occlusion."
-    next_test: "Use a fixed scene and calibrated viewpoints; compare visible information."
-    falsification: "A claimed missing feature is actually visible under the stated geometry."
-    origin: "Justin Gwynn's four-observer illustration; fifth viewpoint is an editorial extension."
-    ai_disclosure: "AI-assisted explanatory draft; hat geometry corrected at Justin Gwynn's direction."
-    revision: 2
+    assumptions: "Ordinary optical observation, limited sightlines. Fixed scene: the same person, position, posture, hat, clothing, light and geometry; only the observers change position. Hat divided black/white by a longitudinal seam running front to back. Clothing divided blue/orange by a plane perpendicular to the hat seam, separating front from back."
+    evidence: "Illustrative street-corner scenario with four colors on two perpendicular partitions of one person. Illustrative orientation (a drawing choice, not specified by the founder): black left, white right, blue front, orange back; overhead view with the person facing up. Corner 1 (front-left): Black + Blue, the vantage-point analogy. Corner 2 (front-right): White + Blue. Corner 3 (rear-right): White + Orange. Corner 4 (rear-left): Black + Orange. The Combined view is an explanatory teaching extension showing all four colors and both perpendicular axes, not a fifth omniscient observer. Dominant visibility is schematic; a real oblique viewpoint may partially see both sides. The geometry was corrected by the founder on 2026-12-18 (issues #1, #2, #3). It is not a novel physical law."
+    documented_context: "Context cited on the landing page, kept separate from the conjecture and not offered as proof: (1) only two spacecraft, Voyager 1 (2012) and Voyager 2 (2018), are confirmed to have crossed the heliopause and made in-situ interstellar measurements; remote observations beyond the heliosphere are abundant (https://science.nasa.gov/mission/voyager/interstellar-mission/); (2) no human-made spacecraft has left the Milky Way; other galaxies are observed remotely (https://science.nasa.gov/universe/galaxies/); (3) the solar system takes roughly 230 million years to orbit the Galactic Center, so 400 years of telescopic observation is about 0.00017% of one such orbit in elapsed time; this does not confine all scientific evidence to 400 years (https://science.nasa.gov/solar-system/solar-system-facts/)."
+    analogy_note: "Seasonal analogy (motivation to investigate, not proof of new laws): describing a full cycle of seasons after directly experiencing only a tiny part of winter; the measurements may be accurate, yet spring could reveal more."
+    conjecture: "Whether our shared physical vantage point and observational coverage could limit what we discover. Established science accurately describes and predicts what we observe, and existing physics already compares reference frames. The conjecture does not assert that established laws are false and claims no demonstrated alternative laws."
+    alternative: "All observations may be explained by ordinary geometry and occlusion. Any apparent vantage-point limit may be addressed by existing observations, remote sensing, historical records and established transformations between reference frames."
+    next_test: "Use a fixed scene and calibrated viewpoints; compare visible information. State any proposed physical limitation as a specific, falsifiable claim before testing it."
+    falsification: "A claimed missing feature is actually visible under the stated geometry. A claimed limit on discovery would also need to survive comparison with the full range of existing observations and records."
+    origin: "Justin Gwynn's four-observer illustration; fifth viewpoint is an editorial extension. Founder confirmation of the premise recorded in GitHub issues #2 and #3 (2026-12-18)."
+    ai_disclosure: "AI-assisted explanatory draft; hat geometry corrected at Justin Gwynn's direction; orthogonal four-color geometry and Corner 1 premise drafted by Hypatia for review. Review draft only; not scientifically validated."
+    revision: 3
   - id: MOT-001
     title: "Nested translating reference frames"
     statement: "For collinear nonrelativistic translating frames, relative velocities add algebraically."
