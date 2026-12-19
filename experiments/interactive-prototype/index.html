@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review prototype — nested motion, and points versus lines</title>
+  <meta name="description" content="Isolated review-only prototype of Animation 4 nested motion and Animation 6 perceptual integration from Kayyamanu issue 4. Not a production page.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='none' stroke='%23e2b970' stroke-width='1.2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="prototype.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to prototype</a>
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <p class="eyebrow">Kayyamanu · review-only prototype</p>
+      <p class="wordmark">Kayya<b>manu</b></p>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-intro wrap">
+      <p class="kicker">Refs #4 · Animation 4 and Animation 6 · editorial review draft</p>
+      <h1>Nested motion, and points versus lines</h1>
+      <p class="lede">Two schematic illustrations from the master animation storyboard. The boat keeps every local motion running while the view changes parent frame. The starfield keeps apparent sky motion and the integration interval independent. Neither panel states a new physical law.</p>
+      <p class="banner">Review-only prototype. It is not linked from the production site. Do not merge or deploy without Justin's approval.</p>
+      <ul class="boundary-list">
+        <li><strong>Established Kinematics</strong> — rigid-body velocity, translating vector addition, and rotating-frame ω × r.</li>
+        <li><strong>Perceptual Integration Model</strong> — the same synthetic stars drawn as points or as curved streaks according to the integration window.</li>
+        <li><strong>Open Founder Question — Not Validated Physics</strong> — the question about a science built only from lines, left unanswered.</li>
+      </ul>
+      <h2 class="assume-title">Assumptions carried by both panels</h2>
+      <ul class="assume">
+        <li>2D schematic projection, plus separate side and rear cues for optional roll and pitch.</li>
+        <li>Idealized circular track fixed in the boat, run at a constant angular speed.</li>
+        <li>Schematic units (su), not a survey of a real boat, car, or insect.</li>
+        <li>Synthetic starfield with a fixed seed, not a star catalog and not a photograph.</li>
+        <li>The shore window recenters on fixed piers so a steady translation stays on screen. Recentering is a display choice.</li>
+      </ul>
+    </section>
+
+    <section class="panel wrap" id="nested-motion" aria-labelledby="boat-title">
+      <div class="panel-head">
+        <p class="badge established">Established Kinematics</p>
+        <h2 id="boat-title">Animation 4 — Nested motion (the boat)</h2>
+      </div>
+      <p>A fly inside a small glass box, fixed on a small radio-controlled car, on the flat carriage of a children's train. The train loops on a circular track inside the cutaway belly of a boat moving on water relative to the shore. The train stays in the hull. The RC car stays on the carriage.</p>
+      <blockquote>
+        <p>What is the velocity of the fly? Relative to the box? The car? The train? The boat? The shore? The motion had all those layers before we selected one.</p>
+        <footer>Narration quoted from issue #4. Editorial illustration, not a measurement.</footer>
+      </blockquote>
+
+      <div class="layout">
+        <div class="stage-col">
+          <div class="stage">
+            <canvas id="boat-canvas" role="img" aria-labelledby="boat-canvas-desc"></canvas>
+          </div>
+          <p id="boat-canvas-desc" class="caption">Plan schematic, cutaway hull. The active reference frame locks the camera. Traces show the fly's path in each selected parent frame: solid for the shore, dashed for the boat, dotted for the train, dash-dot for the RC car, and open circles for the glass box. The glass box is fixed on the RC car, so those two traces share one locus.</p>
+          <div class="stage attitude-stage">
+            <canvas id="attitude-canvas" class="attitude" role="img" aria-labelledby="attitude-desc"></canvas>
+          </div>
+          <p id="attitude-desc" class="caption">Side and rear cues for optional gentle roll and pitch. The waterline stays level. The hull, track, carriage, car, box, and fly rock together, so the train remains in the belly. Plan coordinates use the small-angle model and do not shift.</p>
+          <div id="helix-panel" class="helix-panel" hidden>
+            <div class="stage">
+              <canvas id="helix-canvas" role="img" aria-labelledby="helix-desc"></canvas>
+            </div>
+            <p id="helix-desc" class="caption"><strong>Established Kinematics.</strong> Helical-path illustration, the classical example named in issue #4: a circular path in a plane, plus steady translation of its center along the plane's normal, is a helix. This is established kinematics, not a new force law. The boat's translation lies in the track plane, so the train's shore-frame path is a trochoid. The helix is a separate diagram.</p>
+          </div>
+          <p id="containment" class="containment" data-state="pending">Containment check pending.</p>
+          <p id="boat-status" class="visually-hidden" aria-live="polite"></p>
+        </div>
+
+        <div class="controls">
+          <fieldset>
+            <legend>Reference frame</legend>
+            <p class="hint" id="frame-hint">All local motions keep running. Arrow keys move the selection when a frame radio is focused. Keys 1 through 6 select a frame when focus is outside a slider.</p>
+            <div class="segment" role="radiogroup" aria-describedby="frame-hint">
+              <label class="seg" for="frame-shore"><input type="radio" name="frame" id="frame-shore" value="shore" checked> Shore</label>
+              <label class="seg" for="frame-boat"><input type="radio" name="frame" id="frame-boat" value="boat"> Boat</label>
+              <label class="seg" for="frame-train"><input type="radio" name="frame" id="frame-train" value="train"> Train</label>
+              <label class="seg" for="frame-car"><input type="radio" name="frame" id="frame-car" value="car"> RC car</label>
+              <label class="seg" for="frame-box"><input type="radio" name="frame" id="frame-box" value="box"> Glass box</label>
+              <label class="seg" for="frame-fly"><input type="radio" name="frame" id="frame-fly" value="fly"> Fly</label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Trajectory traces and parent frames</legend>
+            <ul class="trace-list">
+              <li>
+                <label for="trace-shore"><input type="checkbox" id="trace-shore" checked> Shore frame</label>
+                <svg class="swatch" viewBox="0 0 56 10" aria-hidden="true"><line x1="1" y1="5" x2="55" y2="5" stroke="#e2b970" stroke-width="2"/></svg>
+                <span class="hint">solid</span>
+              </li>
+              <li>
+                <label for="trace-boat"><input type="checkbox" id="trace-boat" checked> Boat frame</label>
+                <svg class="swatch" viewBox="0 0 56 10" aria-hidden="true"><line x1="1" y1="5" x2="55" y2="5" stroke="#8eb5cf" stroke-width="2" stroke-dasharray="8 5"/></svg>
+                <span class="hint">dashed</span>
+              </li>
+              <li>
+                <label for="trace-train"><input type="checkbox" id="trace-train" checked> Train frame</label>
+                <svg class="swatch" viewBox="0 0 56 10" aria-hidden="true"><line x1="1" y1="5" x2="55" y2="5" stroke="#e9e7e0" stroke-width="2" stroke-dasharray="1.5 4.5" stroke-linecap="round"/></svg>
+                <span class="hint">dotted</span>
+              </li>
+              <li>
+                <label for="trace-car"><input type="checkbox" id="trace-car"> RC car frame</label>
+                <svg class="swatch" viewBox="0 0 56 10" aria-hidden="true"><line x1="1" y1="5" x2="55" y2="5" stroke="#d7c4a2" stroke-width="2" stroke-dasharray="10 4 2 4"/></svg>
+                <span class="hint">dash-dot</span>
+              </li>
+              <li>
+                <label for="trace-box"><input type="checkbox" id="trace-box"> Glass box frame</label>
+                <svg class="swatch" viewBox="0 0 56 10" aria-hidden="true"><circle cx="8" cy="5" r="2.2" fill="none" stroke="#d7edff"/><circle cx="22" cy="5" r="2.2" fill="none" stroke="#d7edff"/><circle cx="36" cy="5" r="2.2" fill="none" stroke="#d7edff"/><circle cx="50" cy="5" r="2.2" fill="none" stroke="#d7edff"/></svg>
+                <span class="hint">open circles</span>
+              </li>
+            </ul>
+            <p class="hint">Parent frames are named on the diagram. The glass-box path and the RC-car path are the same curve because the box is fixed to the car. Circles and the dash-dot line are two styles for that shared locus.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Parameters</legend>
+            <div class="control">
+              <label for="slider-boat">Boat translation speed <output id="out-boat" for="slider-boat">0.62 su/s</output></label>
+              <input id="slider-boat" type="range" min="0" max="1.2" step="0.01" value="0.62" aria-describedby="hint-boat">
+              <p id="hint-boat" class="hint">Steady translation relative to the shore. Arrow keys change the focused slider.</p>
+            </div>
+            <div class="control">
+              <label for="slider-train">Train loop angular speed <output id="out-train" for="slider-train">0.72 rad/s</output></label>
+              <input id="slider-train" type="range" min="0" max="1.4" step="0.01" value="0.72" aria-describedby="hint-train">
+              <p id="hint-train" class="hint">Constant angular speed on the circular track. Tangential speed is Rω, a vector along the tangent.</p>
+            </div>
+            <div class="control">
+              <label for="slider-car">RC car local shuttle speed <output id="out-car" for="slider-car">0.42 su/s</output></label>
+              <input id="slider-car" type="range" min="0" max="0.9" step="0.01" value="0.42" aria-describedby="hint-car">
+              <p id="hint-car" class="hint">Peak speed along the flat carriage. Amplitude stays inside the carriage.</p>
+            </div>
+            <div class="control">
+              <label for="slider-fly">Fly local motion <output id="out-fly" for="slider-fly">0.70</output></label>
+              <input id="slider-fly" type="range" min="0" max="1" step="0.01" value="0.70" aria-describedby="hint-fly">
+              <p id="hint-fly" class="hint">Rate of the prescribed Lissajous path inside the glass box. Amplitude stays inside the box.</p>
+            </div>
+            <label class="toggle" for="toggle-roll"><input type="checkbox" id="toggle-roll"> Optional gentle boat roll (rotating-frame cue, clearly labeled)</label>
+            <label class="toggle" for="toggle-pitch"><input type="checkbox" id="toggle-pitch"> Optional gentle boat pitch (rotating-frame cue, clearly labeled)</label>
+            <label class="toggle" for="toggle-vectors"><input type="checkbox" id="toggle-vectors" checked> Show the fly's relative-velocity arrow</label>
+            <label class="toggle" for="toggle-helix"><input type="checkbox" id="toggle-helix"> Helical-path illustration (established kinematics, not a new force law)</label>
+            <div class="btn-row">
+              <button type="button" id="btn-pause" aria-pressed="false">Pause</button>
+              <button type="button" id="btn-clear" class="secondary">Clear traces</button>
+            </div>
+            <p id="reduced-note" class="hint" hidden>Motion starts paused because this system asks for reduced motion. Play runs the schematic.</p>
+          </fieldset>
+        </div>
+      </div>
+
+      <div class="readout" id="vector-readout">
+        <h3>Live vector velocity of the fly</h3>
+        <p id="readout-frame">Relative to the shore.</p>
+        <ul class="speeds" id="frame-speeds">
+          <li id="speed-shore"><span>Shore</span><output>0 su/s</output><small>inertial in this schematic</small></li>
+          <li id="speed-boat"><span>Boat</span><output>0 su/s</output><small>translating frame, no yaw</small></li>
+          <li id="speed-train"><span>Train</span><output>0 su/s</output><small>rotating frame</small></li>
+          <li id="speed-car"><span>RC car</span><output>0 su/s</output><small>rotating with the train</small></li>
+          <li id="speed-box"><span>Glass box</span><output>0 su/s</output><small>fixed on the RC car</small></li>
+          <li id="speed-fly"><span>Fly</span><output>0 su/s</output><small>zero in its own frame</small></li>
+        </ul>
+        <p class="hint">These six numbers are the fly's speed relative to six frames. They are six answers, not six terms to add.</p>
+
+        <h4>Translating vector addition</h4>
+        <p class="fine">With no yaw, the fly's shore velocity is the vector sum of the boat's translation and the fly's velocity relative to the boat. Add the arrows.</p>
+        <p id="readout-vectors" class="mono"></p>
+        <div class="diagram">
+          <canvas id="add-canvas" role="img" aria-labelledby="add-desc"></canvas>
+        </div>
+        <p id="add-desc" class="caption">Left: head-to-tail vector addition, the correct shore velocity. Right: the raw speeds laid end to end, which is not a velocity.</p>
+
+        <h4>Rotating-frame kinematics</h4>
+        <p class="fine">The turning train changes the carriage basis. A point fixed in that basis has velocity ω × r. Roll and pitch, when enabled, add an out-of-plane ω × r. The measured train-frame velocity is the derivative of the carriage coordinates, after ω × r is removed.</p>
+        <p id="readout-rotate" class="mono"></p>
+        <p id="readout-vz"></p>
+
+        <h4>Raw speeds stay unsummed</h4>
+        <p id="readout-compare" class="mono"></p>
+        <p id="readout-warning" class="warning">Raw speed magnitudes must not be summed indiscriminately. |a| + |b| equals |a + b| only in the special case where the vectors are parallel and point the same way.</p>
+        <p id="readout-identity" class="fine"></p>
+      </div>
+    </section>
+
+    <section class="panel wrap rule-top" id="points-lines" aria-labelledby="stars-title">
+      <div class="panel-head">
+        <p class="badge perception">Perceptual Integration Model</p>
+        <h2 id="stars-title">Animation 6 — Points versus lines</h2>
+      </div>
+      <p>The same synthetic stars, two independent controls. Apparent angular sky motion is one setting. The observer or instrument integration interval is the other. A short window registers points. A longer window, relative to that apparent motion, registers curved streaks. Distance from the pole changes streak length as well.</p>
+      <p class="warning">This is a perceptual integration illustration, after the exposure idea in NASA's <a href="https://science.nasa.gov/wp-content/uploads/2023/09/Astrophotography_Guide.pdf">Astrophotography Guide (PDF)</a>. Star trails here are not inferred from an orbital ratio. This panel does not claim that Venus or Saturn observers necessarily see lines.</p>
+
+      <div class="layout">
+        <div class="stage-col">
+          <div class="stage sky-stage">
+            <canvas id="star-canvas" role="img" aria-labelledby="star-canvas-desc"></canvas>
+          </div>
+          <p id="star-canvas-desc" class="caption">Synthetic starfield rotating about a schematic pole. The highlighted star is the same object at every setting. Curvature follows the circular apparent motion during the integration window.</p>
+          <p id="star-mode" class="mode-line">Appearance pending.</p>
+          <p id="star-status" class="visually-hidden" aria-live="polite"></p>
+        </div>
+        <div class="controls">
+          <fieldset>
+            <legend>Independent controls</legend>
+            <div class="control">
+              <label for="slider-sky">Apparent angular sky motion <output id="out-sky" for="slider-sky">12 °/s</output></label>
+              <input id="slider-sky" type="range" min="0" max="40" step="0.1" value="12" aria-describedby="hint-sky">
+              <p id="hint-sky" class="hint">Apparent rate of the synthetic sky about the pole. Schematic degrees per second. Independent of the integration interval.</p>
+            </div>
+            <div class="control">
+              <label for="slider-integrate">Perceptual integration interval <output id="out-integrate" for="slider-integrate">0.05 s</output></label>
+              <input id="slider-integrate" type="range" min="0" max="8" step="0.01" value="0.05" aria-describedby="hint-integrate">
+              <p id="hint-integrate" class="hint">Exposure or integration window. Independent of the apparent sky rate. Zero rate stays points at every window length.</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="btn-points">Short interval (points)</button>
+              <button type="button" id="btn-streaks" class="secondary">Longer interval (streaks)</button>
+            </div>
+            <p class="hint">The presets change only the integration interval. They leave the apparent sky rate where it is.</p>
+            <p id="star-product" class="mono"></p>
+          </fieldset>
+          <div class="note">
+            <p>Swept angle at the sky is rate × interval. A star far from the pole sweeps a longer path than a star near the pole during that same angle. The drawing uses one seeded field for every setting.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel wrap rule-top" id="open-question" aria-labelledby="question-title">
+      <div class="panel-head">
+        <p class="badge conjecture">Open Founder Question — Not Validated Physics</p>
+        <h2 id="question-title">If the record were only lines</h2>
+      </div>
+      <p class="question">What science might develop if all they ever perceived were lines?</p>
+      <p>Issue #4 poses that question as the founder's conjecture, joining nested motion with sensory integration. This prototype does not answer it, does not test it, and does not treat it as a result. Venus and Saturn observers are not asserted to see lines. Habitability, calendars, and cycle counts are outside this page.</p>
+      <p class="fine">Author of this page: Hypatia (via Grok Build coding worker), from the founder-directed storyboard in issue #4. AI-assisted illustration. Agreement among assistants is not evidence.</p>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <p>Isolated file set under <code>experiments/interactive-prototype/</code>. Production pages on <code>main</code> are unchanged. <a href="https://github.com/justingwynn24-png/Kayyamanu/issues/4">Kayyamanu issue #4</a>.</p>
+      <p>Do not merge or deploy without Justin's approval.</p>
+    </div>
+  </footer>
+  <script src="prototype.js"></script>
+</body>
+</html>
