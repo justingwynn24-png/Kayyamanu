@@ -12,7 +12,7 @@
 
 > **Scope note.** This draft restates the master brief in #4 as a structured, reviewable storyboard. It does not create a new theory, change any definition, claim new physical validation, or treat AI agreement as evidence. All timings, narration, camera placements, visual treatments, on-screen wording, captions and alt-text below are **editorial suggestions** for Justin's review, not founder-approved final assets. Narration lines quoted from #4 are reproduced as given; any additional wording is marked *(editorial draft for Justin's review)*.
 >
-> **Geometry note.** The geometry below follows founder clarifications #2, #3 and #4: the hat is divided black/white by a longitudinal front-to-back seam, **and** the clothing is divided blue/orange by a plane perpendicular to that seam (front versus back). `media/README.md` and `COORDINATION.md` on `main` still carry the earlier note that the clothing stays neutral; the unmerged review draft PR #6 (`hypatia/corner-1-landing-premise`) proposes updating both to the orthogonal four-color geometry. This storyboard file does not edit those documents. See ambiguity A-02.
+> **Geometry note.** The geometry below follows founder clarifications #2, #3 and #4: the hat is divided black/white by a longitudinal front-to-back seam, **and** the clothing is divided blue/orange by a plane perpendicular to that seam (front versus back). PR #6 (`hypatia/corner-1-landing-premise`) was merged into `main` on 2026-12-18 (Pacific Time), updating `media/README.md`, `COORDINATION.md`, `CLAIMS_REGISTER.yaml`, and the site pages to this orthogonal four-color geometry. See ambiguity A-02.
 
 ## Evidence-label key
 
@@ -45,7 +45,7 @@ Labels follow the founder brief in #4 and the task brief, and are mapped to the 
   - **Hat:** black/white, divided by a longitudinal seam running front to back.
   - **Clothing:** blue/orange, divided by a plane perpendicular to the hat seam (front versus back).
   - **Schematic dominant color pairs:** Corner 1 = black + blue; Corner 2 = white + blue; Corner 3 = white + orange; Corner 4 = black + orange. Corner 1 is the black + blue view.
-  - Illustrative orientation used in the landing-page review draft (#6), a drawing choice not specified by Justin: black left, white right, blue front, orange back; overhead view with the person facing up. Corner 1 front-left, Corner 2 front-right, Corner 3 rear-right, Corner 4 rear-left. *(Editorial suggestion; see A-03.)*
+  - Illustrative orientation adopted on `main` via PR #6 (merged 2026-12-18 PT), a drawing choice not specified by Justin: black left, white right, blue front, orange back; overhead view with the person facing up. Corner 1 front-left, Corner 2 front-right, Corner 3 rear-right, Corner 4 rear-left. *(Editorial suggestion; see A-03.)*
   - Do not change clothes, position, lighting or person between viewpoints. Keep the person, hat, clothing and scene geometry fixed; only the observers change position.
   - **Schematic dominant-visibility caveat:** dominant visibility is a schematic convention; label it. Real oblique sightlines can show both sides. Do not imply that oblique observers physically see only one color.
   - **Combined (fifth) view:** a teaching extension that combines observations and shows all four colors and both perpendicular axes. It is **not** an omniscient observer.
@@ -433,7 +433,7 @@ This storyboard restates already-developed work. It does not invent a new Gear T
 None of these is resolved by invention in this draft.
 
 - **A-01 Runtime.** #4 says roughly 4–5 minutes, flexible, but the per-clip ranges sum to 205–305 s (about 3 min 25 s to 5 min 5 s). Which total is intended, and should transitions be counted inside or outside clip durations?
-- **A-02 Geometry documents on `main`.** `media/README.md` and `COORDINATION.md` on `main` still say the clothing stays neutral. Should this storyboard wait for PR #6 (which proposes the orthogonal four-color update) before review is finalised?
+- **A-02 Geometry documents on `main` (resolved 2026-12-18 PT).** PR #6 (`hypatia/corner-1-landing-premise`) merged into `main` on 2026-12-18 (Pacific Time), updating `media/README.md` and `COORDINATION.md` from the earlier neutral-clothing note to the orthogonal four-color geometry. Retained here for record continuity.
 - **A-03 Orientation and corner placement.** The black-left / white-right / blue-front / orange-back orientation and the front-left = Corner 1 placement come from the landing-page review draft as a drawing choice, not from Justin. Confirm, and confirm the person's facing direction in the overhead shot and POV cuts.
 - **A-04 Observation-limits placement.** Should the #3 limits appear inside Animation 1 (as drafted) or as a separate short segment after it on the landing page?
 - **A-05 Fly imagery.** Confirm how the exterior fly "may hit the windshield" is depicted so it is clearly non-graphic and not a fatality animation.

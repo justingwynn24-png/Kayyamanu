@@ -43,7 +43,7 @@
 .axis-clothing{top:50%;left:calc(50% - 118px);width:236px;border-top:2px dashed var(--gold);transform:translateY(-1px)}
 .axis-clothing span{display:none}
 .intersection.combined .axis,.intersection[data-state='combined'] .axis{opacity:1}
-.quad{display:none!important;position:absolute;font-size:9px;font-weight:750;line-height:1.2;text-align:center;color:#0a1119;background:#ffffffd9;border-radius:3px;padding:1px 4px;z-index:3}
+.quad{display:none;position:absolute;font-size:9px;font-weight:750;line-height:1.2;text-align:center;color:#0a1119;background:#ffffffd9;border-radius:3px;padding:1px 4px;z-index:3}
 .q-fl{left:6px;top:8px}.q-fr{right:6px;top:8px}.q-rr{right:6px;bottom:8px}.q-rl{left:6px;bottom:8px}
 .intersection[data-state='combined'] .quad{display:block}
 .observer.corner1{border-color:var(--gold);box-shadow:0 0 0 3px #e2b97055,0 3px 15px #0a111944}
