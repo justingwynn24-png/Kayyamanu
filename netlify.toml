@@ -6,3 +6,30 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Review-only / internal repository paths are not part of the public website.
+# `publish = "."` uploads the whole repository root, so these files would
+# otherwise be served at HTTP 200 by direct URL. Each rule uses status 404 with
+# force = true so the rule applies even though the static file exists
+# (Netlify "shadowing": without force, an existing file wins over the rule).
+# The target /404.html is intentionally absent; Netlify then serves its default
+# 404 page with status 404. No public HTML page links to these paths.
+# Refs #12. Review-only draft.
+
+[[redirects]]
+  from = "/reviews/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/media/storyboards/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/scripts/*"
+  to = "/404.html"
+  status = 404
+  force = true
