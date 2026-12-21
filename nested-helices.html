@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1119">
+<meta name="description" content="Continuous 7-tier 3D nested-helix observatory from the Local Group and expanding galaxy clusters down through moving stars, the helical Solar System, the braided Earth–Moon system, rotating continents, and Cathedral City.">
+<title>Nested Cosmic Helices — 3D Observatory | Kayyamanu</title>
+<link rel="icon" type="image/png" href="assets/kayyamanu-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/nested-helices.css">
+<script defer src="assets/site.js"></script>
+<script defer src="assets/nested-helices.js"></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="header"><nav class="nav wrap" aria-label="Main navigation"><a class="brand" aria-label="Kayyamanu introduction" href="index.html"><img class="brand-graphic" src="assets/kayyamanu-logo-dark.png" alt="" width="210" height="50"><span class="brand-fallback" aria-hidden="true">KA<b>YY</b>AMANU</span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-navigation">Menu</button><div class="nav-links" id="site-navigation"><a href="home.html">Home</a><a href="perspectives.html">Perspectives</a><a href="gear-theory.html">Gear Theory</a><a href="saturn.html">Saturn</a><a href="research.html">Research</a><a href="community.html">The Fifth Corner</a><a href="method.html">Method</a><a href="about.html">About</a></div></nav></header>
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <div class="eyebrow">Interactive 3D Observatory · Visual Inquiry Tool</div>
+    <h1>Nested Cosmic Helices — Google Earth with Motion.</h1>
+    <p class="lede">A continuous 7-tier 3D observatory from the Local Group and expanding galaxy clusters down through moving neighboring stars, the helical Solar System, the braided Earth–Moon system, rotating continents, and Cathedral City — with zoom-coupled time scaling and persistent sky anchors.</p>
+    <p><a href="gear-theory.html">Gear Theory</a> · <a href="research.html">Research record</a> · <a href="experiments/interactive-prototype/index.html">Kinematics Prototype</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="obs-toolbar">
+      <div>
+        <h2>Continuous 7-Tier 3D Observatory</h2>
+        <p class="muted">Scroll or pinch on the 3D viewport, drag the Continuous Zoom slider, or click any tier below to fly smoothly from the Local Cluster all the way down to Cathedral City while time scales automatically.</p>
+      </div>
+      <div class="obs-toolbar-group" role="group" aria-label="Playback and camera controls">
+        <button id="btn-play" class="obs-btn obs-btn-primary" type="button" aria-pressed="true">Pause</button>
+        <button id="btn-dive" class="obs-btn" type="button">Dive In (+)</button>
+        <button id="btn-pull" class="obs-btn" type="button">Pull Back (−)</button>
+        <button id="btn-reset" class="obs-btn" type="button">Reset Angle</button>
+      </div>
+    </div>
+
+    <div id="helices-stage" class="helices-stage">
+      <canvas id="helices-canvas" aria-label="Interactive 7-tier 3D nested cosmic helices observatory"></canvas>
+    </div>
+
+    <div class="obs-panel">
+      <div class="obs-zoom-row">
+        <label class="obs-mono-label" for="zoom-slider">Continuous Zoom (City 0.0 ↔ Local Cluster 6.0)</label>
+        <input id="zoom-slider" class="obs-range" type="range" min="0" max="6" step="0.01" value="6.00">
+        <span id="zoom-readout" class="obs-mono-readout">Tier 6 — Local Group &amp; Expanding Cosmos</span>
+      </div>
+
+      <div id="tier-buttons" class="tier-bar" role="group" aria-label="Jump to scale tier"></div>
+
+      <div class="obs-controls-row">
+        <div class="obs-controls-group">
+          <label class="obs-field">
+            <input id="toggle-autotime" type="checkbox" checked>
+            <span>Auto-Scale Time with Zoom</span>
+          </label>
+          <label class="obs-field" for="speed-select">
+            <span>Speed</span>
+            <select id="speed-select" class="obs-select"></select>
+          </label>
+          <label class="obs-field" for="city-select">
+            <span>Surface City</span>
+            <select id="city-select" class="obs-select"></select>
+          </label>
+        </div>
+
+        <div class="obs-scrubber">
+          <label class="obs-mono-label" for="year-slider">1-Yr Phase</label>
+          <input id="year-slider" class="obs-range" type="range" min="0" max="1" step="0.005" value="1">
+          <span id="year-readout" class="obs-day-readout">Day 365</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section rule-top">
+  <div class="wrap">
+    <h2>Nested Motion Controls</h2>
+    <p class="muted">Toggle parent-motion stacking off to see how flat textbook loops appear in a frozen frame; toggle it back on to restore true 3D helices across all 7 tiers.</p>
+    <div class="obs-toggles-grid">
+      <label class="obs-toggle"><input type="checkbox" data-flag="stackParentMotion" checked><span>Stack Parent Motion (True Helices)</span></label>
+      <label class="obs-toggle"><input type="checkbox" data-flag="parentSkyAnchors" checked><span>Parent Sky Anchors (Moon / Sun / Galactic)</span></label>
+      <label class="obs-toggle"><input type="checkbox" data-flag="heliosphereForwardPlane" checked><span>Sun Forward Plane &amp; ~120 AU Heliosphere</span></label>
+      <label class="obs-toggle"><input type="checkbox" data-flag="trails" checked><span>3D Motion Trails &amp; 1-Yr Path Ribbon</span></label>
+      <label class="obs-toggle"><input type="checkbox" data-flag="velocityVectors" checked><span>3D Velocity Vectors</span></label>
+      <label class="obs-toggle"><input type="checkbox" data-flag="hubbleExpansion" checked><span>Hubble Inter-Cluster Expansion</span></label>
+      <label class="obs-toggle"><input type="checkbox" data-flag="labels" checked><span>3D Object Labels</span></label>
+    </div>
+  </div>
+</section>
+
+<section class="section rule-top">
+  <div class="wrap">
+    <h2>Zoom-Coupled Time Scale Across All 7 Tiers</h2>
+    <p class="muted">Because cosmic periods span 13+ orders of magnitude — from a 24-hour Earth rotation to a 230-million-year Galactic orbit and a 4.5-billion-year Milky Way–Andromeda transit — zooming automatically shifts the clock so motion stays visible at every level.</p>
+    <div class="obs-table-wrap" tabindex="0">
+      <table class="obs-table">
+        <thead>
+          <tr>
+            <th scope="col">Scale Tier</th>
+            <th scope="col">Physical View Span</th>
+            <th scope="col" class="num">Auto Time Rate</th>
+            <th scope="col" class="num">1 Earth Year Takes</th>
+            <th scope="col" class="num">1 Galactic Orbit (230 Myr)</th>
+            <th scope="col" class="num">1 M31 Transit (4.5 Gyr)</th>
+          </tr>
+        </thead>
+        <tbody id="epoch-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section rule-top">
+  <div class="wrap">
+    <h2>Live Telemetry — Unscaled Speeds, 1-Year &amp; 1-Galactic-Orbit Paths</h2>
+    <p class="muted">Exact astrophysical figures (uncompressed). Because velocities are 3D vectors pointing in different directions, the measured Solar System speed relative to the CMB (369.82 km/s) is the vector sum rather than an arithmetic sum of scalar speeds.</p>
+    <div class="obs-table-wrap" tabindex="0">
+      <table class="obs-table">
+        <thead>
+          <tr>
+            <th scope="col">Tier</th>
+            <th scope="col">Motion Component</th>
+            <th scope="col" class="num">Speed (km/s)</th>
+            <th scope="col" class="num">Speed (mph)</th>
+            <th scope="col" class="num">1-Year Path (km)</th>
+            <th scope="col" class="num">1-Year Path (AU)</th>
+            <th scope="col" class="num">1 Galactic Orbit Path</th>
+            <th scope="col">Reference Frame &amp; Tilt</th>
+          </tr>
+        </thead>
+        <tbody id="telemetry-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section rule-top">
+  <div class="wrap">
+    <h2>Kinematic Stacking &amp; Hubble–Lemaître Expansion</h2>
+    <p class="muted">A viewer on Earth's surface at latitude φ (defaulting to Cathedral City, CA at 33.78° N) traces the composite 3D vector sum of every nested frame, while unbound distant clusters separate according to the Hubble–Lemaître law (H₀ ≈ 67.4–73.0 km/s/Mpc):</p>
+    <div class="obs-eq-grid">
+      <div class="obs-eq-card">
+        <div class="obs-eq-label">Equation (1) — Nested Frame Position</div>
+        <div class="obs-eq-math">r_you(t) = r_LG(t) + r_MW(t) + r_Sun(t) + r_Earth(t) + r_spin(t, φ)</div>
+      </div>
+      <div class="obs-eq-card">
+        <div class="obs-eq-label">Equation (2) — Surface Spin &amp; Hubble Flow</div>
+        <div class="obs-eq-math">v_rot(φ) = 0.4651 · cos(φ) km/s &nbsp;|&nbsp; v_rec = H₀ · D</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section rule-top">
+  <div class="wrap">
+    <h2>Scientific Honesty, Display Assumptions &amp; Evidence Labels</h2>
+    <aside class="notice">
+      <p><strong>Visual &amp; Temporal Compression (Display Assumption):</strong> Real spatial scales from a city (10¹ km) to galaxy clusters (10²⁰ km) span 19 orders of magnitude, and orbital periods span 13+ orders of magnitude. Each tier uses logarithmic spatial compression and zoom-coupled time scaling so every moving galaxy, star, planet, moon, continent, and city remains visible in one continuous 3D camera. The tables above report exact unscaled astrophysical speeds and path distances.</p>
+    </aside>
+    <ul class="obs-honesty-list">
+      <li><strong>Established Kinematics (Frame Dependence):</strong> A closed ellipse in a co-moving parent frame and a 3D helix in a broader galactic or cluster frame describe the same physical trajectory under Galilean and Einsteinian relativity. Neither invalidates the other, while the nested-helix observatory exposes the multi-scale motion hidden by static single-frame diagrams.</li>
+      <li><strong>Established Cosmology (Where Expansion Acts):</strong> Hubble–Lemaître expansion increases distances between gravitationally unbound distant galaxy clusters (shown in Tier 6). Gravitationally bound systems — Earth, the Solar System, the Milky Way, and the Local Group — do not expand internally with the Hubble flow.</li>
+      <li><strong>Established Astrometry (Planets Ahead of the Sun Inside the Heliosphere):</strong> Because the ecliptic plane is tilted 60.2° to the Galactic plane (not 90°), JPL ephemerides combined with Hipparcos/Gaia velocities show every planet spends roughly half of each orbit ahead of the Sun's center along the Sun's Galactic velocity vector and half behind it (visible via the Tier 3 Forward Plane overlay). Voyager 1 (~121.6 AU, 2012) and Voyager 2 (~119 AU, 2018) confirmed the heliopause nose sits near ~120 AU, so all eight planets (Earth at 1 AU; Neptune at ~30 AU) cross ahead of the Sun while remaining deep inside the heliosphere.</li>
+      <li><strong>Kayyamanu Explanatory Framing:</strong> Visualizing ourselves as nested motions stacked across seven continuous scales ("Google Earth with motion") is a Kayyamanu visual inquiry tool — not a claim that established relativity is overturned.</li>
+    </ul>
+    <ul class="obs-sources">
+      <li><strong>Sources:</strong> Planck Collaboration 2018 (CMB dipole: Sun 369.82 km/s, Local Group ~620 km/s) · GRAVITY Collaboration / IAU (Solar galactic speed ~230 km/s, ~230 Myr orbit) · NASA Planetary Fact Sheet (Earth 29.78 km/s, Moon 1.022 km/s, equatorial spin 0.4651 km/s) · van der Marel et al. (MW–M31 approach ~110 km/s) · Hipparcos / Gaia DR3 (nearby star kinematics).</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="footer"><div class="wrap"><div class="footer-inner"><div><a href="index.html" aria-label="Kayyamanu introduction" class="brand"><img class="brand-graphic" src="assets/kayyamanu-logo-dark.png" alt="" width="210" height="50"><span class="brand-fallback" aria-hidden="true">KA<b>YY</b>AMANU</span></a><p class="foot-sub">Learning and Questioning Everything. Independent inquiry in motion, measurement, and perspective. Scientific claims remain open to correction.</p></div><div class="footer-links"><a href="method.html">Research method</a><a href="research.html">Research record</a><a href="community.html">The Fifth Corner</a><a href="about.html">About</a></div></div><div class="copyright">© 2026 Justin Gwynn · Kayyamanu · Why, Twice.</div></div></footer>
+</body>
+</html>
