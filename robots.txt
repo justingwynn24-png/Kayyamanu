@@ -1,0 +1,9 @@
+# Kayyamanu — https://kayyamanu.com/
+# robots.txt is advisory for well-behaved crawlers; it is not access control.
+User-agent: *
+Allow: /
+Disallow: /reviews/
+Disallow: /media/storyboards/
+Disallow: /scripts/
+
+Sitemap: https://kayyamanu.com/sitemap.xml
