@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Step 1: gear A (size 16) drives gear B (size 32) by a belt. One belt speed, so the bigger gear turns half as often: 0.5 turns per turn of A.
+
+00:00:08.000 --> 00:00:17.000
+Step 2: X drives S by one belt; a second pulley on S drives E by another. Ratios multiply: 0.5 × 0.333 = 0.167 turns of E per turn of X.
+
+00:00:17.000 --> 00:00:24.000
+Step 3: the same arithmetic with a bicycle chain and teeth: 16 and 32 teeth give 0.5 turns of B per turn of A.
+
+00:00:24.000 --> 00:00:32.000
+Step 4: chained ratios compose, R(X to E) = R(X to S) × R(S to E) = 2 × 3 = 6. X turns 6 times for each turn of E.
+
+00:00:32.000 --> 00:00:39.000
+Step 5: Gear Theory (conjecture GEAR-001) draws planetary cycles as gears. That is a metaphor. Planets are not mechanically meshed.

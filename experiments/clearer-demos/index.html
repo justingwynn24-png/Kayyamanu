@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1119">
+<meta name="description" content="Clearer interactive demonstrations of the fly in the box (switching observer frames) and of the Gear Theory gear-ratio mechanism, with evidence labels.">
+<title>Clearer demonstrations: the fly in the box and Gear Theory | Kayyamanu</title>
+<link rel="icon" type="image/png" href="../../assets/kayyamanu-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="demos.css">
+<script defer src="../../assets/site.js"></script>
+<script defer src="fly-in-box.js"></script>
+<script defer src="two-trains.js"></script>
+<script defer src="gear-mechanism.js"></script>
+<script defer src="video-loader.js"></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="header"><nav class="nav wrap" aria-label="Main navigation"><a class="brand" aria-label="Kayyamanu introduction" href="../../index.html"><img class="brand-graphic" src="../../assets/kayyamanu-logo-dark.png" alt="" width="210" height="50"><span class="brand-fallback" aria-hidden="true">KA<b>YY</b>AMANU</span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-navigation">Menu</button><div class="nav-links" id="site-navigation"><a href="../../home.html">Home</a><a href="../../perspectives.html">Perspectives</a><a href="../../gear-theory.html" aria-current="page">Gear Theory</a><a href="../../saturn.html">Saturn</a><a href="../../research.html">Research</a><a href="../../community.html">The Fifth Corner</a><a href="../../method.html">Method</a><a href="../../about.html">About</a></div></nav></header>
+<main id="main">
+<section class="page-head"><div class="wrap"><div class="eyebrow">Motion</div><h1>The fly in the box, and the gears</h1><p class="lede">Three clearer demonstrations and short video clips. First: one fly, one motion, seen from four observer frames. Second: two trains travelling parallel, seen by the people on them and by two men outside. Third: the gears and belts behind Gear Theory, step by step, with each step labelled as established physics, analogy, or conjecture.</p></div></section>
+
+<section class="section-sm"><div class="wrap">
+<aside class="notice" role="note"><p><strong>Scope.</strong> This page adds no new equation or definition: every formula below is copied from <a href="../../gear-theory.html">gear-theory.html</a> or from issue #4 (Animations 3, 4 and 7). Gear Theory itself is registered as <strong>GEAR-001: conjecture</strong>. Speeds, sizes and positions in the demonstrations are illustrative example values. Agreement among assistants is not evidence.</p></aside>
+<h2 class="cd-h3" id="key-title">Evidence labels used on this page</h2>
+<ul class="cd-key" aria-labelledby="key-title">
+<li><span class="cd-chip cd-est"><span aria-hidden="true">&#9670;</span> Established physics</span> Standard kinematics and mechanical gear ratios, taught as known.</li>
+<li><span class="cd-chip cd-ana"><span aria-hidden="true">&#9671;</span> Analogy</span> A comparison or metaphor. Not a proof.</li>
+<li><span class="cd-chip cd-ill"><span aria-hidden="true">&#9675;</span> Illustration</span> A drawing choice made to make something visible. Carries no physical claim.</li>
+<li><span class="cd-chip cd-comp"><span aria-hidden="true">&#9635;</span> Computational result, reported</span> A result recorded in the public issue text. Not re-run here.</li>
+<li><span class="cd-chip cd-conj"><span aria-hidden="true">?</span> Conjecture / open question</span> Justin Gwynn's research question (GEAR-001). Never a finding.</li>
+</ul>
+</div></section>
+
+<section class="section-sm" id="fly" aria-labelledby="fly-title"><div class="wrap"><div class="lab" id="fly-lab">
+<div class="lab-head"><h2 id="fly-title">Demonstration 1 &mdash; The fly in the box</h2><span class="label">One motion &middot; four observer frames</span></div>
+<div class="lab-body">
+<p class="cd-lead">Follow the same fly while you change who is watching. Start inside the box, then pull the camera back one level at a time: the car, the train, the ship, the shore. The fly does not change. The description of its motion does.</p>
+<p class="cd-badges"><span class="cd-chip cd-est"><span aria-hidden="true">&#9670;</span> Established physics</span> velocity addition for aligned, low-speed motion &nbsp; <span class="cd-chip cd-ana"><span aria-hidden="true">&#9671;</span> Analogy</span> the nested thought experiment &nbsp; <span class="cd-chip cd-ill"><span aria-hidden="true">&#9675;</span> Illustration</span> schematic scale and sideways wobble</p>
+
+<div class="cd-grid cd-fly">
+<div class="cd-main">
+<div class="cd-toolbar" role="group" aria-label="Observer frame">
+<span class="cd-toolbar-label" id="obs-label">Observer frame</span>
+<button type="button" class="small-btn cd-obs" data-obs="0" aria-pressed="true">Inside the box<small>box = car frame</small></button>
+<button type="button" class="small-btn cd-obs" data-obs="1" aria-pressed="false">On the train<small>train frame</small></button>
+<button type="button" class="small-btn cd-obs" data-obs="2" aria-pressed="false">On the ship<small>ship frame</small></button>
+<button type="button" class="small-btn cd-obs" data-obs="3" aria-pressed="false">On the shore<small>shore frame</small></button>
+</div>
+<div class="cd-toolbar" role="group" aria-label="Step through the nesting">
+<button type="button" class="small-btn" id="fly-in">&#9664; Zoom in one level</button>
+<button type="button" class="small-btn" id="fly-out">Pull back one level &#9654;</button>
+<span class="cd-step" id="fly-step" aria-hidden="true">Level 1 of 4</span>
+</div>
+<div class="cd-canvas-wrap"><canvas id="fly-canvas" class="cd-canvas" role="img" aria-labelledby="fly-canvas-desc"></canvas></div>
+<p class="cd-sr" id="fly-canvas-desc">Animated side-on diagram of a ship, a train inside its hull, a car on the train, a box on the car, and a fly inside the box. The camera is attached to the chosen observer frame. A line shows the fly's path in that frame.</p>
+<div class="cd-legend" aria-hidden="false"><span><svg width="44" height="10" aria-hidden="true"><line x1="2" y1="5" x2="42" y2="5" stroke="#e2b970" stroke-width="3"/></svg> path seen from the box (solid)</span><span><svg width="44" height="10" aria-hidden="true"><line x1="2" y1="5" x2="42" y2="5" stroke="#8eb5cf" stroke-width="3" stroke-dasharray="9 5"/></svg> from the train (dashed)</span><span><svg width="44" height="10" aria-hidden="true"><line x1="2" y1="5" x2="42" y2="5" stroke="#c3a6e8" stroke-width="3" stroke-dasharray="2 5"/></svg> from the ship (dotted)</span><span><svg width="44" height="10" aria-hidden="true"><line x1="2" y1="5" x2="42" y2="5" stroke="#9ad3a6" stroke-width="3" stroke-dasharray="11 4 2 4"/></svg> from the shore (dash-dot)</span></div>
+<ul class="cd-vlist" id="fly-vlist" aria-label="Velocity of each body as seen by the chosen observer"></ul>
+<div class="cd-toolbar" role="group" aria-label="Playback">
+<button type="button" class="small-btn" id="fly-play" aria-pressed="true">Pause</button>
+<button type="button" class="small-btn" id="fly-restart">Restart loop</button>
+<label class="cd-inline" for="fly-speed">Speed
+<select id="fly-speed"><option value="0.25">0.25&times;</option><option value="0.5">0.5&times;</option><option value="1" selected>1&times;</option><option value="2">2&times;</option></select></label>
+</div>
+<div class="cd-scrub"><label for="fly-scrub">Time within the 10-second replay loop<output id="fly-scrub-out" for="fly-scrub">0.0 s</output></label><input type="range" id="fly-scrub" min="0" max="10" step="0.1" value="0"></div>
+<p class="data-note" id="fly-boundary">Schematic. One common along-axis scale for every frame: 1 drawing unit per (km/h &middot; second). A 10-second loop replays; lane lengths follow the slider limits. Heights are stretched in the wider views so labels stay readable. The fly's sideways wobble is an illustration added so the path shape is visible. It is not a flight model, and only the along-axis velocities are added.</p>
+</div>
+
+<div class="cd-side cd-side-2"><div class="cd-col">
+<h3 class="cd-h3">What this observer sees</h3>
+<p class="cd-explain" id="fly-explain" aria-live="polite"></p>
+<div class="formula" aria-label="Fly relative to shore equals sum of the four relative velocities">v<sub>fly/shore</sub> = v<sub>fly/box</sub> + v<sub>car/train</sub> + v<sub>train/ship</sub> + v<sub>ship/shore</sub></div>
+<p class="data-note">Formula copied unchanged from <a href="../../gear-theory.html">gear-theory.html</a>. The box is fixed to the car, so the box and the car are one frame. Each speed is relative to its stated enclosing frame.</p>
+<div class="result-band" aria-label="Fly velocity in each frame">
+<div class="result-card" data-card="0"><span>Relative to box</span><div class="value" id="fly-t0">+3</div><span>km/h</span></div>
+<div class="result-card" data-card="1"><span>Relative to train</span><div class="value" id="fly-t1">+33</div><span>km/h</span></div>
+<div class="result-card" data-card="2"><span>Relative to ship</span><div class="value" id="fly-t2">+113</div><span>km/h</span></div>
+<div class="result-card" data-card="3"><span>Relative to shore</span><div class="value" id="fly-t3">+153</div><span>km/h</span></div>
+</div>
+</div><div class="cd-col"><h3 class="cd-h3">Change the speeds</h3>
+<div class="control"><label for="fly-v0">Fly relative to box<output id="fly-o0" for="fly-v0">+3 km/h</output></label><input type="range" id="fly-v0" data-fv="0" min="-10" max="10" step="1" value="3"><div class="limits"><span>-10 km/h</span><span>+10 km/h</span></div></div>
+<div class="control"><label for="fly-v1">Car relative to train<output id="fly-o1" for="fly-v1">+30 km/h</output></label><input type="range" id="fly-v1" data-fv="1" min="-100" max="100" step="1" value="30"><div class="limits"><span>-100 km/h</span><span>+100 km/h</span></div></div>
+<div class="control"><label for="fly-v2">Train relative to ship<output id="fly-o2" for="fly-v2">+80 km/h</output></label><input type="range" id="fly-v2" data-fv="2" min="-150" max="150" step="1" value="80"><div class="limits"><span>-150 km/h</span><span>+150 km/h</span></div></div>
+<div class="control"><label for="fly-v3">Ship relative to shore<output id="fly-o3" for="fly-v3">+40 km/h</output></label><input type="range" id="fly-v3" data-fv="3" min="-60" max="60" step="1" value="40"><div class="limits"><span>-60 km/h</span><span>+60 km/h</span></div></div>
+<div class="btn-row cd-gap"><button type="button" class="small-btn" id="fly-example">Restore site example (+3, +30, +80, +40)</button><button type="button" class="small-btn" id="fly-stop-local">Stop the fly relative to the box</button></div>
+<p class="data-note">Same slider ranges and example values as the existing lab on the Gear Theory page. Negative values move the opposite way along the same axis.</p>
+<p class="cd-local" id="fly-local" aria-live="polite"></p>
+</div></div>
+</div>
+
+<div class="cd-two">
+<div><h3 class="cd-h3">Combined view: velocities add, head to tail</h3><canvas id="ladder-canvas" class="cd-canvas cd-small" role="img" aria-labelledby="ladder-desc"></canvas><p class="cd-sr" id="ladder-desc"></p></div>
+<div><h3 class="cd-h3">Combined view: the same wobble, four frames</h3><canvas id="paths-canvas" class="cd-canvas cd-small" role="img" aria-labelledby="paths-desc"></canvas><p class="cd-sr" id="paths-desc"></p></div>
+</div>
+<p class="data-note">Left: the four link velocities laid end to end. The running total at the end of each step is the fly's velocity in the frame named below that step. Right: the fly's path in each frame on one common scale, so only the stretching is shown. The wobble repeats the same number of times in every row; the faster the frame moves relative to the fly's path, the more the pattern is stretched along the axis.</p>
+
+<details class="cd-details"><summary>Text description and what is not shown</summary>
+<ul>
+<li>The nesting, innermost first: a fly inside a box; the box fixed to a car; the car on a train; the train inside the hull of a ship; the ship moving relative to the shore. This follows the lab on the Gear Theory page (fly, box, car, train, ship, shore).</li>
+<li>Issue #4, Animation 4 draws the train looping on a circular track fixed to the boat, with optional roll and pitch. That is rotating-frame kinematics. This demonstration does not draw it: it keeps the existing one-dimensional model, where every link moves along one shared axis. The review prototype at <a href="../interactive-prototype/index.html">experiments/interactive-prototype</a> covers the looping train.</li>
+<li>Acceleration, rotation, airflow and relativistic speeds are outside the model, as the Gear Theory page already says.</li>
+<li>Illustration only: the sideways wobble, the loop, the lane lengths and the labels' positions.</li>
+<li>Not shown and not claimed: any velocity relative to the Sun, the galaxy or an absolute frame. The Gear Theory page notes the shore itself takes part in Earth's motions.</li>
+</ul></details>
+</div></div></div></section>
+
+<section class="section-sm" id="trains" aria-labelledby="trains-title"><div class="wrap"><div class="lab" id="trains-lab">
+<div class="lab-head"><h2 id="trains-title">Demonstration 2 &mdash; Two trains and the observers</h2><span class="label">Each view is relative to the observer</span></div>
+<div class="lab-body">
+<p class="cd-lead">Justin Gwynn's account of the example, in his words (Dec 22, 2026): "Two trains traveling parallel and see a man outside. Then another man sees them. Each view is relative to the observer. I learned theory of relativity this way. Mostly."</p>
+<aside class="notice" role="note"><p><strong>Provenance.</strong> This section follows Justin&rsquo;s own description of the two-trains example as he learned it: two trains travelling parallel and seeing a man outside, then another man seeing them, each view relative to the observer. Speeds, directions, and what each person sees are illustrative example choices Justin can correct (listed below). For comparison, two train examples that Einstein published in <a href="https://www.gutenberg.org/files/5001/old/5001-h/files/ch06.htm"><em>Relativity: The Special and General Theory</em></a> are a man walking along a railway carriage (chapter 6, classical addition of velocities) and two lightning strokes seen from an embankment and a train (<a href="https://www.gutenberg.org/files/5001/old/5001-h/files/ch09.htm">chapter 9</a>, relativity of simultaneity). Those are two particular published examples of the same idea, that a description of motion depends on the observer. I have not tried to match Justin&rsquo;s version to a specific passage, and the lightning example is not shown here.</p></aside>
+<p class="cd-badges"><span class="cd-chip cd-est"><span aria-hidden="true">&#9670;</span> Established physics</span> Galilean relative velocity, aligned low-speed motion &nbsp; <span class="cd-chip cd-ana"><span aria-hidden="true">&#9671;</span> Analogy</span> Justin's teaching example &nbsp; <span class="cd-chip cd-ill"><span aria-hidden="true">&#9675;</span> Illustration</span> example speeds and positions</p>
+
+<div class="cd-grid cd-fly">
+<div class="cd-main">
+<div class="cd-toolbar" role="group" aria-label="Observer">
+<span class="cd-toolbar-label">Observer</span>
+<button type="button" class="small-btn cd-tobs" data-tobs="0" aria-pressed="true">Passenger on Train 1<small>sees a man outside</small></button>
+<button type="button" class="small-btn cd-tobs" data-tobs="1" aria-pressed="false">Passenger on Train 2<small>sees a man outside</small></button>
+<button type="button" class="small-btn cd-tobs" data-tobs="2" aria-pressed="false">Man A<small>on the ground</small></button>
+<button type="button" class="small-btn cd-tobs" data-tobs="3" aria-pressed="false">Man B<small>another man</small></button>
+</div>
+<div class="cd-canvas-wrap"><canvas id="train-canvas" class="cd-canvas cd-train-canvas" role="img" aria-labelledby="train-desc"></canvas></div>
+<p class="cd-sr" id="train-desc"></p>
+<div class="cd-toolbar" role="group" aria-label="Playback">
+<button type="button" class="small-btn" id="train-play" aria-pressed="true">Pause</button>
+<button type="button" class="small-btn" id="train-restart">Restart loop</button>
+<label class="cd-inline" for="train-speed">Speed
+<select id="train-speed"><option value="0.25">0.25&times;</option><option value="0.5">0.5&times;</option><option value="1" selected>1&times;</option><option value="2">2&times;</option></select></label>
+</div>
+<div class="cd-scrub"><label for="train-scrub">Time within the 10-second replay loop<output id="train-scrub-out" for="train-scrub">0.0 s</output></label><input type="range" id="train-scrub" min="0" max="10" step="0.1" value="0"></div>
+<p class="data-note">Schematic top-down view, one common scale, 10-second replay. The white dot is a person standing still in the middle of each train. Arrows show each object's velocity as seen by the chosen observer, who is always at rest in the view. Windows, rail ties and ground marks move with their own object, so you can see which things the observer calls moving.</p>
+</div>
+<div class="cd-side cd-side-2"><div class="cd-col">
+<h3 class="cd-h3">What this observer sees</h3>
+<p class="cd-explain" id="train-explain" aria-live="polite"></p>
+<div class="formula" aria-label="Velocity of X relative to observer O equals velocity of X relative to the ground plus velocity of the ground relative to O">v<sub>X/O</sub> = v<sub>X/ground</sub> + v<sub>ground/O</sub></div>
+<p class="data-note">The same Galilean addition as in Demonstration 1, written for observers. Swapping observer and object flips the sign: v<sub>X/O</sub> = &minus;v<sub>O/X</sub>.</p>
+<table class="cd-table cd-rel-table"><caption>Velocity of each object as seen by each observer (km/h; positive is the direction the trains head in the example setup)</caption><thead><tr><th scope="col">Observer</th><th scope="col">Train 1</th><th scope="col">Train 2</th><th scope="col">Man A</th><th scope="col">Man B</th></tr></thead><tbody id="train-table-body"></tbody></table>
+</div><div class="cd-col"><h3 class="cd-h3">Change the example speeds</h3>
+<div class="control"><label for="train-v1">Train 1 relative to the ground<output id="train-o-v1" for="train-v1">+60 km/h</output></label><input type="range" id="train-v1" min="-150" max="150" step="1" value="60"><div class="limits"><span>-150 km/h</span><span>+150 km/h</span></div></div>
+<div class="control"><label for="train-v2">Train 2 relative to the ground<output id="train-o-v2" for="train-v2">+80 km/h</output></label><input type="range" id="train-v2" min="-150" max="150" step="1" value="80"><div class="limits"><span>-150 km/h</span><span>+150 km/h</span></div></div>
+<div class="control"><label for="train-vb">Man B relative to the ground<output id="train-o-vb" for="train-vb">-15 km/h</output></label><input type="range" id="train-vb" min="-60" max="60" step="1" value="-15"><div class="limits"><span>-60 km/h</span><span>+60 km/h</span></div></div>
+<div class="btn-row cd-gap"><button type="button" class="small-btn" id="train-example">Restore example (+60, +80, &minus;15)</button><button type="button" class="small-btn" id="train-opposite">Send Train 2 the other way</button></div>
+<details class="cd-details" open><summary>Example choices Justin can correct</summary>
+<ul>
+<li>Speeds: Train 1 at +60 and Train 2 at +80 km/h relative to the ground. Justin did not give numbers.</li>
+<li>Directions: both trains head the same way on parallel tracks. The button reverses Train 2 if he meant opposite directions.</li>
+<li>Man A is the man outside the trains: standing on the ground beside Train 1's track, at rest relative to the ground.</li>
+<li>Man B is "another man". Example: on the far side, moving at &minus;15 km/h relative to the ground. At 0 he is simply a second stationary ground observer, and his view equals Man A's.</li>
+<li>The passengers stand still in their trains.</li>
+<li>"Sees" means relative position and velocity only. Light travel time, aberration and relativistic effects are not modelled. At train speeds they are negligible. The simultaneity example is not shown.</li>
+</ul>
+<p class="data-note"><strong>Questions for Justin:</strong> Is the man the passengers see the same man as "another man"? Does the second man stand on the ground, ride a third vehicle, or sit on the other train? Do the trains pass each other, or travel side by side at different speeds? What does each person report about the other train?</p></details>
+</div></div>
+</div>
+</div></div></div></section>
+
+<section class="section-sm" id="gear" aria-labelledby="gear-title"><div class="wrap"><div class="lab" id="gear-lab">
+<div class="lab-head"><h2 id="gear-title">Demonstration 3 &mdash; Gear Theory, step by step</h2><span class="label">Mechanism &middot; metaphor &middot; claim</span></div>
+<div class="lab-body">
+<p class="cd-lead">The Gear Theory page describes the idea in words: nested motion relationships, and a question about whether linked ratios reveal structure. Justin Gwynn's account of how he came to understand it: it was offered to him to show a gear across a conveyor belt, then multiple gears and belts, and he related that to a bicycle chain and gears. Steps 1 and 2 are a reconstruction of that account; steps 3 to 7 follow issue #4, Animation 7 (bicycle gears) and label every step.</p>
+<p class="notice cd-inline-notice" role="note"><strong>Scientific boundary.</strong> Gear Theory is Justin Gwynn's name for an ongoing investigation. Its proposed extensions beyond classical reference-frame composition are research questions, not established results. Planets are not mechanically meshed and share no rigid drive train. The gears and belts below are a teaching analogy and a visual metaphor only.</p>
+
+<ol class="cd-stages" id="gear-stages" aria-label="Steps">
+<li><button type="button" class="small-btn cd-stage" data-stage="1" aria-current="step">1<small>Gear and belt</small></button></li>
+<li><button type="button" class="small-btn cd-stage" data-stage="2">2<small>Gears and belts</small></button></li>
+<li><button type="button" class="small-btn cd-stage" data-stage="3">3<small>Bike chain</small></button></li>
+<li><button type="button" class="small-btn cd-stage" data-stage="4">4<small>Ratios compose</small></button></li>
+<li><button type="button" class="small-btn cd-stage" data-stage="5">5<small>Planets as gears</small></button></li>
+<li><button type="button" class="small-btn cd-stage" data-stage="6">6<small>A shared reference</small></button></li>
+<li><button type="button" class="small-btn cd-stage" data-stage="7">7<small>Claim and gaps</small></button></li>
+</ol>
+
+<div class="cd-grid cd-gear-grid">
+<div class="cd-main">
+<div class="cd-canvas-wrap" id="gear-canvas-wrap"><canvas id="gear-canvas" class="cd-canvas" role="img" aria-labelledby="gear-canvas-desc"></canvas></div>
+<p class="cd-sr" id="gear-canvas-desc"></p>
+<div id="gear-playbar">
+<div class="cd-toolbar" role="group" aria-label="Playback">
+<button type="button" class="small-btn" id="gear-play" aria-pressed="true">Pause</button>
+<button type="button" class="small-btn" id="gear-step">Advance a quarter turn</button>
+<button type="button" class="small-btn" id="gear-reset">Reset counters</button>
+<label class="cd-inline" for="gear-speed">Speed
+<select id="gear-speed"><option value="0.25">0.25&times;</option><option value="0.5">0.5&times;</option><option value="1" selected>1&times;</option><option value="2">2&times;</option><option value="4">4&times;</option></select></label>
+</div>
+</div>
+<p class="data-note" id="gear-counters" aria-hidden="true"></p>
+</div>
+
+<div class="cd-side">
+<div class="cd-stage-panel" id="stage-1" data-panel="1">
+<p class="cd-badges"><span class="cd-chip cd-est"><span aria-hidden="true">&#9670;</span> Established physics</span> belt and pulley kinematics &nbsp; <span class="cd-chip cd-ana"><span aria-hidden="true">&#9671;</span> Analogy</span> teaching bridge &nbsp; <span class="cd-chip cd-ill"><span aria-hidden="true">&#9675;</span> Illustration</span> example sizes</p>
+<h3 class="cd-h3">Step 1. A gear across a conveyor belt</h3>
+<p>Justin's account: it was offered to him to show a gear across a conveyor belt, to explain Gear Theory better. Here a gear turns, a belt carries its motion across to a second gear, and boxes ride on the belt. The belt does not slip, so the whole belt moves at one speed. The second gear turns at a different rate if it is a different size.</p>
+<div class="control"><label for="gb1-a">Gear A (driver), size in teeth-equivalents<output id="gb1-a-o" for="gb1-a">16</output></label><input type="range" id="gb1-a" min="8" max="40" step="1" value="16"></div>
+<div class="control"><label for="gb1-b">Gear B, size in teeth-equivalents<output id="gb1-b-o" for="gb1-b">32</output></label><input type="range" id="gb1-b" min="8" max="40" step="1" value="32"></div>
+<p class="cd-readout" id="gb1-read" aria-live="polite"></p>
+<p class="data-note">Reconstruction: the original demonstration is not recorded in the public repository. Sizes and speeds are example values that Justin can correct.</p>
+</div>
+
+<div class="cd-stage-panel" id="stage-2" data-panel="2" hidden>
+<p class="cd-badges"><span class="cd-chip cd-est"><span aria-hidden="true">&#9670;</span> Established physics</span> gear and belt ratios &nbsp; <span class="cd-chip cd-ana"><span aria-hidden="true">&#9671;</span> Analogy</span> teaching bridge &nbsp; <span class="cd-chip cd-ill"><span aria-hidden="true">&#9675;</span> Illustration</span> example sizes</p>
+<h3 class="cd-h3">Step 2. Multiple gears and belts</h3>
+<p>Gear X drives gear S by one belt. A second pulley on the same axle as S drives gear E by another belt. Each belt has its own surface speed. The shared axle makes S turn as one piece, so the two belts link X to E through S.</p>
+<div class="control"><label for="gb2-a">X, size<output id="gb2-a-o" for="gb2-a">12</output></label><input type="range" id="gb2-a" min="8" max="36" step="1" value="12"></div>
+<div class="control"><label for="gb2-b">S (first pulley, meets X), size<output id="gb2-b-o" for="gb2-b">24</output></label><input type="range" id="gb2-b" min="8" max="36" step="1" value="24"></div>
+<div class="control"><label for="gb2-c">S (second pulley, meets E), size<output id="gb2-c-o" for="gb2-c">10</output></label><input type="range" id="gb2-c" min="8" max="36" step="1" value="10"></div>
+<div class="control"><label for="gb2-d">E, size<output id="gb2-d-o" for="gb2-d">30</output></label><input type="range" id="gb2-d" min="8" max="36" step="1" value="30"></div>
+<p class="cd-readout" id="gb2-read" aria-live="polite"></p>
+<p class="data-note">Next, Justin related this to a bicycle chain and gears: the same arithmetic with teeth instead of a smooth belt.</p>
+</div>
+
+<div class="cd-stage-panel" id="stage-3" data-panel="3">
+<p class="cd-badges"><span class="cd-chip cd-est"><span aria-hidden="true">&#9670;</span> Established physics</span> mechanical gear ratio</p>
+<h3 class="cd-h3">Step 3. The bicycle chain and gears: count complete rotations</h3>
+<p>Justin related the belts to a bike chain and gears, as in issue #4, Animation 7. Two sprockets of different sizes joined by a chain. Count the turns directly. One sprocket makes a different number of turns than the other, in the ratio of their tooth counts.</p>
+<div class="control"><label for="g1-a">Driver sprocket A, teeth<output id="g1-a-o" for="g1-a">16</output></label><input type="range" id="g1-a" min="8" max="40" step="1" value="16"></div>
+<div class="control"><label for="g1-b">Sprocket B, teeth<output id="g1-b-o" for="g1-b">32</output></label><input type="range" id="g1-b" min="8" max="40" step="1" value="32"></div>
+<p class="cd-readout" id="g1-read" aria-live="polite"></p>
+</div>
+
+<div class="cd-stage-panel" id="stage-4" data-panel="4" hidden>
+<p class="cd-badges"><span class="cd-chip cd-est"><span aria-hidden="true">&#9670;</span> Established physics</span> mechanical gear ratios, used as a teaching reference</p>
+<h3 class="cd-h3">Step 4. Ratios compose through a common reference gear</h3>
+<p>Gear X drives a middle gear S by one chain. A second sprocket on the same axle as S drives gear E by another chain. S is the common reference gear that links X to E.</p>
+<div class="control"><label for="g2-a">X, teeth<output id="g2-a-o" for="g2-a">12</output></label><input type="range" id="g2-a" min="8" max="36" step="1" value="12"></div>
+<div class="control"><label for="g2-b">S (first sprocket, meets X), teeth<output id="g2-b-o" for="g2-b">24</output></label><input type="range" id="g2-b" min="8" max="36" step="1" value="24"></div>
+<div class="control"><label for="g2-c">S (second sprocket, meets E), teeth<output id="g2-c-o" for="g2-c">10</output></label><input type="range" id="g2-c" min="8" max="36" step="1" value="10"></div>
+<div class="control"><label for="g2-d">E, teeth<output id="g2-d-o" for="g2-d">30</output></label><input type="range" id="g2-d" min="8" max="36" step="1" value="30"></div>
+<div class="formula" aria-label="R sub i j equals f sub i over f sub j equals omega sub i over omega sub j">R<sub>ij</sub> = f<sub>i</sub>/f<sub>j</sub> = &omega;<sub>i</sub>/&omega;<sub>j</sub></div>
+<div class="formula" aria-label="R sub x comma E equals R sub x comma S times R sub S comma E">R<sub>x,E</sub> = R<sub>x,S</sub> &times; R<sub>S,E</sub></div>
+<p class="data-note">Both lines are quoted from issue #4, Animation 7 ("for consistently defined cycles"; E and S are declared Earth and Saturn reference cycles; matched observations; nonzero rates). In this step the letters name the gears X, S and E so you can check the identity with counted turns. The same composition works for the belts in step 2.</p>
+<p class="cd-readout" id="g2-read" aria-live="polite"></p>
+</div>
+
+<div class="cd-stage-panel" id="stage-5" data-panel="5" hidden>
+<p class="cd-badges"><span class="cd-chip cd-ana"><span aria-hidden="true">&#9671;</span> Analogy</span> visual metaphor only &nbsp; <span class="cd-chip cd-ill"><span aria-hidden="true">&#9675;</span> Illustration</span> toy numbers</p>
+<h3 class="cd-h3">Step 5. Planetary cycles drawn as gears (metaphor)</h3>
+<p><strong>Planets are not mechanically meshed.</strong> The metaphor only says that each body has two cycles that can be counted: its orbit and its spin. ATo is defined in issue #4 as the signed number of axial rotations per one orbital revolution.</p>
+<div class="control"><label for="g3-ato">Illustrative ATo (toy value)<output id="g3-ato-o" for="g3-ato">8</output></label><input type="range" id="g3-ato" min="-8" max="16" step="1" value="8"><div class="limits"><span>-8 (retrograde)</span><span>+16</span></div></div>
+<p class="cd-readout" id="g3-read" aria-live="polite"></p>
+<table class="cd-table"><caption>Nominal sidereal ATo values as recorded in issue #4</caption><thead><tr><th scope="col">Body</th><th scope="col">Nominal ATo</th></tr></thead><tbody><tr><th scope="row">Earth</th><td>~366.256</td></tr><tr><th scope="row">Saturn</th><td>~24,224.001</td></tr></tbody></table>
+<p class="data-note">Figures are quoted from issue #4 (existing Dec 18 research). This page has not re-verified them. Saturn is not a rigid surface clock. The values compare each body's own orbit; they are not matched elapsed intervals. The animation uses toy ATo values because 366 or 24,224 turns per orbit cannot be seen.</p>
+</div>
+
+<div class="cd-stage-panel" id="stage-6" data-panel="6" hidden>
+<p class="cd-badges"><span class="cd-chip cd-ill"><span aria-hidden="true">&#9675;</span> Illustration</span> toy numbers &nbsp; <span class="cd-chip cd-est"><span aria-hidden="true">&#9670;</span> Arithmetic</span> under the stated definitions</p>
+<h3 class="cd-h3">Step 6. A shared reference is needed</h3>
+<p>Issue #4: one Earth orbit and one Saturn orbit are not the same elapsed interval, so ATo alone does not give the shared conversion. A shared reference cycle, or counts observed at the same events, is needed. Here two toy bodies are counted over one shared interval: one orbit of the slower body.</p>
+<div class="control"><label for="g4-ae">Body E, toy ATo<output id="g4-ae-o" for="g4-ae">8</output></label><input type="range" id="g4-ae" min="1" max="16" step="1" value="8"></div>
+<div class="control"><label for="g4-as">Body S, toy ATo<output id="g4-as-o" for="g4-as">5</output></label><input type="range" id="g4-as" min="1" max="16" step="1" value="5"></div>
+<div class="control"><label for="g4-p">Orbital period of S, in orbital periods of E<output id="g4-p-o" for="g4-p">3</output></label><input type="range" id="g4-p" min="1" max="6" step="1" value="3"><div class="limits"><span>1</span><span>6 (toy range)</span></div></div>
+<p class="cd-readout" id="g4-read" aria-live="polite"></p>
+<p class="data-note">Toy arithmetic, assuming constant rates and ATo as defined: spin frequency = ATo &divide; orbital period. It is not a Gear Theory result and uses no real planetary period.</p>
+</div>
+
+<div class="cd-stage-panel" id="stage-7" data-panel="7" hidden>
+<p class="cd-badges"><span class="cd-chip cd-conj"><span aria-hidden="true">?</span> Conjecture / open question</span> <span class="cd-chip cd-comp"><span aria-hidden="true">&#9635;</span> Computational result, reported</span></p>
+<h3 class="cd-h3">Step 7. What is claimed, and what the public record does not yet say</h3>
+<dl class="cd-dl">
+<dt>Registered claim, GEAR-001 (conjecture)</dt>
+<dd>"Investigate whether expressing motion through linked, dimensionless ratios can reveal useful structure or testable invariants beyond a chosen local measurement convention." Evidence: "No new empirical law established by this entry." Alternative: "Standard kinematics and dimensionless analysis may account for the proposed relationships." Falsification: "A specific claimed invariant or prediction fails under its predeclared test conditions." (<a href="https://github.com/justingwynn24-png/Kayyamanu/blob/main/CLAIMS_REGISTER.yaml">CLAIMS_REGISTER.yaml</a>)</dd>
+<dt>Reported calibration result (not re-run here)</dt>
+<dd>Issue #4: the December 18 Earth/Saturn shared-event reference substitution had no nonzero physical residual under consistent translation. That is a positive calibration result, not proof of an additional effect.</dd>
+<dt>The open question, quoted from issue #4</dt>
+<dd>"Does the relationship between axial turns, orbital motion, size and distance tell us more about motion and momentum?" This is a question, not a finding.</dd>
+<dt>Gears and belts are a teaching analogy</dt>
+<dd>Belts, chains and gears show how turn ratios multiply through a shared axle. They are established mechanics. Using them for planetary cycles is an analogy: no planet is meshed with another, and nothing here supports a mechanical or physical link between them.</dd>
+<dt>Not in the public record yet</dt>
+<dd><ul>
+<li>The Document 0&ndash;9 definitions, the Nested Motion framework file and the December 18 restart report are named in issue #4 but are not published here. This page uses only what the issue and the site state.</li>
+<li>No observable is defined, and no prediction is stated that differs from standard kinematics. The GEAR-001 entry itself lists defining observables as the next test.</li>
+<li>The public text calls the Sun the common geometric orbital reference, while the composition formula has the Saturn cycle S in the middle. Which gear is the "common reference gear" in the planetary mapping is not specified.</li>
+<li>The original conveyor-belt explanation that was offered to Justin is not in the public record. Steps 1 and 2 are a reconstruction from his one-sentence account; the sizes and speeds are example values he can correct.</li>
+<li>No test on withheld data has been published.</li>
+</ul></dd>
+</dl>
+</div>
+
+<div class="btn-row cd-gap cd-nav-row"><button type="button" class="small-btn" id="gear-prev">&#9664; Previous step</button><button type="button" class="small-btn" id="gear-next">Next step &#9654;</button></div>
+<p class="cd-readout" id="gear-announce" aria-live="polite"></p>
+</div>
+</div>
+</div></div></div></section>
+
+<section class="section-sm" id="videos" aria-labelledby="videos-title"><div class="wrap"><div class="lab" id="videos-lab">
+<div class="lab-head"><h2 id="videos-title">Video examples</h2><span class="label">Rendered from the animations</span></div>
+<div class="lab-body">
+<p class="cd-lead">Short clips rendered offline from the same animations (frames drawn by headless Chrome, encoded as MP4 with ffmpeg). The interactive versions above stay. Each clip has captions burned in, a caption track, and a transcript.</p>
+<p class="data-note">Videos are stored as text-safe base64 files and decoded in your browser when you press the button, so they need an http(s) address such as this website. They do not load from a file:// URL.</p>
+<div class="cd-videos">
+<figure class="cd-vfig"><figcaption><strong>Video 1 &middot; The fly in the box, four observer frames</strong> <span class="cd-chip cd-est"><span aria-hidden="true">&#9670;</span> Established physics</span> <span class="cd-chip cd-ill"><span aria-hidden="true">&#9675;</span> Illustration</span></figcaption>
+<video class="cd-video" id="vid-fly" controls preload="none" playsinline hidden data-src="videos/fly-in-box.mp4.b64" aria-describedby="vid-fly-tr"><track kind="captions" src="videos/fly-in-box.vtt" srclang="en" label="English captions" default></video>
+<p><button type="button" class="small-btn cd-vload" data-video="vid-fly">Load and play video 1 (32 s, about 0.5 MB)</button> <span class="cd-vstatus" role="status"></span></p>
+<details><summary>Transcript</summary><p id="vid-fly-tr" class="cd-transcript" data-vtt="videos/fly-in-box.vtt">Loading transcript&hellip;</p></details></figure>
+<figure class="cd-vfig"><figcaption><strong>Video 2 &middot; Two trains and the observers (example setup)</strong> <span class="cd-chip cd-est"><span aria-hidden="true">&#9670;</span> Established physics</span> <span class="cd-chip cd-ill"><span aria-hidden="true">&#9675;</span> Illustration</span></figcaption>
+<video class="cd-video" id="vid-trains" controls preload="none" playsinline hidden data-src="videos/two-trains.mp4.b64" aria-describedby="vid-trains-tr"><track kind="captions" src="videos/two-trains.vtt" srclang="en" label="English captions" default></video>
+<p><button type="button" class="small-btn cd-vload" data-video="vid-trains">Load and play video 2 (32 s, about 0.5 MB)</button> <span class="cd-vstatus" role="status"></span></p>
+<details><summary>Transcript</summary><p id="vid-trains-tr" class="cd-transcript" data-vtt="videos/two-trains.vtt">Loading transcript&hellip;</p></details></figure>
+<figure class="cd-vfig"><figcaption><strong>Video 3 &middot; From a gear and belt to the bicycle chain</strong> <span class="cd-chip cd-est"><span aria-hidden="true">&#9670;</span> Established physics</span> <span class="cd-chip cd-ana"><span aria-hidden="true">&#9671;</span> Analogy</span></figcaption>
+<video class="cd-video" id="vid-gears" controls preload="none" playsinline hidden data-src="videos/gears-and-belts.mp4.b64" aria-describedby="vid-gears-tr"><track kind="captions" src="videos/gears-and-belts.vtt" srclang="en" label="English captions" default></video>
+<p><button type="button" class="small-btn cd-vload" data-video="vid-gears">Load and play video 3 (39 s, about 0.9 MB)</button> <span class="cd-vstatus" role="status"></span></p>
+<details><summary>Transcript</summary><p id="vid-gears-tr" class="cd-transcript" data-vtt="videos/gears-and-belts.vtt">Loading transcript&hellip;</p></details></figure>
+</div>
+</div></div></div></section>
+
+<section class="section rule-top"><div class="wrap intro-grid"><div><div class="eyebrow">Sources followed</div><h2>Where each part comes from</h2></div><div>
+<ul class="cd-src">
+<li><strong>Fly in the box:</strong> the "Nested motion laboratory" on <a href="../../gear-theory.html">gear-theory.html</a> (formula, slider ranges, example values, scientific boundary); <a href="https://github.com/justingwynn24-png/Kayyamanu/issues/4">issue #4</a>, Animations 3 and 4 (observer frames, parent-frame labels, line styles, "do not add speed magnitudes indiscriminately").</li>
+<li><strong>Gear Theory steps:</strong> <a href="https://github.com/justingwynn24-png/Kayyamanu/issues/4">issue #4</a>, Animation 7 (bicycle gears, common reference gear, ATo, R<sub>ij</sub>, composition, calibration result, closing question); <a href="../../gear-theory.html">gear-theory.html</a> (definition and boundary text); GEAR-001 in <a href="https://github.com/justingwynn24-png/Kayyamanu/blob/main/CLAIMS_REGISTER.yaml">CLAIMS_REGISTER.yaml</a>.</li>
+<li><strong>Two trains:</strong> Justin Gwynn's description relayed Dec 22, 2026 (his own account of the example); for comparison, Einstein, <a href="https://www.gutenberg.org/files/5001/old/5001-h/files/ch06.htm"><em>Relativity: The Special and General Theory</em>, chapter 6</a> (a man walking along a carriage, classical velocity addition) and <a href="https://www.gutenberg.org/files/5001/old/5001-h/files/ch09.htm">chapter 9</a> (lightning strokes; not shown here).</li>
+<li><strong>Conveyor belt and bike chain:</strong> Justin Gwynn's account (a gear across a conveyor belt, multiple gears and belts, related to a bicycle chain and gears), then issue #4, Animation 7.</li>
+<li><strong>Four-observer story:</strong> not changed. See <a href="../../perspectives.html">The Fifth Perspective</a>. The combined view there is a teaching extension, not an original artifact.</li>
+<li>Storyboard: <a href="https://github.com/justingwynn24-png/Kayyamanu/blob/main/media/storyboards/corner-1-to-gear-theory.md">media/storyboards/corner-1-to-gear-theory.md</a> on GitHub.</li>
+</ul>
+<a class="link-arrow" href="../../gear-theory.html">Back to the Gear Theory page</a>
+</div></div></section>
+</main>
+<footer class="footer"><div class="wrap"><div class="footer-inner"><div><a href="../../index.html" aria-label="Kayyamanu introduction" class="brand"><img class="brand-graphic" src="../../assets/kayyamanu-logo-dark.png" alt="" width="210" height="50"><span class="brand-fallback" aria-hidden="true">KA<b>YY</b>AMANU</span></a><p class="foot-sub">Learning and Questioning Everything. Independent inquiry in motion, measurement, and perspective. Scientific claims remain open to correction.</p></div><div class="footer-links"><a href="../../method.html">Research method</a><a href="../../research.html">Research record</a><a href="../../community.html">The Fifth Corner</a><a href="../../about.html">About</a></div></div><div class="copyright">&copy; 2026 Justin Gwynn &middot; Kayyamanu &middot; Why, Twice.</div></div></footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Frame 1, the box: the fly moves +3 km/h. The shore streams past at −150 km/h.
+
+00:00:08.000 --> 00:00:16.000
+Frame 2, the train: +3 (fly in box) +30 (car on train) = +33 km/h.
+
+00:00:16.000 --> 00:00:24.000
+Frame 3, the ship: +3 +30 +80 (train on ship) = +113 km/h.
+
+00:00:24.000 --> 00:00:32.000
+Frame 4, the shore: +3 +30 +80 +40 (ship on shore) = +153 km/h. Same fly, same motion. The number depends on the observer.

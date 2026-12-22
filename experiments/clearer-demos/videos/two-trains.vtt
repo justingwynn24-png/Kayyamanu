@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Passenger on Train 1 (at rest in this view): Train 2 moves +20 km/h, Man A on the ground −60, Man B −75.
+
+00:00:08.000 --> 00:00:16.000
+Passenger on Train 2: Train 1 moves −20 km/h, Man A −80, Man B −95.
+
+00:00:16.000 --> 00:00:24.000
+Man A on the ground: Train 1 moves +60 km/h, Train 2 +80, Man B −15.
+
+00:00:24.000 --> 00:00:32.000
+Man B, another man: Train 1 moves +75 km/h, Train 2 +95, Man A +15. Each view is relative to the observer.
