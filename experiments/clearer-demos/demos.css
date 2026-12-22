@@ -1,4 +1,4 @@
-/* Review-draft styles for the clearer fly-in-box and Gear Theory demonstrations.
+/* Styles for the clearer fly-in-box and Gear Theory demonstrations.
    Builds on assets/site.css (tokens: --bg --paper --panel --ink --muted --line --gold --blue). */
 .cd-lead{font-size:17px;line-height:1.7;max-width:820px;margin:0 0 12px;color:#cbd2d7}
 .cd-h3{font:600 18px/1.35 var(--serif);margin:0 0 10px;color:var(--ink)}

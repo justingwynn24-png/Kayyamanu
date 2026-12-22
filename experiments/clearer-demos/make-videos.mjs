@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Renders the three review-draft video clips from the demo animations (no network, no dependencies except Chrome and ffmpeg).
+/* Renders the three video clips from the demo animations (no network, no dependencies except Chrome and ffmpeg).
    Usage: node experiments/clearer-demos/make-videos.mjs [--out /path/for/mp4s]
    It drives the same canvases deterministically (requestAnimationFrame is disabled; each frame is advanced by 1/20 s),
    screenshots a 1280x720 composition, then encodes H.264 MP4. It also writes WebVTT captions and the base64 text files
@@ -55,7 +55,6 @@ class CDP {
 }
 
 
-const BADGE = "Review draft, not approved";
 const VIDEOS = [
   { id: "fly-in-box", dsf: 1.5, title: "Video 1 \u00b7 The fly in the box, four observer frames", canvas: "fly-canvas", demo: "__flyDemo", setup: "d.state.playing = true; d.state.speed = 1; d.setTau(0);",
     label: "Illustration \u00b7 example speeds 3, 30, 80, 40 km/h",
@@ -64,8 +63,8 @@ const VIDEOS = [
       { sec: 8, obs: 1, cap: "Frame 2, the train: +3 (fly in box) +30 (car on train) = +33 km/h." },
       { sec: 8, obs: 2, cap: "Frame 3, the ship: +3 +30 +80 (train on ship) = +113 km/h." },
       { sec: 8, obs: 3, cap: "Frame 4, the shore: +3 +30 +80 +40 (ship on shore) = +153 km/h. Same fly, same motion. The number depends on the observer." } ] },
-  { id: "two-trains", dsf: 1.5, title: "Video 2 \u00b7 Two trains and the observers (draft setup)", canvas: "train-canvas", demo: "__trainDemo", setup: "d.state.playing = true; d.state.speed = 1; d.setTau(0);",
-    label: "Draft speeds: Train 1 +60, Train 2 +80, Man B \u221215 km/h",
+  { id: "two-trains", dsf: 1.5, title: "Video 2 \u00b7 Two trains and the observers (example setup)", canvas: "train-canvas", demo: "__trainDemo", setup: "d.state.playing = true; d.state.speed = 1; d.setTau(0);",
+    label: "Example speeds: Train 1 +60, Train 2 +80, Man B \u221215 km/h",
     scenes: [
       { sec: 8, obs: 0, cap: "Passenger on Train 1 (at rest in this view): Train 2 moves +20 km/h, Man A on the ground \u221260, Man B \u221275." },
       { sec: 8, obs: 1, cap: "Passenger on Train 2: Train 1 moves \u221220 km/h, Man A \u221280, Man B \u221295." },
@@ -112,7 +111,7 @@ async function main() {
           "#" + V.canvas + "{position:fixed!important;left:0!important;top:" + px(50) + "!important;width:" + px(1280) + "!important;height:" + px(580) + "!important;max-width:none!important;aspect-ratio:auto!important;z-index:99991!important;margin:0!important;display:block!important}";
         var s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
         var ov = document.createElement("div"); ov.id = "vid-ov"; ov.innerHTML = '<div class="t"><span></span><small></small></div><div class="c"></div>'; document.body.appendChild(ov);
-        ov.querySelector(".t span").textContent = V.title; ov.querySelector(".t small").innerHTML = V.label.replace(/&/g, "&amp;") + "<br>" + "Review draft, not approved";
+        ov.querySelector(".t span").textContent = V.title; ov.querySelector(".t small").innerHTML = V.label.replace(/&/g, "&amp;");
         var w = document.getElementById("gear-canvas-wrap"); if (w) { w.hidden = false; }
         window.dispatchEvent(new Event("resize"));
       }, V, W / K, H / K, K);

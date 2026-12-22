@@ -1,4 +1,4 @@
-/* Fly in the box: one motion, four observer frames. Review draft.
+/* Fly in the box: one motion, four observer frames.
    Model: the one-dimensional classical model of gear-theory.html. v_fly/shore = v_fly/box + v_car/train + v_train/ship + v_ship/shore.
    Illustration only: the sideways wobble, the 10 s replay loop, and the lane lengths. */
 (function (root) {

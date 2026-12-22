@@ -1,4 +1,4 @@
-/* Gear Theory, step by step. Review draft.
+/* Gear Theory, step by step.
    Follows issue #4, Animation 7 (bicycle gears, common reference gear, ATo, R_ij, composition, calibration result, closing question)
    and the text on gear-theory.html. It adds no equation or definition. Planets are not mechanically meshed: the gears are a
    teaching reference (steps 1-2) and a visual metaphor (step 3). */

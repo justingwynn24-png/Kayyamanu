@@ -1,4 +1,4 @@
-/* Review-draft video loader. Videos are stored as base64 text (the review workflow cannot upload binary files),
+/* Video loader. Videos are stored as base64 text (so the repository needs no binary files),
    decoded here into a Blob on request. Needs http(s); file:// URLs block fetch. Transcripts are read from the WebVTT files. */
 (function () {
   'use strict';
@@ -31,7 +31,7 @@
         var p = v.play(); if (p && p.catch) p.catch(function () {});
       }).catch(function (e) {
         btn.disabled = false;
-        status.textContent = 'Could not load the video (' + e.message + '). Open this page from an http(s) address such as the Deploy Preview.';
+        status.textContent = 'Could not load the video (' + e.message + '). Open this page from an http(s) address such as the live website.';
       });
     });
   });

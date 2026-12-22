@@ -1,4 +1,4 @@
-/* Two trains and the observers. Review draft.
+/* Two trains and the observers.
    Source: Justin Gwynn's description (relayed 2026-12-22): two trains travelling parallel; the people on them see a man outside;
    then another man sees them; each view is relative to the observer. Speeds, directions, and what each person sees are DRAFT
    choices he can correct. Model: one-dimensional Galilean relative velocity v_X/O = v_X/ground - v_O/ground. Not Einstein's
@@ -119,7 +119,7 @@
     function summary() {
       var rv = rel(st.p, st.obs), O = OBS[st.obs], parts = [];
       OBJ.forEach(function (o) { if (o.key !== O.key) { parts.push(o.label + ' ' + fmt(rv[o.key]) + ' km/h'); } });
-      $('train-explain').textContent = 'You are ' + O.name + '. In your view you are at rest. Relative to you: ' + parts.join('; ') + '. Positive means the same direction as Train 1 and Train 2 are heading in the draft setup; negative means the opposite way.';
+      $('train-explain').textContent = 'You are ' + O.name + '. In your view you are at rest. Relative to you: ' + parts.join('; ') + '. Positive means the same direction as Train 1 and Train 2 are heading in the example setup; negative means the opposite way.';
       var M = matrix(st.p); var body = $('train-table-body'); body.textContent = '';
       OBS.forEach(function (o, i) {
         var tr = document.createElement('tr'); if (i === st.obs) { tr.className = 'cd-active-row'; }
