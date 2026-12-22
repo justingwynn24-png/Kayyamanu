@@ -85,3 +85,4 @@
 
 #fly-canvas{aspect-ratio:16/9}
 @media(max-width:520px){#fly-canvas{aspect-ratio:4/5}#gear-canvas{aspect-ratio:1/1}}
+@media(min-width:901px){#gear-canvas{aspect-ratio:16/10}}

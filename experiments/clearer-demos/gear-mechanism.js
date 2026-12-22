@@ -5,6 +5,7 @@
 (function (root) {
   'use strict';
   var TAU = Math.PI * 2;
+  var GMAX = 30;   // largest drawing scale: pixels of belt or chain length per tooth or size unit
   function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a; }
   function num(x, d) { var r = Math.round(x * Math.pow(10, d == null ? 3 : d)) / Math.pow(10, d == null ? 3 : d); return String(r); }
 
@@ -99,12 +100,14 @@
     function bar(x, y, w, frac, col) { c.fillStyle = '#31404c'; c.fillRect(x, y, w, 4); c.fillStyle = col; c.fillRect(x, y, w * Math.max(0, Math.min(1, frac)), 4); }
 
     function drawPair(sz, o, belt) {
-      smooth = belt; var a = o.a, b = o.b, gap = Math.min(70, sz.w * 0.1), p = Math.min((sz.w - 40 - gap) * Math.PI / (a + b), (sz.h - (belt ? 175 : 120)) * Math.PI / Math.max(a, b), 14);
+      smooth = belt; var a = o.a, b = o.b, gap = Math.min(70, sz.w * 0.1), p = Math.min((sz.w - 40 - gap) * Math.PI / (a + b), (sz.h - (belt ? 175 : 120)) * Math.PI / Math.max(a, b), GMAX);
       var rA = a * p / TAU, rB = b * p / TAU, total = 2 * (rA + rB) + gap, x0 = (sz.w - total) / 2, cy = sz.h / 2 + (belt ? 16 : -6);
       var xA = x0 + rA, xB = xA + rA + rB + gap;
       var thA = st.clock * 0.25 * TAU, thB = thA * a / b;
       var geo = chainPath(xA, cy, rA, xB, cy, rB, thA * rA, '#8eb5cf');
-      sprocket(xA, cy, a, rA, thA, '#e2b970', belt ? 'Gear A \u00b7 size ' + a : 'A \u00b7 ' + a + ' teeth');
+      var labA = belt ? 'Gear A \u00b7 size ' + a : 'A \u00b7 ' + a + ' teeth'; c.font = '600 13px system-ui,sans-serif';
+      var dyA = rA + 24 + (rA < rB ? c.measureText(labA).width / 2 * Math.abs(geo.nx) / Math.max(geo.ny, 0.2) : 0);   // keep the small gear's label clear of the belt that slopes down past it
+      sprocket(xA, cy, a, rA, thA, '#e2b970', labA, dyA);
       sprocket(xB, cy, b, rB, thB, '#9ad3a6', belt ? 'Gear B \u00b7 size ' + b : 'B \u00b7 ' + b + ' teeth');
       if (belt) {
         var spacing = 110, run = thA * rA;
@@ -127,14 +130,15 @@
     }
     function drawTriple(sz, o, belt) {
       smooth = belt; var g = o, big = Math.max(g.b, g.c), gap = Math.min(40, sz.w * 0.06);
-      var pw = (sz.w - 40 - 2 * gap) * Math.PI / (g.a + big + g.d), p = Math.min(pw, (sz.h - 130) * Math.PI / Math.max(g.a, big, g.d), 14);
+      var pw = (sz.w - 40 - 2 * gap) * Math.PI / (g.a + big + g.d), p = Math.min(pw, (sz.h - 140) * Math.PI / Math.max(g.a, big, g.d), GMAX);
       var rX = g.a * p / TAU, rb = g.b * p / TAU, rc = g.c * p / TAU, rE = g.d * p / TAU, rBig = Math.max(rb, rc);
       var total = rX + (rX + rBig + gap) + (rBig + rE + gap) + rE, x0 = (sz.w - total) / 2, cy = sz.h / 2 - 8;
       var xX = x0 + rX, xS = xX + rX + rBig + gap, xE = xS + rBig + rE + gap;
       var thX = st.clock * 0.25 * TAU, thS = thX * g.a / g.b, thE = thS * g.c / g.d;
-      chainPath(xX, cy, rX, xS, cy, rb, thX * rX, '#8eb5cf');
+      var geoX = chainPath(xX, cy, rX, xS, cy, rb, thX * rX, '#8eb5cf');
       chainPath(xS, cy, rc, xE, cy, rE, thS * rc, '#c3a6e8');
-      sprocket(xX, cy, g.a, rX, thX, '#e2b970', 'X \u00b7 ' + g.a + 'T');
+      c.font = '600 13px system-ui,sans-serif'; var dyX = rX + 24 + (rX < rb ? c.measureText('X \u00b7 ' + g.a + 'T').width / 2 * Math.abs(geoX.nx) / Math.max(geoX.ny, 0.2) : 0);
+      sprocket(xX, cy, g.a, rX, thX, '#e2b970', 'X \u00b7 ' + g.a + 'T', dyX);
       // S: two sprockets on one axle, bigger drawn first.
       // S: label below the axle (the belts run along the top and bottom of the pulleys, so a label above sits on them).
       if (rb >= rc) { sprocket(xS, cy, g.b, rb, thS, '#8eb5cf', '', 0); sprocket(xS, cy, g.c, rc, thS, '#c3a6e8', '', 0); }

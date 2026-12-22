@@ -56,13 +56,13 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); sz = { w: w, h: h }; return sz;
     }
     // Vertical room: the banner takes the top 44 px, Man B's two label lines sit above his head, Man A's two label lines sit below his feet.
-    function fitView() { var z = Math.min(sz.w / (sz.w < 520 ? 950 : 1500), (sz.h - 166) / 284); var vy = Math.min((sz.h - 166) / (2 * MAN_Y), z * 1.7); return { x: z, y: vy, yc: (100 + sz.h - 66) / 2 }; }
+    function fitView() { var z = Math.min(sz.w / (sz.w < 520 ? 720 : 1500), (sz.h - 166) / 284); var vy = Math.min((sz.h - 166) / (2 * MAN_Y), z * 1.7); return { x: z, y: vy, yc: (100 + sz.h - 66) / 2 }; }
     function man(x, y, col, label, sub, below, id) {
       ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.arc(x, y - 14, 6, 0, 6.2832); ctx.fill();
       ctx.beginPath(); ctx.moveTo(x, y - 8); ctx.lineTo(x, y + 8); ctx.moveTo(x - 7, y - 2); ctx.lineTo(x + 7, y - 2); ctx.moveTo(x, y + 8); ctx.lineTo(x - 5, y + 18); ctx.moveTo(x, y + 8); ctx.lineTo(x + 5, y + 18); ctx.stroke();
       ctx.font = '600 12px system-ui,sans-serif'; ctx.fillStyle = col; var t = label, tw = ctx.measureText(t).width;
-      var ty = below ? y + 34 : Math.max(y - 46, 54), lx = Math.min(Math.max(x - tw / 2, 4), sz.w - tw - 4); ctx.fillText(t, lx, ty);
+      var ty = below ? y + 34 : Math.max(y - 46, 58), lx = Math.min(Math.max(x - tw / 2, 4), sz.w - tw - 4); ctx.fillText(t, lx, ty);
       boxes.push({ id: id + '-figure', kind: 'shape', x: x - 9, y: y - 21, w: 18, h: 41 }); boxes.push({ id: id + '-name', kind: 'label', x: lx, y: ty - 11, w: tw, h: 14 });
       ctx.font = '12px system-ui,sans-serif'; ctx.fillStyle = '#d4dae0'; var tw2 = ctx.measureText(sub).width; var sx = Math.min(Math.max(x - tw2 / 2, 4), sz.w - tw2 - 4); ctx.fillText(sub, sx, ty + 15); boxes.push({ id: id + '-speed', kind: 'label', x: sx, y: ty + 4, w: tw2, h: 14 });
     }
@@ -113,8 +113,8 @@
       ctx.font = '600 13px system-ui,sans-serif'; ctx.fillStyle = '#e2b970';
       var ban = 'Observer: ' + O.name + ' \u2014 at rest in this view'; if (ctx.measureText(ban).width > w - 20) { ban = 'Observer: ' + O.short + ' (at rest)'; }
       ctx.fillText(ban, 10, 20);
-      ctx.font = '12px system-ui,sans-serif'; ctx.fillStyle = '#a3acb6'; var lbl = 'Loop ' + st.tau.toFixed(1) + '/' + T + ' s'; ctx.fillText(lbl, w - ctx.measureText(lbl).width - 10, 38);
-      ctx.fillStyle = '#31404c'; ctx.fillRect(10, 28, w - 20, 3); ctx.fillStyle = '#e2b970'; ctx.fillRect(10, 28, (w - 20) * st.tau / T, 3);
+      ctx.font = '12px system-ui,sans-serif'; ctx.fillStyle = '#a3acb6'; var lbl = 'Loop ' + st.tau.toFixed(1) + '/' + T + ' s'; ctx.fillText(lbl, w - ctx.measureText(lbl).width - 10, 43);
+      ctx.fillStyle = '#31404c'; ctx.fillRect(10, 27, w - 20, 3); ctx.fillStyle = '#e2b970'; ctx.fillRect(10, 27, (w - 20) * st.tau / T, 3);
     }
     function summary() {
       var rv = rel(st.p, st.obs), O = OBS[st.obs], parts = [];

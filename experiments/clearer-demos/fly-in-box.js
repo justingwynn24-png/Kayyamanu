@@ -86,7 +86,8 @@
       sizes.set(c, { w: w, h: h });
       return sizes.get(c);
     }
-    function targetZoom(sz) { var f = FIT[st.obs], zx = sz.w / f.w, zy = (sz.h - HUD) / f.h, z = Math.min(zx, zy); return { x: z, y: Math.min(zy, z * f.an), cy: f.cy }; }
+    var NARROW = [1, 0.9, 0.78, 0.72];   // phones: show a little less of the lanes at the sides so the scene is drawn larger
+    function targetZoom(sz) { var f = FIT[st.obs], zx = sz.w / (f.w * (sz.w < 520 ? NARROW[st.obs] : 1)), zy = (sz.h - HUD) / f.h, z = Math.min(zx, zy); return { x: z, y: Math.min(zy, z * f.an * (sz.w < 520 ? 1.25 : 1)), cy: f.cy }; }
 
     function textWidth(c, t) { return c.measureText(t).width; }
     // Label inside a body, only when the body is tall enough on screen to hold it.
@@ -181,8 +182,8 @@
       if (textWidth(ctx, ban) > w - 20) { ban = 'Observer: ' + FRAMES[F].label + ' frame (at rest)'; }
       ctx.fillText(ban, 10, 20);
       ctx.font = '12px system-ui,sans-serif'; ctx.fillStyle = '#a3acb6';
-      var lbl = 'Loop ' + tau.toFixed(1) + '/' + T + ' s'; ctx.fillText(lbl, w - textWidth(ctx, lbl) - 10, 38);
-      ctx.fillStyle = '#31404c'; ctx.fillRect(10, 28, w - 20, 3); ctx.fillStyle = '#e2b970'; ctx.fillRect(10, 28, (w - 20) * tau / T, 3);
+      var lbl = 'Loop ' + tau.toFixed(1) + '/' + T + ' s'; ctx.fillText(lbl, w - textWidth(ctx, lbl) - 10, 43);
+      ctx.fillStyle = '#31404c'; ctx.fillRect(10, 27, w - 20, 3); ctx.fillStyle = '#e2b970'; ctx.fillRect(10, 27, (w - 20) * tau / T, 3);
       drawLadder(); drawPaths();
     }
 
