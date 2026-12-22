@@ -6,6 +6,7 @@
   var T = 10;            // replay loop, model seconds
   var K = 1;             // drawing units per (km/h * s), one common scale for every frame
   var WOB = 16, WCYC = 3; // illustrative sideways wobble: amplitude (units) and cycles per loop
+  var HUD = 100;          // px: top band for the banner and the 'what the fly does here' card; the scene is drawn below it
   var BOX_CY = 195;      // box centre height in drawing units
   var EXAMPLE = [3, 30, 80, 40];
   var FRAMES = [
@@ -85,14 +86,14 @@
       sizes.set(c, { w: w, h: h });
       return sizes.get(c);
     }
-    function targetZoom(sz) { var f = FIT[st.obs], zx = sz.w / f.w, zy = sz.h / f.h, z = Math.min(zx, zy); return { x: z, y: Math.min(zy, z * f.an), cy: f.cy }; }
+    function targetZoom(sz) { var f = FIT[st.obs], zx = sz.w / f.w, zy = (sz.h - HUD) / f.h, z = Math.min(zx, zy); return { x: z, y: Math.min(zy, z * f.an), cy: f.cy }; }
 
     function textWidth(c, t) { return c.measureText(t).width; }
     // Label inside a body, only when the body is tall enough on screen to hold it.
-    function bodyLabel(text, xl, xr, ytop, ybot, sz, color) {
+    function bodyLabel(text, xl, xr, ytop, ybot, sz, color, dy) {
       if (ybot - ytop < 15 || xr < 0 || xl > sz.w) { return; }
       ctx.font = '600 11px system-ui,sans-serif'; ctx.fillStyle = color;
-      var tw = textWidth(ctx, text), x = Math.max(xl + 6, 6), ly = Math.max(ytop + 12, 54);
+      var tw = textWidth(ctx, text), x = Math.max(xl + 6, 6), ly = Math.max(ytop + (dy || 12), HUD + 12);
       if (ly > ybot - 3) { return; }
       if (xr - xl < tw + 10 && !(xl < 0 && xr > sz.w)) { return; }
       x = Math.min(x, Math.max(xr - tw - 6, 6));
@@ -110,16 +111,17 @@
       var camX = frameX[F] * st.camBlend + frameX[st.prevObs] * (1 - st.camBlend);
       var z = st.zoom.x, zy = st.zoom.y, camCy = st.zoom.cy;
       function X(x) { return w / 2 + (x - camX) * z; }
-      function Y(y) { return h / 2 - (y - camCy) * zy; }
+      function Y(y) { return HUD + (h - HUD) / 2 - (y - camCy) * zy; }
       ctx.clearRect(0, 0, w, h);
       var g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#0e1a26'); g.addColorStop(1, '#0a1119'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
       var x0 = camX - w / 2 / z, x1 = camX + w / 2 / z;
+      ctx.save(); ctx.beginPath(); ctx.rect(0, HUD, w, h - HUD); ctx.clip();   // the scene never draws over the top band
       // Shore (fixed ground): ticks every 100 units, moving at the shore's velocity as seen from the observer.
       var gy = Y(0);
       ctx.fillStyle = '#16303a'; ctx.fillRect(0, gy, w, Math.max(h - gy, 0));
       ctx.strokeStyle = '#2d5a66'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
       ticks(x0, x1, 100, camX, z, X, gy, gy + 12 * zy + 4, '#6fb0bd', 2);
-      bodyLabel('SHORE (fixed ground)', 0, w, gy + 6, gy + 30, sz, '#9fc4cc');
+      bodyLabel('SHORE (fixed ground)', 0, w, gy + 12 * zy + 8, gy + 12 * zy + 30, sz, '#9fc4cc');   // below the ground ticks, not on them
       // Ship hull (cutaway) with deck marks that move with the ship.
       var sL = X(bx.ship - 1400), sR = X(bx.ship + 1400), sT = Y(270), sB = Y(0);
       ctx.fillStyle = '#1a2a38'; ctx.strokeStyle = '#7d93a5'; ctx.lineWidth = 2;
@@ -130,7 +132,7 @@
       var tL = X(bx.train - 600), tR = X(bx.train + 600), tT = Y(110), tB = Y(30);
       ctx.fillStyle = '#243c52'; ctx.strokeStyle = '#8eb5cf'; ctx.lineWidth = 2; ctx.fillRect(tL, tT, tR - tL, tB - tT); ctx.strokeRect(tL, tT, tR - tL, tB - tT);
       ticks(x0, x1, 100, camX, z, function (x) { return X(bx.train + x); }, tB - 2, tB - 11, '#8eb5cf', 2);
-      bodyLabel('TRAIN (track fixed to the ship)', tL, tR, tT, tB, sz, '#8eb5cf');
+      bodyLabel('TRAIN (track fixed to the ship)', tL, tR, tT, tB, sz, '#8eb5cf', 22 + 8 * Math.min(z, zy));   // below the car wheels
       // Car.
       var cL = X(bx.box - 75), cR = X(bx.box + 75), cT = Y(160), cB = Y(110);
       ctx.fillStyle = '#4b3a22'; ctx.strokeStyle = '#e2b970'; ctx.lineWidth = 2; ctx.fillRect(cL, cT, cR - cL, cB - cT); ctx.strokeRect(cL, cT, cR - cL, cB - cT);
@@ -152,12 +154,27 @@
       ctx.stroke(); ctx.setLineDash([]);
       // Fly marker (fixed screen size) and its label.
       var fp = flyLocal(v, F, tau), fx = X(anchor + fp.x), fy = Y(fp.y), rv = relVel(v, F);
-      ctx.fillStyle = '#0a1119'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(fx, fy, 8, 0, 6.2832); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(fx, fy, 4.5, 2.6, 0, 0, 6.2832); ctx.fill();
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(fx - 2, fy - 2); ctx.lineTo(fx - 7, fy - 8); ctx.moveTo(fx + 2, fy - 2); ctx.lineTo(fx + 7, fy - 8); ctx.stroke();
-      ctx.font = '600 13px system-ui,sans-serif'; ctx.fillStyle = '#fff';
-      var ft = 'FLY ' + fmt(rv.fly) + ' km/h', tw = textWidth(ctx, ft);
-      ctx.fillText(ft, Math.min(Math.max(fx - tw / 2, 6), w - tw - 6), fy < h - 40 ? fy + 28 : fy - 18);
+      var mk = Math.max(0.5, Math.min(1, 120 * z * 0.3 / 8));   // shrink the marker when the box itself is only a few pixels wide
+      ctx.save(); ctx.translate(fx, fy); ctx.scale(mk, mk);
+      ctx.fillStyle = '#0a1119'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, 8, 0, 6.2832); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(0, 0, 4.5, 2.6, 0, 0, 6.2832); ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(-2, -2); ctx.lineTo(-7, -8); ctx.moveTo(2, -2); ctx.lineTo(7, -8); ctx.stroke(); ctx.restore();
+      ctx.restore();
+      // Top band: what the fly does in this frame. The label is never drawn over the nested bodies; a small fixed close-up
+      // (box on car, fly inside the box, box frame) shows which dot is the fly.
+      ctx.fillStyle = '#0c151e'; ctx.fillRect(0, 42, w, HUD - 42); ctx.strokeStyle = '#31404c'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, HUD - 0.5); ctx.lineTo(w, HUD - 0.5); ctx.stroke();
+      var mu = 0.42, mcx = 46, mby = 94, mfy = flyLocal(v, 0, tau);
+      ctx.fillStyle = '#4b3a22'; ctx.strokeStyle = '#e2b970'; ctx.lineWidth = 1.5; ctx.fillRect(mcx - 75 * mu, mby - 50 * mu, 150 * mu, 50 * mu); ctx.strokeRect(mcx - 75 * mu, mby - 50 * mu, 150 * mu, 50 * mu);
+      ctx.fillStyle = '#0a1119'; [-40, 40].forEach(function (wx) { ctx.beginPath(); ctx.arc(mcx + wx * mu, mby, 3, 0, 6.2832); ctx.fill(); ctx.stroke(); });
+      ctx.fillStyle = 'rgba(142,181,207,.10)'; ctx.strokeStyle = '#e9e7e0'; ctx.fillRect(mcx - 60 * mu, mby - 120 * mu, 120 * mu, 70 * mu); ctx.strokeRect(mcx - 60 * mu, mby - 120 * mu, 120 * mu, 70 * mu);
+      var mfx = mcx + Math.max(-50, Math.min(50, mfy.x)) * mu, mfy2 = mby - (mfy.y - 110) * mu;
+      ctx.fillStyle = '#0a1119'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(mfx, mfy2, 5, 0, 6.2832); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(mfx, mfy2, 2.8, 1.6, 0, 0, 6.2832); ctx.fill();
+      var ft = 'FLY ' + fmt(rv.fly) + ' km/h', tx0 = 96;
+      ctx.font = '700 17px system-ui,sans-serif'; ctx.fillStyle = '#fff'; ctx.fillText(ft, tx0, 66);
+      ctx.font = '12px system-ui,sans-serif'; ctx.fillStyle = '#c9d1d8';
+      var sub = 'seen from the ' + FRAMES[F].label + ' frame (at rest)'; if (textWidth(ctx, sub) > w - tx0 - 8) { sub = FRAMES[F].label + ' frame'; }
+      ctx.fillText(sub, tx0, 85);
       // Banner and replay progress.
       ctx.font = '600 13px system-ui,sans-serif'; ctx.fillStyle = '#e2b970';
       var ban = 'Observer: ' + FRAMES[F].name + ' \u2014 at rest in this view';
@@ -259,6 +276,7 @@
     document.getElementById('fly-example').addEventListener('click', function () { sliders.forEach(function (sl, i) { sl.value = EXAMPLE[i]; st.v[i] = EXAMPLE[i]; }); setExplain(); draw(); });
     document.getElementById('fly-stop-local').addEventListener('click', function () { sliders[0].value = 0; st.v[0] = 0; setExplain(); draw(); });
     root.addEventListener('resize', function () { st.zoom = targetZoom(fit(cv)); draw(); });
+    if (root.ResizeObserver) { new root.ResizeObserver(function () { st.zoom = targetZoom(fit(cv)); draw(); }).observe(cv); }
 
     var last = null;
     function frame(ts) {

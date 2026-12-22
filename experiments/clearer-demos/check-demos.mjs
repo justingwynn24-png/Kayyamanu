@@ -133,6 +133,10 @@ async function main() {
         log(r.pressed.filter((p) => p === "true").length === 1 && r.pressed[O] === "true" && r.active[O] === true && r.active.filter(Boolean).length === 1 && r.explain.length > 40 && r.desc.length > 40, T + "trains observer " + O + ": one pressed, matching table row highlighted, text and canvas description present", r.explain.slice(0, 90));
         await sleep(500); await shot("trains-" + vp.n + "-obs" + O, "#trains .cd-toolbar");
         log((await ink("train-canvas")) > 500, T + "trains canvas draws content for observer " + O);
+        const lay = await ev(() => window.__trainDemo.layout());
+        const hits = [];
+        for (let i = 0; i < lay.boxes.length; i++) for (let j = i + 1; j < lay.boxes.length; j++) { const p = lay.boxes[i], q = lay.boxes[j]; if (p.kind !== "label" && q.kind !== "label") continue; if (p.id.split("-")[0] === q.id.split("-")[0] && (p.kind === "shape" || q.kind === "shape") && /-body$/.test(p.id + q.id)) continue; if (p.x < q.x + q.w && q.x < p.x + p.w && p.y < q.y + q.h && q.y < p.y + p.h) hits.push(p.id + " x " + q.id); }
+        log(lay.boxes.length >= 8 && hits.length === 0, T + "trains observer " + O + ": no label overlaps another label, figure or train", hits.join("; ") || (lay.boxes.length + " boxes, canvas " + Math.round(lay.w) + "x" + Math.round(lay.h)));
       }
       log(tmat[0].rows.length === 4 && /Train 2 \+20/.test(tmat[0].rows[0].replace(/\s+/g, " ")) || /\+20/.test(tmat[0].rows[0]), T + "table: passenger on Train 1 sees Train 2 at +20 km/h (80 - 60)", tmat[0].rows[0]);
       log(/−60|-60/.test(tmat[0].rows[0]) && /\+60/.test(tmat[2].rows[2]) , T + "antisymmetry: Train 1 passenger sees ground at -60, ground sees Train 1 at +60", tmat[0].rows[0] + " || " + tmat[2].rows[2]);

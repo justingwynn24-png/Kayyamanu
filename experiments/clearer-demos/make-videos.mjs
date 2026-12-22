@@ -57,14 +57,14 @@ class CDP {
 
 const BADGE = "Review draft, not approved";
 const VIDEOS = [
-  { id: "fly-in-box", title: "Video 1 \u00b7 The fly in the box, four observer frames", canvas: "fly-canvas", demo: "__flyDemo", setup: "d.state.playing = true; d.state.speed = 1; d.setTau(0);",
+  { id: "fly-in-box", dsf: 1.5, title: "Video 1 \u00b7 The fly in the box, four observer frames", canvas: "fly-canvas", demo: "__flyDemo", setup: "d.state.playing = true; d.state.speed = 1; d.setTau(0);",
     label: "Illustration \u00b7 example speeds 3, 30, 80, 40 km/h",
     scenes: [
       { sec: 8, obs: 0, cap: "Frame 1, the box: the fly moves +3 km/h. The shore streams past at \u2212150 km/h." },
       { sec: 8, obs: 1, cap: "Frame 2, the train: +3 (fly in box) +30 (car on train) = +33 km/h." },
       { sec: 8, obs: 2, cap: "Frame 3, the ship: +3 +30 +80 (train on ship) = +113 km/h." },
       { sec: 8, obs: 3, cap: "Frame 4, the shore: +3 +30 +80 +40 (ship on shore) = +153 km/h. Same fly, same motion. The number depends on the observer." } ] },
-  { id: "two-trains", title: "Video 2 \u00b7 Two trains and the observers (draft setup)", canvas: "train-canvas", demo: "__trainDemo", setup: "d.state.playing = true; d.state.speed = 1; d.setTau(0);",
+  { id: "two-trains", dsf: 1.5, title: "Video 2 \u00b7 Two trains and the observers (draft setup)", canvas: "train-canvas", demo: "__trainDemo", setup: "d.state.playing = true; d.state.speed = 1; d.setTau(0);",
     label: "Draft speeds: Train 1 +60, Train 2 +80, Man B \u221215 km/h",
     scenes: [
       { sec: 8, obs: 0, cap: "Passenger on Train 1 (at rest in this view): Train 2 moves +20 km/h, Man A on the ground \u221260, Man B \u221275." },
@@ -77,7 +77,7 @@ const VIDEOS = [
       { sec: 8, stage: 1, cap: "Step 1: gear A (size 16) drives gear B (size 32) by a belt. One belt speed, so the bigger gear turns half as often: 0.5 turns per turn of A." },
       { sec: 9, stage: 2, cap: "Step 2: X drives S by one belt; a second pulley on S drives E by another. Ratios multiply: 0.5 \u00d7 0.333 = 0.167 turns of E per turn of X." },
       { sec: 7, stage: 3, cap: "Step 3: the same arithmetic with a bicycle chain and teeth: 16 and 32 teeth give 0.5 turns of B per turn of A." },
-      { sec: 8, stage: 4, cap: "Step 4: chained ratios compose, R x,E = R x,S \u00d7 R S,E = 2 \u00d7 3 = 6. X turns 6 times for each turn of E." },
+      { sec: 8, stage: 4, cap: "Step 4: chained ratios compose, R(X to E) = R(X to S) \u00d7 R(S to E) = 2 \u00d7 3 = 6. X turns 6 times for each turn of E." },
       { sec: 7, stage: 5, cap: "Step 5: Gear Theory (conjecture GEAR-001) draws planetary cycles as gears. That is a metaphor. Planets are not mechanically meshed." } ] }
 ];
 function vttTime(s) { const ms = Math.round(s * 1000), h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60, ss = Math.floor(ms / 1000) % 60, r = ms % 1000; return String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") + ":" + String(ss).padStart(2, "0") + "." + String(r).padStart(3, "0"); }
@@ -98,7 +98,7 @@ async function main() {
     const ev = async (fn, ...a) => { const r = await S("Runtime.evaluate", { returnByValue: true, awaitPromise: true, expression: "(" + fn.toString() + ")(" + a.map((x) => JSON.stringify(x)).join(",") + ")" }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || "eval failed"); return r.result.value; };
     for (const V of VIDEOS) {
       if (only && only !== V.id) continue;
-      const K = V.dsf || 1, VW = W / K, VH = H / K;
+      const K = V.dsf || 1, VW = Math.ceil(W / K), VH = Math.ceil(H / K);
       await S("Emulation.setDeviceMetricsOverride", { width: VW, height: VH, deviceScaleFactor: K, mobile: false });
       await S("Page.navigate", { url: base });
       for (let i = 0; i < 100; i++) { await sleep(100); const st = await ev(() => location.href + "|" + document.readyState).catch(() => ""); if (st.startsWith(base) && st.endsWith("|complete")) break; }
@@ -106,10 +106,10 @@ async function main() {
       await ev((V, VW, VH, K) => {
         var px = function (n) { return Math.round(n / K * 100) / 100 + "px"; };
         var css = "html,body{overflow:hidden!important}#vid-ov{position:fixed;left:0;top:0;width:" + px(1280) + ";height:" + px(720) + ";background:#0c151e;z-index:99990;font-family:system-ui,sans-serif}" +
-          "#vid-ov .t{position:absolute;left:0;right:0;top:0;height:" + px(50) + ";display:flex;align-items:center;justify-content:space-between;padding:0 " + px(24) + ";font:600 " + px(20) + " system-ui,sans-serif;color:#e2b970;box-sizing:border-box}" +
+          "#vid-ov .t{position:absolute;left:0;right:0;top:0;height:" + px(50) + ";display:flex;align-items:center;justify-content:space-between;padding:0 " + px(24) + ";font:700 " + px(22) + " system-ui,sans-serif;color:#e2b970;box-sizing:border-box}" +
           "#vid-ov .t small{font:500 " + px(14) + " system-ui,sans-serif;color:#a3acb6;text-align:right}" +
-          "#vid-ov .c{position:absolute;left:0;right:0;top:" + px(650) + ";height:" + px(70) + ";padding:" + px(6) + " " + px(24) + ";font:" + px(21) + "/1.3 system-ui,sans-serif;color:#fff;background:#0a121a;border-top:1px solid #31404c;box-sizing:border-box;display:flex;align-items:center}" +
-          "#" + V.canvas + "{position:fixed!important;left:0!important;top:" + px(50) + "!important;width:" + px(1280) + "!important;height:" + px(600) + "!important;max-width:none!important;aspect-ratio:auto!important;z-index:99991!important;margin:0!important;display:block!important}";
+          "#vid-ov .c{position:absolute;left:0;right:0;top:" + px(630) + ";height:" + px(90) + ";padding:" + px(6) + " " + px(24) + ";font:600 " + px(26) + "/1.25 system-ui,sans-serif;color:#fff;background:#0a121a;border-top:1px solid #31404c;box-sizing:border-box;display:flex;align-items:center}" +
+          "#" + V.canvas + "{position:fixed!important;left:0!important;top:" + px(50) + "!important;width:" + px(1280) + "!important;height:" + px(580) + "!important;max-width:none!important;aspect-ratio:auto!important;z-index:99991!important;margin:0!important;display:block!important}";
         var s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
         var ov = document.createElement("div"); ov.id = "vid-ov"; ov.innerHTML = '<div class="t"><span></span><small></small></div><div class="c"></div>'; document.body.appendChild(ov);
         ov.querySelector(".t span").textContent = V.title; ov.querySelector(".t small").innerHTML = V.label.replace(/&/g, "&amp;") + "<br>" + "Review draft, not approved";
@@ -119,12 +119,13 @@ async function main() {
       await ev((V) => { var d = window[V.demo]; (new Function("d", V.setup))(d); }, V);
       const frames = path.join("/tmp/hyp18-frames", V.id); fs.rmSync(frames, { recursive: true, force: true }); fs.mkdirSync(frames, { recursive: true });
       let n = 0, t0 = 0; const vtt = ["WEBVTT", ""];
-      for (const sc of V.scenes) {
-        await ev((V, sc) => { var d = window[V.demo]; if (sc.stage) { d.setStage(sc.stage, false); d.state.clock = 0; d.state.playing = false; } else { d.setObs(sc.obs); } document.querySelector("#vid-ov .c").textContent = sc.cap; }, V, sc);
+      for (const [si, sc0] of V.scenes.entries()) {
+        const sc = Object.assign({}, sc0, { si });
+        await ev((V, sc) => { var d = window[V.demo]; if (sc.stage) { d.setStage(sc.stage, false); d.state.clock = 0; d.state.playing = false; } else { d.setObs(sc.obs); } document.querySelector("#vid-ov .c").textContent = sc.cap; document.querySelector("#vid-ov .t span").textContent = V.title + "  \u00b7  scene " + (sc.si + 1) + " of " + V.scenes.length; }, V, sc);
         const frameCount = Math.round(sc.sec * FPS);
         for (let i = 0; i < frameCount; i++) {
           await ev((V, sc, dt) => { var d = window[V.demo]; if (sc.stage) { d.state.clock += dt * (d.state.speed || 1); d.draw(); } else { d.advance(dt); } }, V, sc, 1 / FPS);
-          const r = await S("Page.captureScreenshot", { format: "png", clip: { x: 0, y: 0, width: VW, height: VH, scale: 1 } });
+          const r = await S("Page.captureScreenshot", { format: "png", clip: { x: 0, y: 0, width: W / K, height: H / K, scale: 1 } });
           fs.writeFileSync(path.join(frames, "f" + String(n++).padStart(5, "0") + ".png"), Buffer.from(r.data, "base64"));
         }
         vtt.push(vttTime(t0) + " --> " + vttTime(t0 + sc.sec), sc.cap, ""); t0 += sc.sec;

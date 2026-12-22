@@ -99,8 +99,8 @@
     function bar(x, y, w, frac, col) { c.fillStyle = '#31404c'; c.fillRect(x, y, w, 4); c.fillStyle = col; c.fillRect(x, y, w * Math.max(0, Math.min(1, frac)), 4); }
 
     function drawPair(sz, o, belt) {
-      smooth = belt; var a = o.a, b = o.b, gap = Math.min(70, sz.w * 0.1), p = Math.min((sz.w - 40 - gap) * Math.PI / (a + b), (sz.h - 120) * Math.PI / Math.max(a, b), 14);
-      var rA = a * p / TAU, rB = b * p / TAU, total = 2 * (rA + rB) + gap, x0 = (sz.w - total) / 2, cy = sz.h / 2 - 6;
+      smooth = belt; var a = o.a, b = o.b, gap = Math.min(70, sz.w * 0.1), p = Math.min((sz.w - 40 - gap) * Math.PI / (a + b), (sz.h - (belt ? 175 : 120)) * Math.PI / Math.max(a, b), 14);
+      var rA = a * p / TAU, rB = b * p / TAU, total = 2 * (rA + rB) + gap, x0 = (sz.w - total) / 2, cy = sz.h / 2 + (belt ? 16 : -6);
       var xA = x0 + rA, xB = xA + rA + rB + gap;
       var thA = st.clock * 0.25 * TAU, thB = thA * a / b;
       var geo = chainPath(xA, cy, rA, xB, cy, rB, thA * rA, '#8eb5cf');
@@ -114,7 +114,9 @@
         }
         var mx = (geo.p1u[0] + geo.p2u[0]) / 2, my = Math.min(geo.p1u[1], geo.p2u[1]) - 24;
         c.strokeStyle = '#fff'; c.fillStyle = '#fff'; c.lineWidth = 3; c.beginPath(); c.moveTo(mx - 40, my); c.lineTo(mx + 40, my); c.stroke(); c.beginPath(); c.moveTo(mx + 40, my); c.lineTo(mx + 31, my - 5); c.lineTo(mx + 31, my + 5); c.closePath(); c.fill();
-        c.font = '600 12px system-ui,sans-serif'; c.textAlign = 'center'; c.fillText('belt surface speed (one speed all the way round)', mx, my - 9); c.textAlign = 'left';
+        c.font = '600 12px system-ui,sans-serif'; c.textAlign = 'center';
+        var l1 = 'belt surface speed', l2 = '(one speed all the way round)', hw = Math.max(c.measureText(l1).width, c.measureText(l2).width) / 2 + 8, lx = Math.min(Math.max(mx, hw), sz.w - hw);
+        c.fillText(l1, lx, my - 24); c.fillText(l2, lx, my - 9); c.textAlign = 'left';
       }
       var tA = st.clock * 0.25, tB = tA * a / b;
       c.fillStyle = '#e2b970'; c.font = '600 14px system-ui,sans-serif';
@@ -134,9 +136,10 @@
       chainPath(xS, cy, rc, xE, cy, rE, thS * rc, '#c3a6e8');
       sprocket(xX, cy, g.a, rX, thX, '#e2b970', 'X \u00b7 ' + g.a + 'T');
       // S: two sprockets on one axle, bigger drawn first.
-      var sl = 'S (reference) \u00b7 ' + g.b + 'T + ' + g.c + 'T';
-      if (rb >= rc) { sprocket(xS, cy, g.b, rb, thS, '#8eb5cf', sl, -rBig - 14); sprocket(xS, cy, g.c, rc, thS, '#c3a6e8', '', 0); }
-      else { sprocket(xS, cy, g.c, rc, thS, '#c3a6e8', sl, -rBig - 14); sprocket(xS, cy, g.b, rb, thS, '#8eb5cf', '', 0); }
+      // S: label below the axle (the belts run along the top and bottom of the pulleys, so a label above sits on them).
+      if (rb >= rc) { sprocket(xS, cy, g.b, rb, thS, '#8eb5cf', '', 0); sprocket(xS, cy, g.c, rc, thS, '#c3a6e8', '', 0); }
+      else { sprocket(xS, cy, g.c, rc, thS, '#c3a6e8', '', 0); sprocket(xS, cy, g.b, rb, thS, '#8eb5cf', '', 0); }
+      c.fillStyle = '#e9e7e0'; c.font = '600 13px system-ui,sans-serif'; c.textAlign = 'center'; c.fillText('S (reference)', xS, cy + rBig + 24); c.fillText(g.b + 'T + ' + g.c + 'T', xS, cy + rBig + 40); c.textAlign = 'left';
       sprocket(xE, cy, g.d, rE, thE, '#9ad3a6', 'E \u00b7 ' + g.d + 'T');
       var tX = st.clock * 0.25, tS = tX * g.a / g.b, tE = tS * g.c / g.d;
       c.fillStyle = '#e2b970'; c.font = '600 14px system-ui,sans-serif';
@@ -241,6 +244,7 @@
     $('gear-reset').addEventListener('click', function () { st.clock = 0; draw(); });
     $('gear-speed').addEventListener('change', function (e) { st.speed = Number(e.target.value); });
     root.addEventListener('resize', draw);
+    if (root.ResizeObserver) { new root.ResizeObserver(function () { draw(); }).observe(cv); }   // redraw if the canvas box changes without a window resize
     var last = null;
     function frame(ts) { if (last === null) { last = ts; } var dt = Math.min((ts - last) / 1000, 0.1); last = ts; if (st.playing && st.stage < LAST) { st.clock += dt * st.speed; draw(); } root.requestAnimationFrame(frame); }
     setPlaying(st.playing); setStage(1, false); root.requestAnimationFrame(frame);
