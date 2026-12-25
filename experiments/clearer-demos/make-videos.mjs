@@ -14,9 +14,10 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../..");
 const args = process.argv.slice(2);
 const arg = (f, d) => { const i = args.indexOf(f); return i !== -1 && args[i + 1] ? args[i + 1] : d; };
-const outDir = arg("--out", "/workspace/kayyamanu-hyp18/videos");
+const outDir = arg("--out", "/tmp/kayyamanu-videos");
 const only = arg("--only", "");
-const FPS = 20, W = 1280, H = 720;
+const FPS = 30, W = 1920, H = 1080;
+const SCALE = W / 1280; // overlay design space stays 1280x720; SCALE expands it to the output size
 fs.mkdirSync(outDir, { recursive: true }); fs.mkdirSync(path.join(here, "videos"), { recursive: true });
 const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "application/javascript; charset=utf-8", ".png": "image/png", ".webp": "image/webp", ".json": "application/json", ".xml": "application/xml", ".txt": "text/plain" };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -56,14 +57,14 @@ class CDP {
 
 
 const VIDEOS = [
-  { id: "fly-in-box", dsf: 1.5, title: "Video 1 \u00b7 The fly in the box, four observer frames", canvas: "fly-canvas", demo: "__flyDemo", setup: "d.state.playing = true; d.state.speed = 1; d.setTau(0);",
+  { id: "fly-in-box", dsf: 2, title: "Video 1 \u00b7 The fly in the box, four observer frames", canvas: "fly-canvas", demo: "__flyDemo", setup: "d.state.playing = true; d.state.speed = 1; d.setTau(0);",
     label: "Illustration \u00b7 example speeds 3, 30, 80, 40 km/h",
     scenes: [
       { sec: 8, obs: 0, cap: "Frame 1, the box: the fly moves +3 km/h. The shore streams past at \u2212150 km/h." },
       { sec: 8, obs: 1, cap: "Frame 2, the train: +3 (fly in box) +30 (car on train) = +33 km/h." },
       { sec: 8, obs: 2, cap: "Frame 3, the ship: +3 +30 +80 (train on ship) = +113 km/h." },
       { sec: 8, obs: 3, cap: "Frame 4, the shore: +3 +30 +80 +40 (ship on shore) = +153 km/h. Same fly, same motion. The number depends on the observer." } ] },
-  { id: "two-trains", dsf: 1.5, title: "Video 2 \u00b7 Two trains and the observers (example setup)", canvas: "train-canvas", demo: "__trainDemo", setup: "d.state.playing = true; d.state.speed = 1; d.setTau(0);",
+  { id: "two-trains", dsf: 2, title: "Video 2 \u00b7 Two trains and the observers (example setup)", canvas: "train-canvas", demo: "__trainDemo", setup: "d.state.playing = true; d.state.speed = 1; d.setTau(0);",
     label: "Example speeds: Train 1 +60, Train 2 +80, Man B \u221215 km/h",
     scenes: [
       { sec: 8, obs: 0, cap: "Passenger on Train 1 (at rest in this view): Train 2 moves +20 km/h, Man A on the ground \u221260, Man B \u221275." },
@@ -102,8 +103,8 @@ async function main() {
       await S("Page.navigate", { url: base });
       for (let i = 0; i < 100; i++) { await sleep(100); const st = await ev(() => location.href + "|" + document.readyState).catch(() => ""); if (st.startsWith(base) && st.endsWith("|complete")) break; }
       await sleep(400);
-      await ev((V, VW, VH, K) => {
-        var px = function (n) { return Math.round(n / K * 100) / 100 + "px"; };
+      await ev((V, VW, VH, K, S) => {
+        var px = function (n) { return Math.round(n * S / K * 100) / 100 + "px"; };
         var css = "html,body{overflow:hidden!important}#vid-ov{position:fixed;left:0;top:0;width:" + px(1280) + ";height:" + px(720) + ";background:#0c151e;z-index:99990;font-family:system-ui,sans-serif}" +
           "#vid-ov .t{position:absolute;left:0;right:0;top:0;height:" + px(50) + ";display:flex;align-items:center;justify-content:space-between;padding:0 " + px(24) + ";font:700 " + px(22) + " system-ui,sans-serif;color:#e2b970;box-sizing:border-box}" +
           "#vid-ov .t small{font:500 " + px(14) + " system-ui,sans-serif;color:#a3acb6;text-align:right}" +
@@ -114,7 +115,7 @@ async function main() {
         ov.querySelector(".t span").textContent = V.title; ov.querySelector(".t small").innerHTML = V.label.replace(/&/g, "&amp;");
         var w = document.getElementById("gear-canvas-wrap"); if (w) { w.hidden = false; }
         window.dispatchEvent(new Event("resize"));
-      }, V, W / K, H / K, K);
+      }, V, W / K, H / K, K, SCALE);
       await ev((V) => { var d = window[V.demo]; (new Function("d", V.setup))(d); }, V);
       const frames = path.join("/tmp/hyp18-frames", V.id); fs.rmSync(frames, { recursive: true, force: true }); fs.mkdirSync(frames, { recursive: true });
       let n = 0, t0 = 0; const vtt = ["WEBVTT", ""];
@@ -130,7 +131,7 @@ async function main() {
         vtt.push(vttTime(t0) + " --> " + vttTime(t0 + sc.sec), sc.cap, ""); t0 += sc.sec;
       }
       const mp4 = path.join(outDir, V.id + ".mp4");
-      const ff = spawnSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", path.join(frames, "f%05d.png"), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "30", "-preset", "slow", "-movflags", "+faststart", "-an", mp4], { encoding: "utf8" });
+      const ff = spawnSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", path.join(frames, "f%05d.png"), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "25", "-preset", "slow", "-movflags", "+faststart", "-an", mp4], { encoding: "utf8" });
       if (ff.status !== 0) throw new Error("ffmpeg failed: " + ff.stderr);
       fs.writeFileSync(path.join(here, "videos", V.id + ".vtt"), vtt.join("\n"));
       const b64 = fs.readFileSync(mp4).toString("base64");

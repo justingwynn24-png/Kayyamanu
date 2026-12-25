@@ -110,3 +110,5 @@
 .council-table td{min-width:140px}.council-table td:last-child{font-size:14px}
 @media(max-width:760px){.ledger-case{padding:20px 16px}.council-table{min-width:900px}.council-table th[scope='row']{min-width:110px;max-width:130px}}
 .inline-link{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+
+.intro-grid>.diagram-figure{grid-column:1/-1}.diagram-figure{margin:26px 0 0;padding:22px;border:1px solid var(--line);background:var(--paper);border-radius:3px}.diagram-figure svg{width:100%;height:auto;display:block}.diagram-figure figcaption{margin-top:14px}
