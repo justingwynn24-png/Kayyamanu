@@ -151,7 +151,7 @@ async function main() {
       const vids = [["vid-fly", 32], ["vid-trains", 32], ["vid-gears", 39]];
       for (const [id, secs] of vids) {
         const r = await ev(async (id) => { const b = document.querySelector('.cd-vload[data-video="' + id + '"]'); const v = document.getElementById(id); const hiddenBefore = v.hidden; b.click(); for (let i = 0; i < 100 && !(v.readyState >= 2); i++) await new Promise((r) => setTimeout(r, 100)); const tr = document.getElementById(id + "-tr").textContent; let adv = false; if (v.readyState >= 2) { v.muted = true; try { await v.play(); } catch (e) {} const t0 = v.currentTime; await new Promise((r) => setTimeout(r, 800)); adv = v.currentTime > t0; v.pause(); } return { hiddenBefore, hiddenAfter: v.hidden, ready: v.readyState, dur: v.duration, w: v.videoWidth, h: v.videoHeight, err: v.error ? v.error.code : null, adv, tr: tr.slice(0, 60), trLen: tr.length, tracks: v.querySelectorAll("track").length }; }, id);
-        log(r.hiddenBefore && !r.hiddenAfter && r.ready >= 2 && Math.abs(r.dur - secs) < 1 && r.w === 1280 && r.h === 720 && !r.err && r.adv, T + "video " + id + " decodes from base64, plays (" + secs + " s, 1280x720) and time advances", JSON.stringify(r));
+        log(r.hiddenBefore && !r.hiddenAfter && r.ready >= 2 && Math.abs(r.dur - secs) < 1 && r.w === 1920 && r.h === 1080 && !r.err && r.adv, T + "video " + id + " decodes from base64, plays (" + secs + " s, 1920x1080) and time advances", JSON.stringify(r));
         log(r.trLen > 100 && !/could not be loaded|Loading/.test(r.tr) && r.tracks === 1, T + "video " + id + " has a caption track and a transcript loaded from the WebVTT file", r.tr);
       }
       // Gear demo.
