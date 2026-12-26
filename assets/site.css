@@ -112,3 +112,5 @@
 .inline-link{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
 
 .intro-grid>.diagram-figure{grid-column:1/-1}.diagram-figure{margin:26px 0 0;padding:22px;border:1px solid var(--line);background:var(--paper);border-radius:3px}.diagram-figure svg{width:100%;height:auto;display:block}.diagram-figure figcaption{margin-top:14px}
+
+.cosmic-banner{margin:0}.cosmic-banner img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:3px;background:#0a1119}.cosmic-banner-copy{margin-top:22px;max-width:760px}.cosmic-banner-copy h2{margin:8px 0 12px}.cosmic-banner figcaption{margin-top:14px}
