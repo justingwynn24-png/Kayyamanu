@@ -1,4 +1,12 @@
 # Change log
+## Unreleased (Cinematic opening — 2026-12-26 PT)
+- Review pull request by Qwen Code (agent) on branch `qwen/cinematic-opening`. Not merged or deployed; awaiting Justin's approval. Presentation only: no equation, definition, claim or evidence label changed.
+- **The opening shot:** `index.html` hero rebuilt as a full-viewport cinematic scene — AI-generated Saturn key art (`assets/hero-saturn.webp`) with a slow Ken Burns drift, a code-rendered parallax starfield and turning golden nested-helix light trail (`assets/cinema.js`), anamorphic flare, film grain, vignette, retracting letterbox bars, and a staggered title sequence. Content stays readable immediately and scroll is never blocked; `prefers-reduced-motion` shows static key art with no animation.
+- **Cinematic key art set:** `assets/helix-river.webp`, `earth-moon.webp`, `deep-field.webp` (Gemini image models), labeled AI-generated in captions and `media/README.md`.
+- **Film language site-wide:** `assets/cinema.js` (new file; `site.js` untouched) adds scroll-triggered reveals and a consistent grade across the content pages; cinematic interlude bands added to `home.html` (helix-river, captioned established kinematics) and `community.html` (deep-field, The Fifth Corner). Progressive enhancement: everything stays visible if JS fails.
+- **Optional ambient sound:** a WebAudio-synthesized deep-space drone with a visible toggle, off by default; no audio files, no credits.
+- **Verification:** `check-demos.mjs` 147/147 at 1440/390 px; tag-balance and duplicate-ID checks pass on all 12 content pages; reduced-motion fallback verified (title fully visible, animations gated off); desktop/mobile/interlude screenshots reviewed.
+
 ## Unreleased (Visual upgrades review — 2026-12-24 PT)
 - Review pull request by Qwen Code (agent) on branch `qwen/visual-upgrades`. Not merged or deployed; awaiting independent review and Justin's approval. Visual and structural changes only: no equation, definition, claim or evidence label was changed.
 - **Social sharing preview:** added `assets/og-image.jpg` (1200×630), composed from the already-approved AI-generated Saturn hero (`assets/saturn-hero.webp`, an imagined view, not a photograph) with the site wordmark and tagline; the synthetic origin is stated in `og:image:alt`. Added Open Graph / Twitter card metadata and canonical URLs to all 13 public HTML pages, using each page's existing title and description.
