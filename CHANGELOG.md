@@ -1,4 +1,12 @@
 # Change log
+## Unreleased (The Fly in the Box — cinematic short — 2026-12-27 PT)
+- Review pull request by Qwen Code (agent) on branch `qwen/fly-film`. Presentation/education only: no equation, definition, claim or evidence label changed; illustrates established Galilean relativity.
+- **New cinematic short** (`experiments/fly-film/`): an 84 s, 1920x1080, 30 fps code-rendered stylized animation telling the fly-in-the-box story — nested inertia inside the box, wind shear when the fly exits, zoom-out to the nested ship/train/car, vector addition (3+30+80+40=153 km/h, which is larger), and zoom-in to the enclosed air that lets the fly fly. Deterministic `render(t)`; rendered via headless Chrome + ffmpeg (`render-film.mjs`).
+- **Narration:** scene-timed Gemini TTS fitted to the caption windows (no truncation), muxed as AAC; `fly-film.vtt` captions + transcript are authoritative.
+- **New page** `fly-film.html`: cinematic click-to-load player (poster + play overlay), transcript, MP4 download button, and an explanation with a scientific-boundary notice. Linked from `gear-theory.html`.
+- **Assets:** 1080p master kept outside the repo (`~/Desktop/cinematic-art/fly-film-1080p.mp4`); web base64 + poster in `experiments/fly-film/`. Labeled AI-generated narration / stylized animation in captions and `media/README.md`.
+- **Verification:** film page player confirmed loading and playing (readyState 4, 84 s, 1920x1080, no error); transcript populated; `check-demos.mjs` 147/147; tag balance + no duplicate IDs on new/edited pages.
+
 ## Unreleased (Cinematic chapter art — 2026-12-27 PT)
 - Review pull request by Qwen Code (agent) on branch `qwen/cinematic-art`. Justin approved placement + deploy. Presentation only: no equation, definition, claim or evidence label changed.
 - **Five AI-generated cinematic interludes** (Gemini image models) added after the page-head on Perspectives (`perspectives-crossroads`), Gear Theory (`gear-clockwork`, labeled conjecture/metaphor), Saturn (`saturn-rings`, imagined view), Method (`observatory`) and Nested Helices (`cosmic-helix`, established kinematics). Reuses the existing `.cinema-interlude` component and `cinema.js` reveals; all labeled AI-generated in captions and `media/README.md`.
