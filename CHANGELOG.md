@@ -1,4 +1,10 @@
 # Change log
+## Unreleased (Cinematic chapter art — 2026-12-27 PT)
+- Review pull request by Qwen Code (agent) on branch `qwen/cinematic-art`. Justin approved placement + deploy. Presentation only: no equation, definition, claim or evidence label changed.
+- **Five AI-generated cinematic interludes** (Gemini image models) added after the page-head on Perspectives (`perspectives-crossroads`), Gear Theory (`gear-clockwork`, labeled conjecture/metaphor), Saturn (`saturn-rings`, imagined view), Method (`observatory`) and Nested Helices (`cosmic-helix`, established kinematics). Reuses the existing `.cinema-interlude` component and `cinema.js` reveals; all labeled AI-generated in captions and `media/README.md`.
+- Letterbox bars cropped from the Saturn and observatory frames; assets converted to WebP. Full-res masters kept in `~/Desktop/cinematic-art/` (outside the repo).
+- **Verification:** `check-demos.mjs` 147/147; tag-balance + duplicate-ID checks on the five edited pages; interlude screenshots reviewed.
+
 ## Unreleased (Cinematic opening — 2026-12-26 PT)
 - Review pull request by Qwen Code (agent) on branch `qwen/cinematic-opening`. Not merged or deployed; awaiting Justin's approval. Presentation only: no equation, definition, claim or evidence label changed.
 - **The opening shot:** `index.html` hero rebuilt as a full-viewport cinematic scene — AI-generated Saturn key art (`assets/hero-saturn.webp`) with a slow Ken Burns drift, a code-rendered parallax starfield and turning golden nested-helix light trail (`assets/cinema.js`), anamorphic flare, film grain, vignette, retracting letterbox bars, and a staggered title sequence. Content stays readable immediately and scroll is never blocked; `prefers-reduced-motion` shows static key art with no animation.
