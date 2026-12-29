@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1119">
+<meta name="description" content="White paper: The Nested Sort — multi-resolution information-bottleneck sorting (MS-IB) for hierarchical community structure. A characterized computational finding with its negative results.">
+<link rel="canonical" href="https://kayyamanu.com/papers/msib-white-paper.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kayyamanu">
+<meta property="og:title" content="The Nested Sort — white paper | Kayyamanu">
+<meta property="og:description" content="MS-IB for hierarchical community structure: a characterized computational finding, with its negative results.">
+<meta property="og:url" content="https://kayyamanu.com/papers/msib-white-paper.html">
+<title>The Nested Sort — white paper | Kayyamanu</title>
+<link rel="icon" type="image/png" href="../assets/kayyamanu-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script defer src="../assets/site.js"></script>
+<style>
+.paper{max-width:860px;margin:0 auto;padding:0 22px 60px}
+.paper h1{font-family:var(--serif,Georgia),serif;font-size:clamp(2rem,5vw,3rem);line-height:1.15;margin:.4em 0 .2em}
+.paper h2{font-family:var(--serif,Georgia),serif;font-size:1.5rem;margin:2.2em 0 .6em;border-top:1px solid rgba(226,185,112,.25);padding-top:1.2em}
+.paper .subtitle{color:#c9d2da;font-size:1.1rem;line-height:1.5}
+.paper .byline{color:#e2b970;letter-spacing:.06em;font-size:.9rem;margin:1.4em 0 .4em}
+.paper .statusline{color:#a3acb6;font-size:.95rem;margin-bottom:2em}
+.paper p,.paper li{line-height:1.75;color:#d5dbe1}
+.paper blockquote{border-left:3px solid #e2b970;margin:1.4em 0;padding:.6em 1.2em;background:rgba(226,185,112,.06);color:#f0e6d2;font-family:var(--serif,Georgia),serif;font-size:1.08rem;line-height:1.7}
+.paper table{width:100%;border-collapse:collapse;margin:1.2em 0;font-size:.95rem}
+.paper th,.paper td{border:1px solid rgba(142,181,207,.25);padding:.5em .7em;text-align:left}
+.paper th{color:#e2b970;font-weight:600}
+.paper code{background:rgba(142,181,207,.12);padding:.1em .35em;border-radius:4px;font-size:.9em}
+.paper .fig{margin:1.6em 0}
+.paper .fig img{width:100%;height:auto;border:1px solid rgba(142,181,207,.2);border-radius:8px}
+.paper .fig figcaption{color:#a3acb6;font-size:.9rem;margin-top:.5em}
+.paper .abstract{background:rgba(142,181,207,.07);border:1px solid rgba(142,181,207,.2);border-radius:10px;padding:1.2em 1.4em}
+@media print{
+  .header,.footer,.skip,.noprint{display:none!important}
+  body{background:#fff!important;color:#111!important}
+  .paper p,.paper li,.paper td,.paper th,.paper .subtitle,.paper .statusline,.paper .fig figcaption{color:#111!important}
+  .paper h1,.paper h2,.paper .byline{color:#000!important}
+  .paper blockquote{background:#f5f0e6;color:#111;border-left-color:#8a6d3b}
+  .paper .abstract{background:#f4f6f8;border-color:#bbb}
+  .paper th,.paper td{border-color:#999}
+  .paper code{background:#eee}
+  .paper h2{border-top-color:#999}
+  a{color:#111!important;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="header"><nav class="nav wrap" aria-label="Main navigation"><a class="brand" aria-label="Kayyamanu introduction" href="../index.html"><img class="brand-graphic" src="../assets/kayyamanu-logo-dark.png" alt="" width="210" height="50"><span class="brand-fallback" aria-hidden="true">KA<b>YY</b>AMANU</span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-navigation">Menu</button><div class="nav-links" id="site-navigation"><a href="../home.html">Home</a><a href="../perspectives.html">Perspectives</a><a href="../gear-theory.html">Gear Theory</a><a href="../saturn.html">Saturn</a><a href="../research.html">Research</a><a href="../community.html">The Fifth Corner</a><a href="../method.html">Method</a><a href="../about.html">About</a></div></nav></header>
+<main id="main"><article class="paper">
+<p class="byline">KAYYAMANU · WHITE PAPER · v1.0 · 2026-12-29</p>
+<h1>The Nested Sort</h1>
+<p class="subtitle">Multi-resolution information-bottleneck sorting (MS-IB) for hierarchical community structure: a characterized computational finding, with its negative results.</p>
+<p class="statusline">Justin Gwynn · Status: <strong>characterized finding</strong> (synthetic benchmarks, computational only). Not a general superiority claim. Not empirical or physical validation. · <a href="../msib.html">Watch the film</a> · <a href="msib-white-paper.md" download>Markdown</a></p>
+
+<section class="abstract"><h2 style="margin-top:0;border-top:none;padding-top:0">Abstract</h2>
+<p>We ask whether an information-theoretic hierarchical sorter — multi-resolution information-bottleneck agglomeration (MS-IB) — recovers nested community structure better than standard variance-based agglomerative clustering (Ward linkage). Across a sequenced audit of five experiments, the answer is <strong>yes in a specific, characterized regime and no outside it</strong>:</p>
+<ul>
+<li>On <strong>nested/hierarchical</strong> graphs, paired with a <strong>spectral representation</strong> that exposes the hierarchy, MS-IB significantly outperforms Ward: paired <strong>t = 3.75</strong> (n = 10) on hierarchical LFR-style graphs, and t = 2.71–3.15 (n = 16) on hierarchical stochastic block models.</li>
+<li>On <strong>flat</strong> community structure (the standard LFR benchmark), the advantage <strong>does not confirm</strong> (spectral t = &minus;1.20; adjacency t = &minus;2.02, n = 9). We report this negative plainly.</li>
+<li>The effect is <strong>representation-dependent</strong>: on raw adjacency rows of hierarchical LFR-style graphs the difference is not significant (t = 1.36).</li>
+</ul>
+<p>The finding is modest in effect size (+0.07–0.08 mean AMI in the significant spectral settings), synthetic in scope, and computational only. Its value is as a real, bounded observation with a transparent evidence trail — including two failed confirmations and two method artifacts that were caught and corrected rather than reported as results.</p>
+</section>
+
+<h2>1. The question</h2>
+<p>Hierarchical sorting is the operational core of the Kayyamanu / NHM research direction now framed as hierarchical information theory (the ODLL &rarr; HMI line): given observations, recover the nested levels of structure by preserving shared information rather than minimizing Euclidean variance. The concrete, testable question:</p>
+<blockquote>Does merging clusters by <strong>least loss of shared information</strong> across multiple resolutions recover planted hierarchical communities better than Ward&rsquo;s variance-minimizing linkage, when both see the same representation?</blockquote>
+<p>Ward is near-optimal for Gaussian blobs, so a fair test must use <strong>relational</strong> structure — communities defined by connection patterns, not Euclidean proximity.</p>
+
+<h2>2. Method</h2>
+<p><strong>MS-IB.</strong> Build several coarse-to-fine partition signals of the same representation with k-means (k = 4, 8, 16, 32). Agglomerate clusters greedily: at each step merge the pair whose merge loses the <strong>least total Jensen–Shannon divergence of mutual information</strong> across the resolution signals (the information-bottleneck criterion, multi-resolution form). Snapshots of the merge tree at the planted community counts are the predicted partitions. The implementation is vectorized over all candidate pairs (<code>msib_fast</code>).</p>
+<p><strong>Baselines.</strong> Ward, average, and complete linkage on the <strong>same</strong> representation, with explicit condensed Euclidean distances (<code>scipy.spatial.distance.pdist</code>) to avoid the square-matrix ambiguity (see §6).</p>
+<p><strong>Representations.</strong> (a) <em>Spectral</em>: leading normalized-Laplacian eigenvectors, row-normalized. (b) <em>Adjacency</em>: raw rows of the graph matrix.</p>
+<p><strong>Metric.</strong> Adjusted mutual information (AMI) against planted ground truth at each level; mean across levels. <strong>Significance:</strong> paired t-test of (MS-IB &minus; Ward) across seeds/settings.</p>
+<p><strong>Graph families.</strong></p>
+<ol>
+<li><em>HSBM</em> (v9): nested stochastic block models, 2 shapes (4&times;4&times;4, 3&times;3&times;3), p_in = 0.7 &gt; p_mid = 0.25 &gt; p_out = 0.05; 8 seeds each (n = 16 runs).</li>
+<li><em>Flat LFR</em> (v10): standard Lancichinetti–Fortunato–Radicchi benchmark, n = 250, &tau;&#8321; = 3, &tau;&#8322; = 1.5, average degree 5, community sizes 20–50, mixing &mu; &isin; {0.1, 0.3, 0.5}, 3 seeds (n = 9).</li>
+<li><em>Hierarchical LFR-style</em> (v11): degree-corrected hierarchical SBM with LFR-like features — power-law node activities (&tau; = 2.5), 4 coarse &times; 4 fine = 16 nested communities, average degree &asymp; 10, mixing at both levels; easy (w_coarse = 0.3, w_out = 0.03) and hard (0.5, 0.12) settings, 5 seeds each (n = 10). n = 300.</li>
+</ol>
+
+<h2>3. The evidence trail, in order</h2>
+<p>The sequence matters: each step was designed to falsify or bound the previous one.</p>
+<table><thead><tr><th>Step</th><th>Test</th><th>Outcome</th></tr></thead><tbody>
+<tr><td>v7</td><td>Flat information-bottleneck sorting vs Ward (Gaussian planted hierarchy)</td><td><strong>Failed</strong>: 0.646 vs 0.845. Flat IB never rewarded nesting.</td></tr>
+<tr><td>v8</td><td>Hierarchical MS-IB, same Gaussian data</td><td><strong>Matched</strong>: 0.848 vs 0.845. Fixing the criterion removed the deficit; Ward is near-optimal here, so matching is the expected ceiling.</td></tr>
+<tr><td>v9</td><td>MS-IB on HSBM community hierarchies</td><td><strong>Positive</strong>: spectral +0.075 AMI, t = 2.71; adjacency +0.030, t = 3.15 (n = 16). First genuine support, exactly where theory predicted (relational structure).</td></tr>
+<tr><td>v10</td><td>Confirmation on the <strong>standard flat LFR</strong> benchmark</td><td><strong>Not confirmed</strong>: spectral &minus;0.007, t = &minus;1.20; adjacency &minus;0.044, t = &minus;2.02 (n = 9). The v9 advantage did not generalize to flat structure. Reported as a negative.</td></tr>
+<tr><td>v11</td><td>Hierarchical LFR-style graphs (realistic nested, sparse, power-law)</td><td><strong>Confirmed with scope</strong>: spectral +0.077, <strong>t = 3.75</strong> (easy +0.083, hard +0.072); adjacency +0.048, t = 1.36, not significant (n = 10).</td></tr>
+</tbody></table>
+<h3 style="color:#e2b970;margin-top:1.6em">v11 result table (mean AMI over coarse + fine levels, 5 seeds per setting)</h3>
+<table><thead><tr><th>Setting</th><th>Representation</th><th>MS-IB</th><th>Ward</th><th>average</th><th>complete</th></tr></thead><tbody>
+<tr><td>easy</td><td>spectral</td><td><strong>0.714</strong></td><td>0.632</td><td>0.714</td><td>0.363</td></tr>
+<tr><td>hard</td><td>spectral</td><td><strong>0.393</strong></td><td>0.322</td><td>0.341</td><td>0.196</td></tr>
+<tr><td>easy</td><td>adjacency</td><td>0.593</td><td><strong>0.605</strong></td><td>0.004</td><td>0.395</td></tr>
+<tr><td>hard</td><td>adjacency</td><td><strong>0.331</strong></td><td>0.225</td><td>0.000</td><td>0.036</td></tr>
+</tbody></table>
+<p>Paired MS-IB &minus; Ward: <strong>spectral +0.077, t = 3.75 (n = 10)</strong>; adjacency +0.048, t = 1.36 (n = 10, not significant; easy &minus;0.012, hard +0.107, high variance).</p>
+<figure class="fig"><img src="../assets/msib/fig_msib_hlfr.webp" alt="MS-IB versus linkage on hierarchical LFR-style graphs, by setting and representation." loading="lazy"><figcaption>Hierarchical LFR-style graphs (v11). Data: <a href="msib-data/msib_hlfr_runs.csv">runs</a>, <a href="msib-data/msib_hlfr_summary.csv">summary</a>.</figcaption></figure>
+<figure class="fig"><img src="../assets/msib/fig_msib_lfr.webp" alt="MS-IB versus linkage on flat LFR benchmarks across mixing levels." loading="lazy"><figcaption>Flat LFR (v10): the negative confirmation. Data: <a href="msib-data/msib_lfr_runs.csv">runs</a>, <a href="msib-data/msib_lfr_summary.csv">summary</a>.</figcaption></figure>
+<figure class="fig"><img src="../assets/msib/fig_msib_community.webp" alt="MS-IB versus linkage on HSBM community hierarchies." loading="lazy"><figcaption>HSBM community hierarchies (v9). Data: <a href="msib-data/msib_community_runs.csv">runs</a>, <a href="msib-data/msib_community_summary.csv">summary</a>.</figcaption></figure>
+
+<h2>4. The characterized claim</h2>
+<blockquote>Hierarchical multi-resolution information sorting (MS-IB) outperforms variance-based linkage (Ward) on <strong>nested/hierarchical</strong> community structure when paired with a representation that exposes the hierarchy (spectral embedding): paired t &asymp; 3.75 on hierarchical LFR-style graphs, t &asymp; 2.7–3.2 on HSBM. It does <strong>not</strong> outperform on <strong>flat</strong> community structure (LFR). The effect is real, setting- and representation-dependent, and honestly bounded.</blockquote>
+
+<h2>5. What this is not</h2>
+<ul>
+<li><strong>Not a general superiority claim.</strong> Flat LFR gave a negative; adjacency on hierarchical graphs was not significant. MS-IB exploits <em>hierarchy</em>, not community structure in general.</li>
+<li><strong>Not validated on real networks.</strong> All graphs are synthetic. Confirmation on real annotated hierarchical networks, at larger n, with pre-registered thresholds, is the required next step.</li>
+<li><strong>Not large in effect.</strong> +0.07–0.08 AMI in the significant settings; absolute recovery remains moderate (AMI 0.39–0.71). Better, not solved.</li>
+<li><strong>Not empirical or physical.</strong> Computational experiments only; no measurement, no physical validation, no claim about nature.</li>
+<li><strong>Not the esoteric track.</strong> The &phi;/golden-ratio material was removed from the current research line before this study; it is preserved as labeled history, not invoked here.</li>
+</ul>
+
+<h2>6. Method integrity: artifacts caught, negatives kept</h2>
+<ul>
+<li><strong>scipy square-matrix ambiguity (v9).</strong> Linkage initially received the square adjacency matrix, which scipy can misread as a precomputed distance matrix. Fixed by passing explicit condensed distances (<code>pdist</code>); the corrected comparison is the one reported.</li>
+<li><strong>Vectorization (v9–v11).</strong> The naive double-loop merge search timed out at scale; the vectorized <code>msib_fast</code> computes all pair costs at once. Results are from the corrected, tractable implementation.</li>
+<li><strong>The flat-LFR negative (v10) was reported, not defended away.</strong> A positive result that fails standard-benchmark confirmation is downgraded to setting-specific until a scoped re-test (v11) earns a bounded claim back.</li>
+<li>This study sits inside a six-phase audit that also retracted earlier overclaims (Ark D_eff coupling as a general law; &phi; five-principles uniqueness; HMI-sorting superiority as a general result). The correction record is public and is part of the result.</li>
+</ul>
+
+<h2>7. Reproducibility</h2>
+<ul>
+<li>Scripts (NHM repository, <code>modules/zero-theory-ark/replication/experiments/</code>): <code>run_msib_community_v9.py</code> (HSBM; also defines <code>msib_fast</code>, <code>linkage_snapshots</code>, <code>spectral_features</code>), <code>run_msib_lfr_v10.py</code> (flat LFR), <code>run_msib_hierarchical_lfr_v11.py</code> (hierarchical LFR-style).</li>
+<li>Result documents: <code>MSIB_COMMUNITY_RESULT.md</code>, <code>MSIB_LFR_RESULT.md</code>, <code>MSIB_HIERARCHICAL_LFR_RESULT.md</code>, with the audit context in <code>RESEARCH_AUDIT.md</code>.</li>
+<li>Data shipped with this paper: <code>msib-data/msib_{community,lfr,hlfr}_{runs,summary}.csv</code> (per-run AMI and per-setting summaries; seeds as documented above).</li>
+<li>Environment: Python 3.14, numpy 2.5, scipy 1.18, scikit-learn 1.10, networkx 3.7, pandas 3.1, matplotlib 3.11 (isolated venv). Deterministic seeds; LFR generator parameters chosen by probing for reliable generation (6/6), documented in the v10 script.</li>
+</ul>
+
+<h2>8. Next steps</h2>
+<ol>
+<li>Real annotated hierarchical networks, larger n.</li>
+<li>Pre-registered thresholds and more seeds before any stronger claim.</li>
+<li>Representation study: when does spectral exposure of hierarchy hold, and can it be predicted?</li>
+<li>Keep the discipline: report nulls and negatives with the same prominence as positives.</li>
+</ol>
+
+<p style="margin-top:2.4em;color:#a3acb6;font-size:.92rem"><em>Evidence labels follow the Kayyamanu research register: this document is a <strong>characterized computational finding</strong> — computationally reproduced within the documented scope, unresolved beyond it. AI assistance (Qwen Code) ran the experiments and drafted the presentation; the research direction, the pivot decisions, and the acceptance of corrections are Justin Gwynn&rsquo;s. Narration in the accompanying film is AI-generated; captions and this text are authoritative.</em></p>
+<p class="noprint" style="margin-top:1.6em"><a class="link-arrow" href="../msib.html">Back to the film and study page &rarr;</a></p>
+</article></main>
+<footer class="footer"><div class="wrap"><div class="footer-inner"><div><a href="../index.html" aria-label="Kayyamanu introduction" class="brand"><img class="brand-graphic" src="../assets/kayyamanu-logo-dark.png" alt="" width="210" height="50"><span class="brand-fallback" aria-hidden="true">KA<b>YY</b>AMANU</span></a><p class="foot-sub">Learning and Questioning Everything. Independent inquiry in motion, measurement, and perspective. Scientific claims remain open to correction.</p></div><div class="footer-links"><a href="../method.html">Research method</a><a href="../research.html">Research record</a><a href="../community.html">The Fifth Corner</a><a href="../about.html">About</a></div></div><div class="copyright">© 2026 Justin Gwynn · Kayyamanu · Why, Twice.</div></div></footer>
+</body>
+</html>
