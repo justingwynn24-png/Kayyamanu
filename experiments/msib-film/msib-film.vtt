@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00.000 --> 00:09.000
+A network of connections hides a structure. Can information find its layers?
+
+00:09.000 --> 00:22.000
+Three hundred nodes. Sixteen groups, nested inside four. The sorter never sees the answer, only the connections.
+
+00:22.000 --> 00:32.000
+The method reads the network at many resolutions at once.
+
+00:32.000 --> 00:42.000
+It merges the pair that loses the least shared information. Step by step, a hierarchy emerges. This is MS-IB.
+
+00:42.000 --> 00:58.000
+On nested structure, seen through a spectral embedding, information sorting beats variance-based linkage. Paired t equals 3.75, across ten runs.
+
+00:58.000 --> 01:12.000
+But on flat communities, the advantage vanishes, and we report that negative plainly. The edge is real only where structure is nested, and the representation exposes it.
+
+01:12.000 --> 01:23.000
+A characterized finding. Not a breakthrough claim. A real result, with honest bounds, and the full evidence trail public.
+
+01:23.000 --> 01:30.000
+The Nested Sort. Kayyamanu. Why, twice.

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1119">
+<meta name="description" content="The Nested Sort: a cinematic report on the MS-IB study — an information-theoretic sorter that beats variance linkage on nested structure, with its honest flat-benchmark negative and full evidence trail.">
+<link rel="canonical" href="https://kayyamanu.com/msib.html">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="Kayyamanu">
+<meta property="og:title" content="The Nested Sort — the MS-IB study | Kayyamanu">
+<meta property="og:description" content="Can information find the hidden layers of a network? A characterized finding, honestly bounded — with the negative result kept in view.">
+<meta property="og:url" content="https://kayyamanu.com/msib.html">
+<meta property="og:image" content="https://kayyamanu.com/experiments/msib-film/msib-film-poster.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Nested Sort — the MS-IB study | Kayyamanu">
+<meta name="twitter:description" content="A characterized finding, honestly bounded — with the negative result kept in view.">
+<meta name="twitter:image" content="https://kayyamanu.com/experiments/msib-film/msib-film-poster.webp">
+<title>The Nested Sort — the MS-IB study | Kayyamanu</title>
+<link rel="icon" type="image/png" href="assets/kayyamanu-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="experiments/clearer-demos/demos.css">
+<script defer src="assets/site.js"></script>
+<script defer src="assets/cinema.js"></script>
+<script defer src="experiments/clearer-demos/video-loader.js"></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="header"><nav class="nav wrap" aria-label="Main navigation"><a class="brand" aria-label="Kayyamanu introduction" href="index.html"><img class="brand-graphic" src="assets/kayyamanu-logo-dark.png" alt="" width="210" height="50"><span class="brand-fallback" aria-hidden="true">KA<b>YY</b>AMANU</span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-navigation">Menu</button><div class="nav-links" id="site-navigation"><a href="home.html">Home</a><a href="perspectives.html">Perspectives</a><a href="gear-theory.html">Gear Theory</a><a href="saturn.html">Saturn</a><a href="research.html">Research</a><a href="community.html">The Fifth Corner</a><a href="method.html">Method</a><a href="about.html">About</a></div></nav></header>
+<main id="main">
+<section class="page-head"><div class="wrap"><div class="eyebrow">Research · A characterized finding</div><h1>The Nested Sort</h1><p class="lede">Can information find the hidden layers of a network? A cinematic report on the MS-IB study: a real advantage on nested structure, an honest negative on flat structure, and the bounds that make the positive trustworthy.</p></div></section>
+<section class="section-sm"><div class="wrap">
+<figure class="cd-vfig" id="film">
+<div class="cd-vstage">
+<img class="cd-vposter" src="experiments/msib-film/msib-film-poster.webp" alt="Preview frame: a network of nodes with four nested community rings recovered, beside a bar chart comparing MS-IB and Ward." width="1280" height="720">
+<video class="cd-video" id="film-video" controls preload="none" playsinline hidden data-src="experiments/msib-film/msib-film.mp4.b64" aria-describedby="film-tr"><track kind="captions" src="experiments/msib-film/msib-film.vtt" srclang="en" label="English captions" default></video>
+<button type="button" class="cd-vplay cd-vload" data-video="film-video" aria-label="Play the film: The Nested Sort. 90 seconds, 1080p, about 4.4 MB download."><span aria-hidden="true">&#9654;</span></button>
+</div>
+<p class="cd-vmeta"><span class="cd-vstatus" role="status"></span></p>
+<figcaption class="data-note">90 s · 1920&times;1080 · 30 fps · narration is AI-generated (Gemini text-to-speech); captions and transcript are the authoritative text. Stylized animation of synthetic benchmarks, not footage.</figcaption>
+</figure>
+<div class="btn-row" style="margin-top:16px"><button class="small-btn" id="film-download" type="button">Download the film (MP4, 1080p)</button><a class="link-arrow" href="papers/msib-white-paper.html">Read the white paper &rarr;</a></div>
+<details style="margin-top:18px"><summary>Transcript</summary><p class="cd-transcript" id="film-tr" data-vtt="experiments/msib-film/msib-film.vtt" style="white-space:pre-line"></p></details>
+</div></section>
+<section class="section rule-top"><div class="wrap intro-grid">
+<div><div class="eyebrow">What the film shows</div><h2>A sorter that follows information, not variance.</h2></div>
+<div>
+<p><strong>The question.</strong> A network of 300 nodes hides 16 groups nested inside 4. The sorter never sees the answer — only the connections. Can an information-theoretic criterion recover the layers?</p>
+<p><strong>The method.</strong> MS-IB (multi-resolution information-bottleneck sorting) reads the network at several resolutions at once, then merges the pair of groups whose merge loses the least shared information. Step by step, a hierarchy emerges.</p>
+<p><strong>The finding.</strong> On nested structure, seen through a spectral embedding, MS-IB beats Ward linkage: mean AMI 0.714 vs 0.632 (easy) and 0.393 vs 0.322 (hard); paired <strong>t = 3.75</strong> across ten runs. The same direction held on hierarchical block models (t = 2.71–3.15).</p>
+<p><strong>The honest negative.</strong> On the standard flat LFR benchmark the advantage did not confirm (t = &minus;1.2). On raw adjacency rows of nested graphs it was not significant (t = 1.36). Both are reported plainly: the edge needs nested structure and a representation that exposes it.</p>
+<a class="link-arrow" href="papers/msib-white-paper.html">White paper, data and evidence trail</a><br>
+<a class="link-arrow" href="research.html">The public research register</a>
+</div>
+</div></section>
+<section class="section rule-top"><div class="wrap">
+<div class="section-heading"><div><div class="eyebrow">The record</div><h2>Results, with their scope.</h2></div><p>Mean adjusted mutual information (AMI) against planted ground truth; paired t-test of MS-IB minus Ward across seeds. Synthetic graphs; computational only.</p></div>
+<div class="table-wrap"><table class="research-table"><thead><tr><th>Setting (hierarchical LFR-style, n=300)</th><th>Representation</th><th>MS-IB</th><th>Ward</th><th>Paired MS-IB &minus; Ward</th></tr></thead><tbody>
+<tr><td>easy mixing</td><td>spectral</td><td><strong>0.714</strong></td><td>0.632</td><td>+0.083</td></tr>
+<tr><td>hard mixing</td><td>spectral</td><td><strong>0.393</strong></td><td>0.322</td><td>+0.072</td></tr>
+<tr><td>easy mixing</td><td>adjacency</td><td>0.593</td><td><strong>0.605</strong></td><td>&minus;0.012</td></tr>
+<tr><td>hard mixing</td><td>adjacency</td><td><strong>0.331</strong></td><td>0.225</td><td>+0.107</td></tr>
+</tbody></table></div>
+<p class="data-note">Spectral, both settings combined: +0.077 AMI, <strong>t = 3.75</strong> (n = 10) — significant. Adjacency combined: +0.048, t = 1.36 (n = 10) — not significant. Flat LFR (n=250): spectral t = &minus;1.20, adjacency t = &minus;2.02 (n = 9) — the advantage did not confirm there.</p>
+<div class="intro-grid" style="margin-top:28px">
+<figure class="diagram-figure"><img src="assets/msib/fig_msib_hlfr.webp" alt="Bar chart: MS-IB versus Ward, average and complete linkage on hierarchical LFR-style graphs, spectral and adjacency representations, easy and hard settings." loading="lazy" width="1400" height="484"><figcaption>Hierarchical LFR-style graphs (v11): the nested-structure advantage with the spectral representation.</figcaption></figure>
+<figure class="diagram-figure"><img src="assets/msib/fig_msib_lfr.webp" alt="Line chart: MS-IB versus linkage methods on flat LFR benchmarks across mixing levels; no advantage for MS-IB." loading="lazy" width="1400" height="484"><figcaption>Flat LFR (v10): the honest negative — no advantage on flat community structure.</figcaption></figure>
+</div>
+<figure class="diagram-figure" style="margin-top:20px"><img src="assets/msib/fig_msib_community.webp" alt="Bar chart: MS-IB versus linkage on hierarchical stochastic block model communities, spectral and adjacency representations." loading="lazy" width="1400" height="484"><figcaption>HSBM community hierarchies (v9): the first positive, t = 2.71 (spectral) and 3.15 (adjacency).</figcaption></figure>
+</div></section>
+<section class="section rule-top"><div class="wrap">
+<div class="section-heading"><div><div class="eyebrow">Documents</div><h2>The white paper and its data.</h2></div></div>
+<ul class="source-list">
+<li><a href="papers/msib-white-paper.html">The Nested Sort — white paper (HTML)</a> — the characterized claim, the full evidence trail in order, method-integrity notes, and reproducibility.</li>
+<li><a href="papers/msib-white-paper.md" download>White paper (Markdown)</a> — the same document as plain text.</li>
+<li><a href="papers/msib-data/msib_hlfr_runs.csv" download>Hierarchical LFR-style runs (.csv)</a> · <a href="papers/msib-data/msib_hlfr_summary.csv" download>summary</a></li>
+<li><a href="papers/msib-data/msib_lfr_runs.csv" download>Flat LFR runs (.csv)</a> · <a href="papers/msib-data/msib_lfr_summary.csv" download>summary</a></li>
+<li><a href="papers/msib-data/msib_community_runs.csv" download>HSBM runs (.csv)</a> · <a href="papers/msib-data/msib_community_summary.csv" download>summary</a></li>
+</ul>
+<aside class="notice"><div class="wrap"><p><strong>Scientific boundary:</strong> This is a characterized computational finding on synthetic benchmarks — not a general superiority claim, not validation on real networks, and not empirical or physical evidence. The flat-LFR negative and the representation dependence are part of the result. The accompanying film is a stylized animation with AI-generated narration; the white paper, captions and transcript are the authoritative text. Scripts and result documents live in the NHM repository&rsquo;s zero-theory-ark replication record.</p></div></aside>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap"><div class="footer-inner"><div><a href="index.html" aria-label="Kayyamanu introduction" class="brand"><img class="brand-graphic" src="assets/kayyamanu-logo-dark.png" alt="" width="210" height="50"><span class="brand-fallback" aria-hidden="true">KA<b>YY</b>AMANU</span></a><p class="foot-sub">Learning and Questioning Everything. Independent inquiry in motion, measurement, and perspective. Scientific claims remain open to correction.</p></div><div class="footer-links"><a href="method.html">Research method</a><a href="research.html">Research record</a><a href="community.html">The Fifth Corner</a><a href="about.html">About</a></div></div><div class="copyright">© 2026 Justin Gwynn · Kayyamanu · Why, Twice.</div></div></footer>
+<script>
+(function(){
+  var btn=document.getElementById('film-download');
+  if(!btn)return;
+  btn.addEventListener('click',function(){
+    btn.disabled=true;btn.textContent='Preparing download\u2026';
+    fetch('experiments/msib-film/msib-film.mp4.b64').then(function(r){return r.text();}).then(function(t){
+      var bin=atob(t.replace(/\s+/g,'')),n=bin.length,a=new Uint8Array(n);
+      for(var i=0;i<n;i++)a[i]=bin.charCodeAt(i);
+      var url=URL.createObjectURL(new Blob([a],{type:'video/mp4'}));
+      var link=document.createElement('a');link.href=url;link.download='the-nested-sort.mp4';document.body.appendChild(link);link.click();link.remove();
+      setTimeout(function(){URL.revokeObjectURL(url);},4000);
+      btn.disabled=false;btn.textContent='Download the film (MP4, 1080p)';
+    }).catch(function(){btn.disabled=false;btn.textContent='Download failed — try again';});
+  });
+})();
+</script>
+</body>
+</html>
