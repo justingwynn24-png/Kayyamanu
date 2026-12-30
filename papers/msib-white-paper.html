@@ -50,10 +50,10 @@
 <a class="skip" href="#main">Skip to main content</a>
 <header class="header"><nav class="nav wrap" aria-label="Main navigation"><a class="brand" aria-label="Kayyamanu introduction" href="../index.html"><img class="brand-graphic" src="../assets/kayyamanu-logo-dark.png" alt="" width="210" height="50"><span class="brand-fallback" aria-hidden="true">KA<b>YY</b>AMANU</span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-navigation">Menu</button><div class="nav-links" id="site-navigation"><a href="../home.html">Home</a><a href="../perspectives.html">Perspectives</a><a href="../gear-theory.html">Gear Theory</a><a href="../saturn.html">Saturn</a><a href="../research.html">Research</a><a href="../community.html">The Fifth Corner</a><a href="../method.html">Method</a><a href="../about.html">About</a></div></nav></header>
 <main id="main"><article class="paper">
-<p class="byline">KAYYAMANU · WHITE PAPER · v1.0 · 2026-12-29</p>
+<p class="byline">KAYYAMANU · WHITE PAPER · v1.1 (ADDENDUM v12) · 2026-12-29</p>
 <h1>The Nested Sort</h1>
 <p class="subtitle">Multi-resolution information-bottleneck sorting (MS-IB) for hierarchical community structure: a characterized computational finding, with its negative results.</p>
-<p class="statusline">Justin Gwynn · Status: <strong>characterized finding</strong> (synthetic benchmarks, computational only). Not a general superiority claim. Not empirical or physical validation. · <a href="../msib.html">Watch the film</a> · <a href="msib-white-paper.md" download>Markdown</a></p>
+<p class="statusline">Justin Gwynn · Status: <strong>characterized finding</strong> (synthetic benchmarks, computational only). Not a general superiority claim. Not empirical or physical validation. <strong>Addendum (v12, same day):</strong> the pre-registered real-network confirmation did <strong>not</strong> confirm the advantage; the nested result remains synthetic-only (§9). · <a href="../msib.html">Watch the film</a> · <a href="msib-white-paper.md" download>Markdown</a></p>
 
 <section class="abstract"><h2 style="margin-top:0;border-top:none;padding-top:0">Abstract</h2>
 <p>We ask whether an information-theoretic hierarchical sorter — multi-resolution information-bottleneck agglomeration (MS-IB) — recovers nested community structure better than standard variance-based agglomerative clustering (Ward linkage). Across a sequenced audit of five experiments, the answer is <strong>yes in a specific, characterized regime and no outside it</strong>:</p>
@@ -63,6 +63,7 @@
 <li>The effect is <strong>representation-dependent</strong>: on raw adjacency rows of hierarchical LFR-style graphs the difference is not significant (t = 1.36).</li>
 </ul>
 <p>The finding is modest in effect size (+0.07–0.08 mean AMI in the significant spectral settings), synthetic in scope, and computational only. Its value is as a real, bounded observation with a transparent evidence trail — including two failed confirmations and two method artifacts that were caught and corrected rather than reported as results.</p>
+<p><strong>Addendum (v12):</strong> the real-network confirmation recommended below was run the same day, pre-registered, and did <strong>not</strong> confirm the advantage (yeast PPI + GO hierarchy: spectral t = &minus;1.12, with a floor effect across all methods). The nested advantage therefore remains demonstrated on synthetic constructions only. See §9.</p>
 </section>
 
 <h2>1. The question</h2>
@@ -104,12 +105,12 @@
 <figure class="fig"><img src="../assets/msib/fig_msib_community.webp" alt="MS-IB versus linkage on HSBM community hierarchies." loading="lazy"><figcaption>HSBM community hierarchies (v9). Data: <a href="msib-data/msib_community_runs.csv">runs</a>, <a href="msib-data/msib_community_summary.csv">summary</a>.</figcaption></figure>
 
 <h2>4. The characterized claim</h2>
-<blockquote>Hierarchical multi-resolution information sorting (MS-IB) outperforms variance-based linkage (Ward) on <strong>nested/hierarchical</strong> community structure when paired with a representation that exposes the hierarchy (spectral embedding): paired t &asymp; 3.75 on hierarchical LFR-style graphs, t &asymp; 2.7–3.2 on HSBM. It does <strong>not</strong> outperform on <strong>flat</strong> community structure (LFR). The effect is real, setting- and representation-dependent, and honestly bounded.</blockquote>
+<blockquote>Hierarchical multi-resolution information sorting (MS-IB) outperforms variance-based linkage (Ward) on <strong>nested/hierarchical</strong> community structure when paired with a representation that exposes the hierarchy (spectral embedding): paired t &asymp; 3.75 on hierarchical LFR-style graphs, t &asymp; 2.7–3.2 on HSBM. It does <strong>not</strong> outperform on <strong>flat</strong> community structure (LFR). The effect is real, setting- and representation-dependent, and honestly bounded.<br><strong>Bound added by the v12 addendum (§9):</strong> &ldquo;nested/hierarchical&rdquo; here means the synthetic constructions tested (HSBM, hierarchical LFR-style). On the real annotated networks tested (yeast PPI + GO), the advantage did not confirm.</blockquote>
 
 <h2>5. What this is not</h2>
 <ul>
 <li><strong>Not a general superiority claim.</strong> Flat LFR gave a negative; adjacency on hierarchical graphs was not significant. MS-IB exploits <em>hierarchy</em>, not community structure in general.</li>
-<li><strong>Not validated on real networks.</strong> All graphs are synthetic. Confirmation on real annotated hierarchical networks, at larger n, with pre-registered thresholds, is the required next step.</li>
+<li><strong>Not validated on real networks — now tested, not confirmed.</strong> The v12 pre-registered confirmation on real annotated networks (yeast PPI + GO nested; email-Eu-core and ogbn-arxiv flat) found no advantage (§9). The nested result remains synthetic-only; the flat negative and the representation dependence now also have real-data support.</li>
 <li><strong>Not large in effect.</strong> +0.07–0.08 AMI in the significant settings; absolute recovery remains moderate (AMI 0.39–0.71). Better, not solved.</li>
 <li><strong>Not empirical or physical.</strong> Computational experiments only; no measurement, no physical validation, no claim about nature.</li>
 <li><strong>Not the esoteric track.</strong> The &phi;/golden-ratio material was removed from the current research line before this study; it is preserved as labeled history, not invoked here.</li>
@@ -127,17 +128,44 @@
 <ul>
 <li>Scripts (NHM repository, <code>modules/zero-theory-ark/replication/experiments/</code>): <code>run_msib_community_v9.py</code> (HSBM; also defines <code>msib_fast</code>, <code>linkage_snapshots</code>, <code>spectral_features</code>), <code>run_msib_lfr_v10.py</code> (flat LFR), <code>run_msib_hierarchical_lfr_v11.py</code> (hierarchical LFR-style).</li>
 <li>Result documents: <code>MSIB_COMMUNITY_RESULT.md</code>, <code>MSIB_LFR_RESULT.md</code>, <code>MSIB_HIERARCHICAL_LFR_RESULT.md</code>, with the audit context in <code>RESEARCH_AUDIT.md</code>.</li>
-<li>Data shipped with this paper: <code>msib-data/msib_{community,lfr,hlfr}_{runs,summary}.csv</code> (per-run AMI and per-setting summaries; seeds as documented above).</li>
+<li>Data shipped with this paper: <code>msib-data/msib_{community,lfr,hlfr,real}_{runs,summary}.csv</code> (per-run AMI and per-setting summaries; seeds as documented above). v12 additionally: <code>PREREGISTRATION_REAL_NETWORKS.md</code>, <code>run_msib_real_networks_v12.py</code>, <code>MSIB_REAL_NETWORKS_RESULT.md</code> (NHM repository); inputs and log at <code>EW-MEDIA/qwen-work/real-networks/</code>.</li>
 <li>Environment: Python 3.14, numpy 2.5, scipy 1.18, scikit-learn 1.10, networkx 3.7, pandas 3.1, matplotlib 3.11 (isolated venv). Deterministic seeds; LFR generator parameters chosen by probing for reliable generation (6/6), documented in the v10 script.</li>
 </ul>
 
 <h2>8. Next steps</h2>
 <ol>
-<li>Real annotated hierarchical networks, larger n.</li>
-<li>Pre-registered thresholds and more seeds before any stronger claim.</li>
+<li><s>Real annotated hierarchical networks, larger n.</s> <strong>Done (v12, §9): not confirmed.</strong> Next real nested attempts should use annotations whose community scale matches the link structure (e.g., protein complexes as the fine level, GO branch as coarse), with a baseline signal check before the superiority test.</li>
+<li>Pre-registered thresholds and more seeds before any stronger claim. (v12 pre-registered; kept.)</li>
 <li>Representation study: when does spectral exposure of hierarchy hold, and can it be predicted?</li>
 <li>Keep the discipline: report nulls and negatives with the same prominence as positives.</li>
 </ol>
+
+<h2>9. Addendum (v12, 2026-12-29): real-network confirmation — not confirmed</h2>
+<p><strong>Pre-registered</strong> (<code>PREREGISTRATION_REAL_NETWORKS.md</code>, written before analysis): H1 = advantage on a real nested network; H2 = no advantage on real flat controls; rule identical to v9–v11 (mean diff &gt; 0.02 AND paired t &gt; 2.0); 10 seeds; single planned analysis; deviations logged before outcomes were inspected.</p>
+<p><strong>Datasets (real, published annotations).</strong></p>
+<ul>
+<li><em>N (nested):</em> yeast protein–protein interaction (BioGRID 4.4.230, physical interactions) with the Gene Ontology biological-process hierarchy (is_a; depth-2 coarse, depth-4 fine). 3 coarse &times; 4 fine &times; 30 proteins = n=360 (only 3 depth-2 branches met eligibility); avg degree 3.5–7.0.</li>
+<li><em>F1 (flat):</em> email-Eu-core, 16 departments &times; 25 = n=400; avg degree 11–14.</li>
+<li><em>F2 (flat):</em> ogbn-arxiv, 16 CS categories &times; 30 = n=480, connected snowball sampling; avg degree ~4.</li>
+</ul>
+<table><thead><tr><th>Dataset</th><th>Rep</th><th>MS-IB</th><th>Ward</th><th>average</th><th>complete</th><th>diff</th><th>t</th></tr></thead><tbody>
+<tr><td>N nested</td><td>spectral</td><td>0.104</td><td>0.110</td><td>0.100</td><td>0.107</td><td>&minus;0.006</td><td>&minus;1.12</td></tr>
+<tr><td>N nested</td><td>adjacency</td><td>0.071</td><td>0.084</td><td>0.008</td><td>0.037</td><td>&minus;0.013</td><td>&minus;2.23</td></tr>
+<tr><td>F1 flat</td><td>spectral</td><td>0.497</td><td>0.499</td><td>0.354</td><td>0.399</td><td>&minus;0.002</td><td>&minus;0.36</td></tr>
+<tr><td>F1 flat</td><td>adjacency</td><td>0.477</td><td>0.521</td><td>0.124</td><td>0.461</td><td>&minus;0.043</td><td>&minus;9.38</td></tr>
+<tr><td>F2 flat</td><td>spectral</td><td>0.979</td><td>0.979</td><td>0.965</td><td>0.642</td><td>+0.000</td><td>+0.92</td></tr>
+<tr><td>F2 flat</td><td>adjacency</td><td>0.555</td><td>0.592</td><td>0.037</td><td>0.231</td><td>&minus;0.038</td><td>&minus;2.16</td></tr>
+</tbody></table>
+<p><strong>Verdict: not confirmed on every dataset/representation.</strong> H1 fails; H2 holds.</p>
+<figure class="fig"><img src="../assets/msib/fig_msib_real.webp" alt="MS-IB versus linkage on three real annotated networks, spectral representation; no advantage confirmed." loading="lazy"><figcaption>Real annotated networks (v12), spectral representation. Data: <a href="msib-data/msib_real_runs.csv">runs</a>, <a href="msib-data/msib_real_summary.csv">summary</a>.</figcaption></figure>
+<p><strong>Reading the negative honestly.</strong></p>
+<ol>
+<li>The nested advantage is <strong>not demonstrated on real data</strong>; it remains a synthetic-construction result. The claim in §4 is bounded accordingly.</li>
+<li><strong>Floor effect on N:</strong> all four methods recover the GO hierarchy poorly (AMI &asymp; 0.10). The depth-2/4 GO cut is weakly expressed in the sampled physical links at n=360, so this test shows <em>no advantage</em> but is also <em>uninformative about equivalence</em> — it cannot rule out advantages on real hierarchies whose scale matches the link structure. Both facts are part of the result.</li>
+<li><strong>Flat controls reproduce v10 on real data:</strong> spectral matches Ward (F1 t=&minus;0.36; F2 t=+0.92 at a near-ceiling 0.98); adjacency slightly underperforms (t=&minus;9.38, &minus;2.16). The representation dependence is now observed on real networks too, in the negative direction.</li>
+<li><strong>Integrity:</strong> five design deviations (Amazon metadata unavailable &rarr; yeast PPI+GO; ogbn-arxiv flat-only &rarr; control; arxiv snowball sampling; 3 GO coarse branches; BioGRID archive naming) and one implementation bug (late-binding closure made F1 edgeless) were logged <strong>before outcomes were inspected</strong>; the bug was caught by connectivity diagnostics, fixed, and the run restarted. Post-fix: zero convergence warnings, all subgraphs connected.</li>
+</ol>
+<p><strong>Updated characterized claim.</strong> MS-IB&rsquo;s information-maximizing sorting exploits nested block structure in <strong>synthetic</strong> graphs when the representation exposes it (spectral); it shows <strong>no advantage on flat structure</strong> (synthetic and real) and <strong>no confirmed advantage on the real annotated networks tested here</strong>. Computational only; no empirical or physical validation.</p>
 
 <p style="margin-top:2.4em;color:#a3acb6;font-size:.92rem"><em>Evidence labels follow the Kayyamanu research register: this document is a <strong>characterized computational finding</strong> — computationally reproduced within the documented scope, unresolved beyond it. AI assistance (Qwen Code) ran the experiments and drafted the presentation; the research direction, the pivot decisions, and the acceptance of corrections are Justin Gwynn&rsquo;s. Narration in the accompanying film is AI-generated; captions and this text are authoritative.</em></p>
 <p class="noprint" style="margin-top:1.6em"><a class="link-arrow" href="../msib.html">Back to the film and study page &rarr;</a></p>
