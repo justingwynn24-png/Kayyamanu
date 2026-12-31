@@ -1,4 +1,9 @@
 # Change log
+## Unreleased (Source-faithful correction pass — 2026-12-30)
+- Isolated review branch `kimi/source-faithful-corrections-2026-12-30`: explicit Qwen MS-IB derivation/implementation attribution; v12 film outcome and public-data limits; Fifth Corner gear, aTo, Metonic, radians, key-art and caption corrections.
+- Corrected review films include scene-aligned AI narration (ElevenLabs, Nathaniel — deep British male), with all 15 cues verified by transcription; captions and transcripts remain authoritative. Linked NHM corrections are listed separately in the correction record and are not applied to this branch.
+- Correction record: `reviews/corrections/2026-12-30-source-faithful-corrections.md`. Verification harness: `scripts/verify-source-faithful-corrections.mjs` (17 groups) plus full rendering, playback, site, geometry and media checks documented in the handoff evidence.
+
 ## Unreleased (The Fifth Corner — cinematic declaration of a viewpoint — 2026-12-29 PT)
 - Review pull request by Qwen Code (agent) on branch `qwen/fifth-corner`. A declared viewpoint, not a disproof: the hidden Earth-Sun-observer ratio every clock/circle carries, drawn in-frame; the two corners (cancelable conventions vs non-cancelable relations/relativity); aTo per-planet mixed-radix time; incommensurate carry → Metonic; the corner between frames.
 - **New film** `experiments/fifth-corner-film/`: 90 s, 1920x1080, 30 fps deterministic code-rendered animation (`fifth-corner-film.js`, `render-film.mjs`, `render.html`); scene-fitted Gemini TTS narration (Charon); `fifth-corner-film.vtt` captions + transcript authoritative; narrated master kept outside repo (`EW-MEDIA/qwen-work/fifth-corner-film/`); web base64 + poster in `experiments/fifth-corner-film/`.

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-/* Renders the MS-IB cinematic animation to MP4 via headless Chrome + ffmpeg.
-   --test renders key frames for inspection. Frames go to a disk-backed directory
+/* Renders the Fifth Corner cinematic animation to MP4 via headless Chrome + ffmpeg.
+   --test renders key frames for inspection. --audio mixes a 90-second narration track.
+   Frames go to a disk-backed directory
    (default EW-MEDIA/qwen-work/fifth-corner-film), never to RAM-backed /tmp. */
 import http from "node:http";
 import fs from "node:fs";
@@ -12,6 +13,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const FPS = 30, W = 1920, H = 1080, DUR = 90;
 const TEST = process.argv.includes("--test");
 const outDir = process.argv.includes("--out") ? process.argv[process.argv.indexOf("--out") + 1] : "/run/media/justdef1/EW-MEDIA/qwen-work/fifth-corner-film";
+const audioPath = process.argv.includes("--audio") ? path.resolve(process.argv[process.argv.indexOf("--audio") + 1]) : null;
 const frames = path.join(outDir, "frames");
 fs.mkdirSync(frames, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -61,12 +63,18 @@ async function main() {
       fs.writeFileSync(file, Buffer.from(r.data, "base64"));
     }
     if (TEST) {
-      for (const t of [3, 14, 19, 26, 36, 40, 52, 66, 77, 87]) { await grab(t, path.join(outDir, `test-${t}.png`)); console.log("test frame", t); }
+      for (const t of [3, 14, 19, 26, 36, 40, 44, 52, 62, 66, 77, 87]) { await grab(t, path.join(outDir, `test-${t}.png`)); console.log("test frame", t); }
     } else {
       const n = Math.round(DUR * FPS);
       for (let i = 0; i < n; i++) { await grab(i / FPS, path.join(frames, `f${String(i).padStart(5, "0")}.png`)); if (i % 300 === 0) console.log("frame", i, "/", n); }
       const mp4 = path.join(outDir, "fifth-corner-film.mp4");
-      const ff = spawnSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", path.join(frames, "f%05d.png"), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "23", "-preset", "slow", "-movflags", "+faststart", "-an", mp4], { encoding: "utf8" });
+      const ffArgs = ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", path.join(frames, "f%05d.png")];
+      if (audioPath) ffArgs.push("-i", audioPath);
+      ffArgs.push("-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "23", "-preset", "slow", "-movflags", "+faststart");
+      if (audioPath) ffArgs.push("-c:a", "aac", "-b:a", "160k", "-t", String(DUR));
+      else ffArgs.push("-an");
+      ffArgs.push(mp4);
+      const ff = spawnSync("ffmpeg", ffArgs, { encoding: "utf8" });
       if (ff.status !== 0) throw new Error("ffmpeg: " + ff.stderr);
       console.log("fifth-corner-film.mp4", fs.statSync(mp4).size, "bytes,", n, "frames");
     }

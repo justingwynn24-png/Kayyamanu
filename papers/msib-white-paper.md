@@ -226,6 +226,8 @@ annotated networks tested here**. Computational only; no empirical or physical v
 
 *Evidence labels follow the Kayyamanu research register: this document is a **characterized
 computational finding** — computationally reproduced within the documented scope, unresolved
-beyond it. AI assistance (Qwen Code) ran the experiments and drafted the presentation; the
-research direction, the pivot decisions, and the acceptance of corrections are Justin Gwynn's.
-Narration in the accompanying film is AI-generated; captions and this text are authoritative.*
+beyond it. The operational MS-IB criterion, vectorized implementation, experiment sequence, and initial
+presentation were derived and built by Qwen Code. Justin Gwynn supplied the research direction,
+pivot decisions, provenance concerns, and acceptance of corrections. Qwen Code ran the experiments
+and drafted the presentation. The accompanying review film includes AI-generated narration (ElevenLabs,
+Nathaniel); captions and this text are authoritative.*
