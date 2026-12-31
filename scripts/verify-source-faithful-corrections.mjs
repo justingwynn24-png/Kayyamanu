@@ -122,11 +122,14 @@ check("Fifth Corner page distinguishes radians, phase relations and optional Ear
   assert.ok(!page.includes("relations and relativity (radians"));
   return "radians no longer classified as a physical non-cancelable relation";
 });
-check("Fifth Corner captions wrap instead of using a single unbounded fillText", () => {
-  const film = text("experiments/fifth-corner-film/fifth-corner-film.js");
-  assert.ok(film.includes("function linesFor"));
-  assert.ok(film.includes("while (lines.length > 2 && fontSize > 22)"));
-  return "caption text is wrapped and font-size bounded";
+check("Long film captions wrap instead of using a single unbounded fillText", () => {
+  for (const relative of ["experiments/fifth-corner-film/fifth-corner-film.js", "experiments/msib-film/msib-film.js"]) {
+    const film = text(relative);
+    assert.ok(film.includes("function linesFor"));
+    assert.ok(film.includes("while (lines.length > 2 && fontSize > 22)"));
+    assert.ok(film.includes("maxWidth"));
+  }
+  return "both films wrap caption text and bound font size";
 });
 check("MS-IB public attribution explicitly includes Qwen derivation and Justin research direction", () => {
   for (const relative of ["papers/msib-white-paper.md", "papers/msib-white-paper.html"]) {
@@ -139,7 +142,7 @@ check("MS-IB public attribution explicitly includes Qwen derivation and Justin r
 check("MS-IB film and page carry v12 result and no stale next-test wording", () => {
   for (const relative of ["experiments/msib-film/msib-film.js", "experiments/msib-film/msib-film.vtt", "msib.html"]) {
     const source = text(relative).replace(/\s+/g, " ");
-    assert.ok(source.includes("not confirm") || source.includes("not confirmed"));
+    assert.ok(source.includes("not confirm") || source.includes("not confirmed") || source.includes("no confirmation"));
     if (relative === "msib.html") {
       assert.ok(!source.includes("real annotated networks are the next test") || (source.includes("earlier pre-v12") && source.includes("superseded")));
     } else {
@@ -151,17 +154,18 @@ check("MS-IB film and page carry v12 result and no stale next-test wording", () 
 check("MS-IB evidence wording distinguishes public v9-v12 data from incomplete earlier raw outputs", () => {
   for (const relative of ["experiments/msib-film/msib-film.js", "experiments/msib-film/msib-film.vtt", "msib.html"]) {
     const source = text(relative).replace(/\s+/g, " ").toLowerCase();
-    assert.ok(source.includes("earlier raw outputs") || source.includes("public v9–v12"));
+    assert.ok(source.includes("earlier raw outputs") || source.includes("earlier v7 and v8 raw outputs") || source.includes("public v9–v12") || source.includes("public v9 to v12"));
     assert.ok(!source.includes("full evidence trail"));
   }
   return "no full-evidence-trail overstatement in corrected film/page";
 });
-check("Corrected films are explicitly silent pending narration decision", () => {
+check("Corrected films disclose ElevenLabs Nathaniel narration", () => {
   for (const relative of ["fifth-corner.html", "msib.html", "papers/msib-white-paper.md", "papers/msib-white-paper.html"]) {
     const source = text(relative).replace(/\s+/g, " ");
-    assert.ok(source.includes("silent") && source.includes("narration decision"));
+    assert.ok(source.includes("Nathaniel") && source.includes("ElevenLabs"));
+    assert.ok(!source.includes("silent pending a new narration decision"));
   }
-  return "silent-film disclosure matches media policy";
+  return "narration provider and voice are disclosed consistently";
 });
 check("Corrected key art exists with 1920x1080 geometry", () => {
   const result = {};

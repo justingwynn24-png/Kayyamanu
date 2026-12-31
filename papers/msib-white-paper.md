@@ -229,5 +229,5 @@ computational finding** — computationally reproduced within the documented sco
 beyond it. The operational MS-IB criterion, vectorized implementation, experiment sequence, and initial
 presentation were derived and built by Qwen Code. Justin Gwynn supplied the research direction,
 pivot decisions, provenance concerns, and acceptance of corrections. Qwen Code ran the experiments
-and drafted the presentation. The accompanying review film is silent pending a new narration decision;
-captions and this text are authoritative.*
+and drafted the presentation. The accompanying review film includes AI-generated narration (ElevenLabs,
+Nathaniel); captions and this text are authoritative.*

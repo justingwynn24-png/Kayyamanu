@@ -99,10 +99,11 @@ async function main() {
     }
     check("decoded video metadata and duration", metadata.readyState >= 3 && metadata.duration === 90 && metadata.src.startsWith("blob:"), metadata);
     check("video dimensions", metadata.width === 1920 && metadata.height === 1080, metadata);
-    const playback = await ev("(async()=>{const v=document.querySelector('#film-video');await v.play();await new Promise(r=>setTimeout(r,800));const x={time:v.currentTime,paused:v.paused,rate:v.playbackRate};v.pause();return x;})()");
+    const playback = await ev("(async()=>{const v=document.querySelector('#film-video');await v.play();await new Promise(r=>setTimeout(r,800));const x={time:v.currentTime,paused:v.paused,rate:v.playbackRate,decodedAudioBytes:v.webkitAudioDecodedByteCount};v.pause();return x;})()");
     check("actual playback advances", playback.time > 0.5 && playback.rate === 1, playback);
+    check("narration audio decodes during playback", playback.decodedAudioBytes > 0, playback.decodedAudioBytes);
     const transcript = await ev("document.querySelector('#film-tr').textContent");
-    const expected = page === "fifth-corner.html" ? ["aTo is signed turns per orbit", "seven intercalary months"] : ["confirmation did not confirm", "Earlier v7/v8 raw outputs are incomplete"];
+    const expected = page === "fifth-corner.html" ? ["aTo is signed turns per orbit", "seven intercalary months"] : ["no confirmation", "Earlier v7 and v8 raw outputs are incomplete"];
     for (const phrase of expected) check(`transcript contains: ${phrase}`, transcript.includes(phrase), phrase);
     const cueCount = await ev("document.querySelector('#film-video').textTracks[0].cues.length");
     check("caption cues loaded", cueCount > 0, cueCount);

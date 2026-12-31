@@ -85,11 +85,13 @@ These changes correct Qwen-authored page/film implementations and AI-generated a
 
 **Verification.** All three corrected WebP assets are 1920×1080 and were visually inspected. Full-visibility gear, aTo, and Metonic frames were also inspected.
 
-## Narration decision
+## Narration correction
 
-The corrected review films are silent pending a new narration decision. Previous narration is withheld so stale attribution, evidence, or v12 wording cannot remain in audio while the text is corrected. Captions and transcripts remain available and are the authoritative text.
+**What appeared.** The corrected review films were initially silent pending Justin's narration decision so stale attribution, evidence, or v12 wording could not remain in audio.
 
-**Approval question:** should new narration be generated, and if so, with which voice and production method? This remains open for Justin. It does not block silent review films or their playback verification.
+**What changed.** Justin approved new narration with a deeper British male voice. Both films now use Nathaniel, generated through the connected ElevenLabs MCP with `eleven_v4`. Fifteen scene-aligned cues replace the silent mixes. Captions and transcripts remain the authoritative text. The MS-IB closing branding remains in the visual title while the spoken final cue reports only the v12 result and controls.
+
+**Evidence and verification.** Every generated prompt matches its cue source. ElevenLabs Scribe transcribed all 15 cues with exact prompt matches and no extra or missing words. Seventeen timing checks confirm that every cue fits its scene and both mixes are 90 seconds. Each MP4 has 2,700 H.264 frames plus a 48 kHz mono AAC track. Fifth Corner's video-packet MD5 matches the reviewed silent encode. In MS-IB, 2,370 frames are byte-identical and 330 evidence-caption frames changed to add bounded wrapping; scene pixels above the caption band match throughout. Both final mixes measure −18.4 LUFS integrated loudness and −1.9 dBFS true peak. Earlier long, tagged, and unwrapped takes remain outside the website in the production evidence.
 
 ## Linked NHM corrections not applied in this website branch
 
@@ -100,7 +102,7 @@ The remediation manifest also lists corrections in the separate public NHM repos
 3. `DEEP_ANALYSIS_GEARS_PLANETS.md`: `~4.35` is not a fixed positional radix.
 4. Qwen's NBRAI substrate assertion and broad EBSD test-status implication require correction while preserving Qwen's original documents on a separate branch.
 
-These require a separate NHM correction branch and Justin's approval for repository scope. They are explicitly outside this website branch's changes.
+Justin approved separate NHM branches. The operational-instrument correction is commit `735045b1be908589fe6e958135c24923ccefd6e2`; the Deep Analysis corrections are commit `a2fc99eec4ea2d84c2fb0bce307521905e6454ef`. Those commits and their verification records are outside this website branch's changes.
 
 ## Verification record
 
@@ -112,6 +114,8 @@ node experiments/fifth-corner-film/render-film.mjs --test --out <output-director
 node experiments/fifth-corner-film/render-film.mjs --out <output-directory>
 node experiments/msib-film/render-film.mjs --test --out <output-directory>
 node experiments/msib-film/render-film.mjs --out <output-directory>
+node experiments/fifth-corner-film/render-film.mjs --audio <90-second-narration> --out <output-directory>
+node experiments/msib-film/render-film.mjs --audio <90-second-narration> --out <output-directory>
 node experiments/clearer-demos/check-demos.mjs
 node --check experiments/interactive-prototype/prototype.js
 node experiments/interactive-prototype/check-prototype.mjs
@@ -120,9 +124,9 @@ node scripts/verify-corrected-media.mjs fifth-corner.html <output-directory>
 node scripts/verify-corrected-media.mjs msib.html <output-directory>
 ```
 
-The geometry/source harness checks 17 groups covering gear rates, aTo and unit invariance, phase behavior, eccentric solar reversal, Metonic accumulation, attribution, stale text, evidence availability, silent-film disclosure, corrected key-art dimensions, duplicate IDs, and basic tag balance.
+The geometry/source harness checks 17 groups covering gear rates, aTo and unit invariance, phase behavior, eccentric solar reversal, Metonic accumulation, attribution, stale text, evidence availability, narration disclosure, long-caption wrapping, corrected key-art dimensions, duplicate IDs, and basic tag balance.
 
-Final local results: 17/17 geometry/source checks; 147/147 clearer-demo checks; 15 kinematic and 46/46 prototype browser checks; 4/4 combined-quad layout checks; and 20 HTML files, 564 references, six VTT files, and 35 cues with zero local-link, fragment, or caption errors. Each film passed 7/7 in-page playback checks. Both MP4s are 90 seconds, 1920×1080, 30 fps, H.264, with 2,700 frames and no audio stream. The embedded base64 videos match the verified encodes byte-for-byte. Representative full-render gear, planetary-phase, Metonic, and MS-IB v12 frames were visually inspected. Machine-readable outputs and screenshots are saved in the correction-goal evidence directory accompanying this branch.
+Final local results: 17/17 geometry/source checks; 147/147 clearer-demo checks; 15 kinematic and 46/46 prototype browser checks; 4/4 combined-quad layout checks; and 20 HTML files, 564 references, six VTT files, and 35 cues with zero local-link, fragment, or caption errors. Each film passed 8/8 in-page playback checks, including narration decoding. Both MP4s are 90 seconds, 1920×1080, 30 fps, H.264, with 2,700 frames and a 48 kHz mono AAC narration stream. All 15 Scribe transcripts match their source prompts, and all 17 timing checks pass. The MS-IB frame comparison passed 4/4 checks. Embedded base64 videos match the verified narrated encodes byte-for-byte. Representative gear, planetary-phase, Metonic, v12, and wrapped-closing frames were visually inspected. Machine-readable outputs and screenshots are saved in the production evidence accompanying the handoff.
 
 ## Boundaries
 

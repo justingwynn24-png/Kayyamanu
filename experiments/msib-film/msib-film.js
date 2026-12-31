@@ -91,8 +91,8 @@
     [32, 42, "It merges the pair that loses the least shared information. A hierarchy emerges."],
     [42, 58, "On nested structure with a spectral view: MS-IB beats Ward. Paired t = 3.75."],
     [58, 72, "On flat communities the advantage vanishes. The negative is reported plainly."],
-    [72, 83, "A characterized finding. Public v9–v12 data and corrections; earlier raw outputs are incomplete."],
-    [83, 90, "v12 real annotated networks: confirmation did not confirm. Nested H1 failed; flat controls held."]
+    [72, 83, "A characterized finding, not a breakthrough claim. Public v9 to v12 data and corrections. Earlier v7 and v8 raw outputs are incomplete."],
+    [83, 90, "v12 real annotated networks: no confirmation. Nested H1 failed; flat controls held."]
   ];
   function caption(t) { for (var i = 0; i < CAPS.length; i++) if (t >= CAPS[i][0] && t < CAPS[i][1]) return CAPS[i][2]; return ""; }
 
@@ -366,9 +366,30 @@
   function captionBand(t) {
     if (t >= 83) return;
     var c = caption(t); if (!c) return;
-    ctx.fillStyle = 'rgba(5,8,13,0.72)'; ctx.fillRect(0, H * 0.86, W, H * 0.075);
+    var maxWidth = W - 100;
     ctx.fillStyle = '#f0e6d2'; ctx.font = '600 30px system-ui,sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText(c, W / 2, H * 0.905); ctx.textAlign = 'left';
+    if (ctx.measureText(c).width <= maxWidth) {
+      ctx.fillStyle = 'rgba(5,8,13,0.72)'; ctx.fillRect(0, H * 0.86, W, H * 0.075);
+      ctx.fillStyle = '#f0e6d2'; ctx.fillText(c, W / 2, H * 0.905); ctx.textAlign = 'left';
+      return;
+    }
+    var fontSize = 30;
+    function linesFor(text) {
+      ctx.font = '600 ' + fontSize + 'px system-ui,sans-serif';
+      var words = text.split(' '), lines = [''];
+      for (var i = 0; i < words.length; i++) {
+        var candidate = (lines[lines.length - 1] ? lines[lines.length - 1] + ' ' : '') + words[i];
+        if (ctx.measureText(candidate).width > maxWidth && lines[lines.length - 1]) lines.push(words[i]);
+        else lines[lines.length - 1] = candidate;
+      }
+      return lines;
+    }
+    var lines = linesFor(c);
+    while (lines.length > 2 && fontSize > 22) { fontSize -= 1; lines = linesFor(c); }
+    ctx.fillStyle = 'rgba(5,8,13,0.76)'; ctx.fillRect(0, H * 0.845, W, H * 0.10);
+    ctx.fillStyle = '#f0e6d2'; ctx.font = '600 ' + fontSize + 'px system-ui,sans-serif';
+    for (var i = 0; i < lines.length; i++) ctx.fillText(lines[i], W / 2, H * 0.88 + i * (fontSize + 5));
+    ctx.textAlign = 'left';
   }
 
   function titles(t) {

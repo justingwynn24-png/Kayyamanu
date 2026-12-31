@@ -1,7 +1,7 @@
 # Change log
 ## Unreleased (Source-faithful correction pass — 2026-12-30)
 - Isolated review branch `kimi/source-faithful-corrections-2026-12-30`: explicit Qwen MS-IB derivation/implementation attribution; v12 film outcome and public-data limits; Fifth Corner gear, aTo, Metonic, radians, key-art and caption corrections.
-- Corrected review films are silent pending Justin's narration decision; captions and transcripts remain authoritative. Linked NHM corrections are listed separately in the correction record and are not applied to this branch.
+- Corrected review films include scene-aligned AI narration (ElevenLabs, Nathaniel — deep British male), with all 15 cues verified by transcription; captions and transcripts remain authoritative. Linked NHM corrections are listed separately in the correction record and are not applied to this branch.
 - Correction record: `reviews/corrections/2026-12-30-source-faithful-corrections.md`. Verification harness: `scripts/verify-source-faithful-corrections.mjs` (17 groups) plus full rendering, playback, site, geometry and media checks documented in the handoff evidence.
 
 ## Unreleased (The Fifth Corner — cinematic declaration of a viewpoint — 2026-12-29 PT)
