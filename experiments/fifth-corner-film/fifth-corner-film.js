@@ -4,6 +4,7 @@
    Deterministic render(t). Stylized animation, not footage; conventions vs laws bound stated in captions. */
 (function () {
   'use strict';
+  var REL = window.FifthCornerRelations;
   var W = 1920, H = 1080, DURATION = 90;
   function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
   function lerp(a, b, t) { return a + (b - a) * t; }
@@ -14,10 +15,10 @@
 
   var CAPS = [
     [0, 9, "Asking where the edge is on a round earth imports a flat frame. The check is malformed."],
-    [9, 22, "Every degree and every hour carries a ratio they don't know they have: Earth, Sun, observer."],
-    [22, 36, "Two corners. Units are conventions and cancel. Relations are physical and do not."],
-    [36, 52, "Each planet makes its own time: spin to orbit. aTo. Mixed radices, nesting level by level."],
-    [52, 66, "When levels cannot carry cleanly, a new level emerges. The calendar is a nesting machine."],
+    [9, 22, "Degree and sexagesimal conventions carry historical Earth-Sun-observer genealogy. Physical relations remain when unit labels change."],
+    [22, 36, "Two corners. Unit labels are conventions. Dimensionless phase relations and physical clock relations remain."],
+    [36, 52, "Each planet supplies spin and orbit periods. aTo is signed turns per orbit. Phase relations come first; Earth units are optional translations."],
+    [52, 66, "Nineteen years, two hundred thirty-five months, seven intercalary months. The calendar carries phase remainder into a higher level."],
     [66, 80, "Not incorrect. Not correct. A different point of view — declared, so it can be seen."],
     [80, 90, ""]
   ];
@@ -99,9 +100,10 @@
     ctx.fillText('360°  ·  60 min  ·  60 s  ·  "objective"', cx, cy - R - 40);
     // hidden gear train revealed inside
     ctx.globalAlpha = a * reveal;
-    gear(cx - 110, cy + 40, 70, 12, t * 0.6, GOLD, 1);
-    gear(cx + 30, cy + 40, 50, 10, -t * 0.84, TEAL, 1);
-    gear(cx + 130, cy + 40, 34, 8, t * 1.2, BLUE, 1);
+    var gearRates = REL.meshRates([12, 10, 8], 0.6);
+    gear(cx - 110, cy + 40, 70, 12, t * gearRates[0], GOLD, 1);
+    gear(cx + 30, cy + 40, 50, 10, t * gearRates[1], TEAL, 1);
+    gear(cx + 130, cy + 40, 34, 8, t * gearRates[2], BLUE, 1);
     ctx.fillStyle = GOLD; ctx.font = '600 26px system-ui,sans-serif';
     ctx.fillText('observer', cx - 110, cy + 150);
     ctx.fillStyle = TEAL; ctx.fillText('Earth', cx + 30, cy + 130);
@@ -129,10 +131,11 @@
     ctx.fillText('Earth-Sun genealogy', W * 0.28, 580);
     ctx.fillText('(cancelable)', W * 0.28, 620);
     ctx.globalAlpha = a;
-    gear(W * 0.72 - 90, 420, 80, 12, t * 0.5, TEAL, 1);
-    gear(W * 0.72 + 60, 420, 56, 10, -t * 0.71, BLUE, 1);
+    var cornerRates = REL.meshRates([12, 10], 0.5);
+    gear(W * 0.72 - 90, 420, 80, 12, t * cornerRates[0], TEAL, 1);
+    gear(W * 0.72 + 60, 420, 56, 10, t * cornerRates[1], BLUE, 1);
     ctx.fillStyle = INK; ctx.font = '600 34px system-ui,sans-serif';
-    ctx.fillText('rad / ratio · aTo', W * 0.72, 560);
+    ctx.fillText('phase ratio · aTo', W * 0.72, 560);
     ctx.fillStyle = MUT; ctx.font = '600 26px system-ui,sans-serif';
     ctx.fillText('relations + relativity: not cancelable', W * 0.72, 610);
     ctx.strokeStyle = 'rgba(226,185,112,0.4)'; ctx.lineWidth = 2;
@@ -140,73 +143,91 @@
     ctx.restore(); ctx.textAlign = 'left';
   }
 
-  // S3: per-planet mixed-radix clocks (aTo)
+  // S3: per-planet aTo phase relations, followed by optional Earth-day translations
   function planetClocks(t) {
     if (t < 36 || t >= 52) return;
     var a = seg(t, 36.5, 38) * (1 - seg(t, 50.5, 52));
-    ctx.save(); ctx.globalAlpha = a; ctx.textAlign = 'center';
-    var planets = [
-      { n: 'Mercury', s: '3:2 resonance', d: '176 d = 2 yr', c: GOLD, r: 0.9 },
-      { n: 'Venus', s: 'retrograde spin', d: '243 d / 224.7 d', c: PUR, r: -0.4 },
-      { n: 'Earth', s: '365.25 d / yr', d: '60·60·24·7·12', c: TEAL, r: 1.0 },
-      { n: 'Jupiter', s: '9.9 h day', d: '4333 d / yr', c: BLUE, r: 2.4 }
+    var colors = [GOLD, PUR, TEAL, BLUE];
+    var ringSpecs = [
+      { key: 'orbit', label: 'orbit', ticks: 1 },
+      { key: 'spin', label: 'spin', ticks: 12 },
+      { key: 'solar', label: 'solar', ticks: 12 },
+      { key: 'declared12', label: 'declared 12', ticks: 12 },
+      { key: 'declared60', label: 'declared 60', ticks: 60 }
     ];
-    for (var i = 0; i < 4; i++) {
-      var p = planets[i], cx = W * (0.16 + i * 0.226), cy = H / 2 - 30;
+    var rad = [150, 118, 88, 60, 34];
+    var orbitTurns = (t - 36) / 16;
+    ctx.save(); ctx.globalAlpha = a; ctx.textAlign = 'center';
+    ctx.fillStyle = GOLD; ctx.font = '600 30px system-ui,sans-serif';
+    ctx.fillText('aTo = signed axial turns / orbit · phase before units', W / 2, 155);
+    ctx.fillStyle = MUT; ctx.font = '500 23px system-ui,sans-serif';
+    ctx.fillText('rings outward: orbit · spin · solar · declared 12 · declared 60', W / 2, 190);
+    for (var i = 0; i < REL.planetPeriods.length; i++) {
+      var periods = REL.planetPeriods[i], cx = W * (0.12 + i * 0.25), cy = H / 2 - 20;
       var u = seg(t, 37 + i * 1.2, 39 + i * 1.2);
+      var relation = REL.solarRelation(periods), rates = REL.phaseRates(relation.A);
       ctx.globalAlpha = a * u;
-      // nested mixed-radix rings
-      var rad = [150, 118, 88, 60, 34];
-      var bases = [12, 7, 24, 60, 60];
-      for (var L = 0; L < 5; L++) {
-        ctx.strokeStyle = p.c; ctx.lineWidth = 2.4; ctx.globalAlpha = a * u * (0.85 - L * 0.12);
-        ctx.beginPath(); ctx.arc(cx, cy, rad[L], 0, 7); ctx.stroke();
-        var tick = bases[L];
-        for (var k = 0; k < tick; k++) {
-          var ang = k / tick * Math.PI * 2 + t * p.r * (0.1 + L * 0.05);
+      for (var L = 0; L < ringSpecs.length; L++) {
+        var spec = ringSpecs[L], radius = rad[L];
+        ctx.strokeStyle = colors[i]; ctx.lineWidth = 2.1;
+        ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2); ctx.stroke();
+        for (var k = 0; k < spec.ticks; k++) {
+          var tickAngle = k / spec.ticks * Math.PI * 2 - Math.PI / 2;
           ctx.beginPath();
-          ctx.moveTo(cx + Math.cos(ang) * (rad[L] - 7), cy + Math.sin(ang) * (rad[L] - 7));
-          ctx.lineTo(cx + Math.cos(ang) * rad[L], cy + Math.sin(ang) * rad[L]); ctx.stroke();
+          ctx.moveTo(cx + Math.cos(tickAngle) * (radius - 5), cy + Math.sin(tickAngle) * (radius - 5));
+          ctx.lineTo(cx + Math.cos(tickAngle) * radius, cy + Math.sin(tickAngle) * radius); ctx.stroke();
         }
+        var handAngle = REL.phaseTurns(rates[spec.key], orbitTurns) * Math.PI * 2 - Math.PI / 2;
+        ctx.lineWidth = 3.2; ctx.beginPath(); ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + Math.cos(handAngle) * radius, cy + Math.sin(handAngle) * radius); ctx.stroke();
       }
       ctx.globalAlpha = a * u;
-      ctx.fillStyle = INK; ctx.font = '600 32px Georgia,serif'; ctx.fillText(p.n, cx, cy + 210);
-      ctx.fillStyle = MUT; ctx.font = '600 24px system-ui,sans-serif';
-      ctx.fillText(p.s, cx, cy + 248); ctx.fillText(p.d, cx, cy + 280);
+      ctx.fillStyle = INK; ctx.font = '600 30px Georgia,serif';
+      ctx.fillText(periods.name, cx, cy + 205);
+      ctx.fillStyle = colors[i]; ctx.font = '600 22px system-ui,sans-serif';
+      ctx.fillText('A=' + relation.A.toFixed(4) + ' · N=' + relation.solarCyclesPerOrbit.toFixed(4), cx, cy + 240);
+      ctx.fillText('C/P=' + relation.solarPeriodOverOrbit.toFixed(5) + ' · C/S=' + relation.solarPeriodOverSpin.toFixed(5), cx, cy + 272);
+      ctx.fillStyle = MUT; ctx.font = '500 20px system-ui,sans-serif';
+      ctx.fillText('C ≈ ' + (relation.solarPeriodOverOrbit * periods.orbit).toFixed(4) + ' Earth d · translation', cx, cy + 304);
     }
-    ctx.globalAlpha = a;
-    ctx.fillStyle = GOLD; ctx.font = '600 30px system-ui,sans-serif';
-    ctx.fillText('aTo = axial spin : orbit  ·  each planet nests its own time', W / 2, 180);
     ctx.restore(); ctx.textAlign = 'left';
   }
 
-  // S4: incommensurate carry -> Metonic higher level
+  // S4: symbolic Metonic accumulation with declared intercalary positions
   function metonic(t) {
     if (t < 52 || t >= 66) return;
     var a = seg(t, 52.5, 54) * (1 - seg(t, 64.5, 66));
-    var rise = seg(t, 58, 62);
+    var model = REL.metonic({ solarYear: 365.2422, lunarMonth: 29.53 });
+    var progress = clamp((t - 54) / 8, 0, 1);
+    var visible = Math.floor(progress * model.schedule.length + 0.000001);
     ctx.save(); ctx.globalAlpha = a; ctx.textAlign = 'center';
-    var y1 = H / 2 - 60, y2 = H / 2 + 40;
-    ctx.fillStyle = MUT; ctx.font = '600 26px system-ui,sans-serif';
-    ctx.fillText('lunar month 29.53 d', W / 2 - 380, y1 - 20);
-    ctx.fillText('solar year 365.2422 d', W / 2 - 380, y2 - 20);
-    // lunar ticks
-    ctx.strokeStyle = PUR; ctx.lineWidth = 3;
-    for (var i = 0; i < 12; i++) { var x = W / 2 - 300 + i * 52; ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(x, y1 + 34); ctx.stroke(); }
-    // solar ticks (won't align)
-    ctx.strokeStyle = TEAL;
-    for (var j = 0; j < 12; j++) { var x2 = W / 2 - 300 + j * 52 * (365.2422 / (12 * 29.53)); ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2, y2 + 34); ctx.stroke(); }
-    ctx.fillStyle = INK; ctx.font = '600 28px system-ui,sans-serif';
-    ctx.fillText('the saturation points do not align', W / 2, H / 2 + 130);
-    // higher level emerges
-    ctx.globalAlpha = a * rise;
-    ctx.strokeStyle = GOLD; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.arc(W / 2 + 380, H / 2, 150, 0, 7); ctx.stroke();
-    ctx.fillStyle = GOLD; ctx.font = '600 34px Georgia,serif';
-    ctx.fillText('Metonic', W / 2 + 380, H / 2 - 10);
-    ctx.fillStyle = INK; ctx.font = '600 26px system-ui,sans-serif';
-    ctx.fillText('19 y ≈ 235 months', W / 2 + 380, H / 2 + 30);
-    ctx.fillStyle = MUT; ctx.fillText('a new level carries the remainder', W / 2 + 380, H / 2 + 190);
+    ctx.fillStyle = GOLD; ctx.font = '600 30px system-ui,sans-serif';
+    ctx.fillText('Metonic carry · 19 years · 235 months · 7 intercalary months', W / 2, 165);
+    ctx.fillStyle = INK; ctx.font = '500 25px system-ui,sans-serif';
+    ctx.fillText('r = P(year)/M(lunar) · I = 235 − 12×19 = 7 · δ = 19r − 235', W / 2, 210);
+    ctx.fillStyle = MUT; ctx.font = '500 22px system-ui,sans-serif';
+    ctx.fillText('δ = ' + model.residualMonths.toFixed(10) + ' months · relative residual = ' + model.residualRelative.toFixed(8), W / 2, 250);
+    ctx.fillText('optional translation: δ ≈ ' + model.residualEarthDays.toFixed(4) + ' Earth days · intercalary years ' + model.intercalaryYears.join(', '), W / 2, 282);
+    var x0 = 320, y0 = 320, dx = 58, dy = 32;
+    for (var year = 1; year <= 19; year++) {
+      ctx.fillStyle = MUT; ctx.font = '500 17px system-ui,sans-serif'; ctx.textAlign = 'right';
+      ctx.fillText('year ' + year, x0 - 16, y0 + (year - 1) * dy + 18);
+    }
+    ctx.textAlign = 'center';
+    for (var i = 0; i < visible; i++) {
+      var slot = model.schedule[i];
+      var monthIndex = slot.month - 1;
+      var x = x0 + monthIndex * dx, y = y0 + (slot.year - 1) * dy;
+      ctx.fillStyle = slot.intercalary ? 'rgba(226,185,112,0.82)' : 'rgba(195,166,232,0.34)';
+      ctx.strokeStyle = slot.intercalary ? GOLD : PUR; ctx.lineWidth = slot.intercalary ? 2.4 : 1.2;
+      ctx.beginPath(); ctx.rect(x, y, 50, 23); ctx.fill(); ctx.stroke();
+      if (slot.intercalary) {
+        ctx.fillStyle = '#071018'; ctx.font = '600 15px system-ui,sans-serif';
+        ctx.fillText('+1', x + 25, y + 17);
+      }
+    }
+    ctx.fillStyle = INK; ctx.font = '500 20px system-ui,sans-serif'; ctx.textAlign = 'right';
+    ctx.fillText(visible + ' / 235 month slots', 1850, 925);
     ctx.restore(); ctx.textAlign = 'left';
   }
 
@@ -248,9 +269,29 @@
   function captionBand(t) {
     if (t >= 80) return;
     var c = caption(t); if (!c) return;
-    ctx.fillStyle = 'rgba(5,8,13,0.72)'; ctx.fillRect(0, H * 0.86, W, H * 0.075);
-    ctx.fillStyle = INK; ctx.font = '600 29px system-ui,sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText(c, W / 2, H * 0.905); ctx.textAlign = 'left';
+    var maxWidth = W - 100;
+    function linesFor(text, font) {
+      ctx.font = font;
+      var words = text.split(' '), lines = [''];
+      for (var i = 0; i < words.length; i++) {
+        var candidate = (lines[lines.length - 1] ? lines[lines.length - 1] + ' ' : '') + words[i];
+        if (ctx.measureText(candidate).width > maxWidth && lines[lines.length - 1]) {
+          lines.push(words[i]);
+        } else {
+          lines[lines.length - 1] = candidate;
+        }
+      }
+      return lines;
+    }
+    var fontSize = 29, lines = linesFor(c, '600 ' + fontSize + 'px system-ui,sans-serif');
+    while (lines.length > 2 && fontSize > 22) {
+      fontSize -= 1;
+      lines = linesFor(c, '600 ' + fontSize + 'px system-ui,sans-serif');
+    }
+    ctx.fillStyle = 'rgba(5,8,13,0.76)'; ctx.fillRect(0, H * 0.855, W, H * 0.08);
+    ctx.fillStyle = INK; ctx.font = '600 ' + fontSize + 'px system-ui,sans-serif'; ctx.textAlign = 'center';
+    for (var i = 0; i < lines.length; i++) ctx.fillText(lines[i], W / 2, H * 0.885 + i * (fontSize + 5));
+    ctx.textAlign = 'left';
   }
   function titles(t) {
     if (t < 9) {

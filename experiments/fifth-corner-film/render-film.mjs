@@ -61,7 +61,7 @@ async function main() {
       fs.writeFileSync(file, Buffer.from(r.data, "base64"));
     }
     if (TEST) {
-      for (const t of [3, 14, 19, 26, 36, 40, 52, 66, 77, 87]) { await grab(t, path.join(outDir, `test-${t}.png`)); console.log("test frame", t); }
+      for (const t of [3, 14, 19, 26, 36, 40, 44, 52, 62, 66, 77, 87]) { await grab(t, path.join(outDir, `test-${t}.png`)); console.log("test frame", t); }
     } else {
       const n = Math.round(DUR * FPS);
       for (let i = 0; i < n; i++) { await grab(i / FPS, path.join(frames, `f${String(i).padStart(5, "0")}.png`)); if (i % 300 === 0) console.log("frame", i, "/", n); }

@@ -91,8 +91,8 @@
     [32, 42, "It merges the pair that loses the least shared information. A hierarchy emerges."],
     [42, 58, "On nested structure with a spectral view: MS-IB beats Ward. Paired t = 3.75."],
     [58, 72, "On flat communities the advantage vanishes. The negative is reported plainly."],
-    [72, 83, "A real result, honestly bounded — with the full evidence trail public."],
-    [83, 90, ""]
+    [72, 83, "A characterized finding. Public v9–v12 data and corrections; earlier raw outputs are incomplete."],
+    [83, 90, "v12 real annotated networks: confirmation did not confirm. Nested H1 failed; flat controls held."]
   ];
   function caption(t) { for (var i = 0; i < CAPS.length; i++) if (t >= CAPS[i][0] && t < CAPS[i][1]) return CAPS[i][2]; return ""; }
 
@@ -337,9 +337,11 @@
     ctx.fillText('Nested structure + a spectral view: information sorting wins (t \u2248 3.75).', W / 2, y + 150);
     ctx.fillText('Flat structure: no advantage — the negative stands.', W / 2, y + 215);
     ctx.fillStyle = '#a3acb6'; ctx.font = '600 26px system-ui,sans-serif';
-    ctx.fillText('Synthetic graphs \u00b7 computational only \u00b7 real annotated networks are the next test', W / 2, y + 300);
+    ctx.fillText('Synthetic graphs \u00b7 computational only \u00b7 v12 real annotated networks: not confirmed', W / 2, y + 300);
+    ctx.fillStyle = '#a3acb6'; ctx.font = '600 26px system-ui,sans-serif';
+    ctx.fillText('Nested H1 failed \u00b7 flat controls held \u00b7 synthetic nested result only', W / 2, y + 340);
     ctx.fillStyle = '#8eb5cf'; ctx.font = '600 24px system-ui,sans-serif';
-    ctx.fillText('white paper, data and the full correction trail: kayyamanu.com', W / 2, y + 380);
+    ctx.fillText('public v9\u2013v12 data and correction trail \u00b7 earlier raw outputs incomplete', W / 2, y + 380);
     ctx.textAlign = 'left';
     ctx.restore();
   }
