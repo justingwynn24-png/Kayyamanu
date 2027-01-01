@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1119">
+<meta name="description" content="How Kayyamanu handles brainstorm text, local exports, optional analytics, Google Ads measurement, consent, and advertising choices.">
+<link rel="canonical" href="https://kayyamanu.com/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kayyamanu">
+<meta property="og:title" content="Privacy and Measurement Choices | Kayyamanu">
+<meta property="og:description" content="How Kayyamanu handles brainstorm text, local exports, optional analytics, Google Ads measurement, consent, and advertising choices.">
+<meta property="og:url" content="https://kayyamanu.com/privacy.html">
+<title>Privacy and Measurement Choices | Kayyamanu</title>
+<link rel="icon" type="image/png" href="assets/kayyamanu-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/metrics.css">
+<script defer src="assets/metrics-config.js"></script>
+<script defer src="assets/metrics.js"></script>
+<script defer src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="header"><nav class="nav wrap" aria-label="Main navigation"><a class="brand" aria-label="Kayyamanu introduction" href="index.html"><img class="brand-graphic" src="assets/kayyamanu-logo-dark.png" alt="" width="210" height="50"><span class="brand-fallback" aria-hidden="true">KA<b>YY</b>AMANU</span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-navigation">Menu</button><div class="nav-links" id="site-navigation"><a href="home.html">Home</a><a href="perspectives.html">Perspectives</a><a href="gear-theory.html">Gear Theory</a><a href="saturn.html">Saturn</a><a href="research.html">Research</a><a href="community.html">Kayyamanu Community</a><a href="method.html">Method</a><a href="about.html">About</a></div></nav></header>
+<main id="main">
+  <section class="page-head"><div class="wrap"><div class="eyebrow">Privacy / Measurement</div><h1>Your thinking stays yours.</h1><p class="lede">Kayyamanu’s brainstorm tools work locally. Optional measurement is consent-based and never uses the content of your ideas.</p></div></section>
+  <section class="section"><div class="wrap privacy-prose">
+    <div class="privacy-status"><strong>Current deployment:</strong> Google Analytics and Google Ads identifiers are empty. No Google measurement scripts are loaded, no consent prompt is shown, and no analytics or advertising events are transmitted.</div>
+
+    <h2>Brainstorm and research content</h2>
+    <p>The brainstorm studio summarizes and maps your text in your browser. The current prototype does not send your title, rough idea, revision condition, search query, display name, or research contribution to Kayyamanu or a measurement provider.</p>
+    <ul>
+      <li><strong>Web and Pyramid maps</strong> are generated locally from visible sample records.</li>
+      <li><strong>JSON downloads</strong> contain your draft by design and are saved on your device.</li>
+      <li><strong>Research preview bundles</strong> are generated locally and are not submitted or auto-published.</li>
+      <li><strong>Sample sources</strong> are public records included with the site. No private community graph is accessed.</li>
+    </ul>
+
+    <h2>Optional analytics and Google Ads measurement</h2>
+    <p>If Google identifiers are configured later, Kayyamanu will present independent choices for GA4 analytics and Google Ads conversion measurement. Google scripts load only after the corresponding opt-in. Advertising personalization remains denied, Google Signals is disabled in the site configuration, and ad-data redaction is enabled.</p>
+    <p>When you consent, Google may receive standard tag information such as the page URL, browser and device information, referrer, and network information required to deliver the tag. Google’s own privacy terms apply. See <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google’s Privacy Policy</a> and <a href="https://developers.google.com/tag-platform/security/guides/consent?hl=en" rel="noopener noreferrer">Google’s Consent Mode documentation</a>.</p>
+
+    <h3>Events measure actions, not idea content</h3>
+    <table>
+      <thead><tr><th>Action</th><th>Purpose</th><th>Allowed parameters</th></tr></thead>
+      <tbody>
+        <tr><td>Brainstorm generated</td><td>Measures activation</td><td>Science section and requested help type</td></tr>
+        <tr><td>Connection added or removed</td><td>Measures map usefulness</td><td>Whether the source is on-site or off-site and its public source type</td></tr>
+        <tr><td>Filter or map view changed</td><td>Improves the interface</td><td>Selected filter or Web/Pyramid view</td></tr>
+        <tr><td>Brief copied or JSON exported</td><td>Measures whether a visitor can take work with them</td><td>Export method</td></tr>
+        <tr><td>Research preview generated</td><td>Measures progression to formal inquiry</td><td>Contribution type and proposed evidence tier</td></tr>
+        <tr><td>Research seed search</td><td>Measures discovery</td><td>Result count and match type, never the query text</td></tr>
+      </tbody>
+    </table>
+    <p>Raw titles, rough ideas, revision notes, search queries, display names, contribution text, and downloaded file contents are excluded from custom measurement events.</p>
+
+    <h2>Consent storage and withdrawal</h2>
+    <p>If measurement is configured, your analytics and Ads choices are stored in this browser under <code>kayyamanu.metrics.consent.v1</code>. Rejecting measurement also stores that choice so the banner does not keep returning. Consent Mode defaults every category to denied and updates only when you save a choice.</p>
+    <p>You can reopen the settings panel here when measurement is configured:</p>
+    <div class="privacy-settings-row"><button type="button" class="btn secondary" data-metrics-settings>Open measurement choices</button><a class="btn secondary" href="community.html">Return to the community</a></div>
+    <p>Revoking consent changes future tag behavior. You can also clear Kayyamanu and Google cookies through your browser settings. The recommended GA4 account configuration uses two-month event-level retention, but that account setting must be applied separately in GA4.</p>
+
+    <h2>Google Ads and AdSense are different</h2>
+    <p><strong>Google Ads</strong> can be used to bring visitors to Kayyamanu and measure whether they generate a brainstorm or research preview. <strong>AdSense</strong> would display third-party advertising on Kayyamanu itself. AdSense is not enabled. If it is considered later, it requires a separate approval, consent, placement, and revenue review; advertising must never affect scientific standing or idea ranking.</p>
+
+    <h2>Memberships</h2>
+    <p>Any future paid private notebooks, advanced thinking tools, group spaces, or facilitated sessions should be described and billed separately. This page does not currently initiate a purchase, create an account, or process payment information. Scientific validation and popularity placement are not for sale.</p>
+
+    <h2>Questions and requests</h2>
+    <p>Use a <a href="https://github.com/justingwynn24-png/Kayyamanu/issues/new" rel="noopener noreferrer">Kayyamanu GitHub issue</a> for a privacy question or correction. Do not include private idea text, credentials, or sensitive personal information in a public issue.</p>
+    <p class="data-note">Last updated January 1, 2027.</p>
+  </div></section>
+</main>
+<footer class="footer"><div class="wrap"><div class="footer-inner"><div><a href="index.html" aria-label="Kayyamanu introduction" class="brand"><img class="brand-graphic" src="assets/kayyamanu-logo-dark.png" alt="" width="210" height="50"><span class="brand-fallback" aria-hidden="true">KA<b>YY</b>AMANU</span></a><p class="foot-sub">Learning and Questioning Everything. Independent inquiry in motion, measurement, and perspective. Scientific claims remain open to correction.</p></div><div class="footer-links"><a href="method.html">Research method</a><a href="research.html">Research record</a><a href="community.html">Kayyamanu Community</a><a href="about.html">About</a></div></div><div class="copyright">© 2027 Justin Gwynn · Kayyamanu · Why, Twice.</div></div></footer>
+</body>
+</html>
