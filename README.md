@@ -10,6 +10,8 @@ It is not a declaration that physics is wrong. The purpose is to learn from esta
 - [Home](home.html) — the project
 - [Research charter](RESEARCH_CHARTER.md)
 - [Claims register](CLAIMS_REGISTER.yaml)
+- [Kayyamanu Community](community.html) — a shared thinking space for science and unfinished ideas
+- [Brainstorm studio](community.html#brainstorm) — local Web/Pyramid maps and on-site/off-site connection suggestions
 - [Research notebook](research/)
 - [Experiments](experiments/)
 - [Reviews](reviews/)
@@ -19,6 +21,16 @@ It is not a declaration that physics is wrong. The purpose is to learn from esta
 
 ## Run or host
 This static site has no backend, accounts, trackers, external runtime dependencies or required build step. Serve the repository root with any static web host. For Netlify, use the included configuration. The three domain names are intended to resolve to one site; redirects and DNS must be set up at the host.
+
+## Verify
+
+```sh
+node --check assets/brainstorm-data.js
+node --check assets/brainstorm.js
+node scripts/verify-brainstorm.mjs
+```
+
+The brainstorm checks use headless Chrome to test desktop and mobile layouts, thread editing, filters, Web/Pyramid views, safe text rendering, exports, and the existing research composer.
 
 ## Publication
 This initial release is a curated foundation, not a finished scientific manuscript. The independent research archive is not copied wholesale into this repository. Published claims should include dates, definitions, methods, evidence, limitations and revisions. AI-assisted text, code and imagery are identified as such. AI agreement alone is not experimental validation.

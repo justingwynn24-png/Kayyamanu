@@ -1,23 +1,39 @@
-# The Fifth Corner (Kayyamanu Community Research) — Storage, Moderation & Security Architecture Proposal
+# Kayyamanu Community — Shared Thinking, Storage, Moderation & Security Architecture Proposal
 
 - **Status:** Review-Only Proposal (NOT deployed, no live endpoint active)
 - **Date:** 2026-12-18 (America/Los_Angeles)
 - **References:** GitHub Issue #11
 - **Author:** Hypatia (website coordinator, review-only draft for Justin Gwynn)
 
+## 2027-01-01 direction and prototype update
+
+Justin has broadened the community direction from physics-only research discussion to a **shared thinking space for science and ideas**. Public-facing branding uses **Kayyamanu** and **Kayyamanu Community**.
+
+The current `community.html` prototype now includes:
+
+- eight science sections plus **All Sciences**, where cross-field ideas keep one shared conversation;
+- an invitation for unfinished ideas with no academic-credential requirement;
+- a local brainstorm studio with extractive summaries, section/theme suggestions, and editable Web/Pyramid views;
+- on-site and off-site connection suggestions over **12 visible sample records**, with source links and explanations;
+- local brief copying and JSON export without publication or network submission;
+- a scope rule excluding partisan politics, religious debate, personal attacks, and general-purpose social posting;
+- a sustainability principle allowing paid private/advanced tools without selling scientific validation or popularity placement.
+
+This version does **not** provide live AI, live external research retrieval, accounts, public posting, or automated validation. Those capabilities require the backend, privacy, source-verification, and moderation work described below. Live connection discovery must be permission-aware and must distinguish lexical/semantic similarity from scientific agreement.
+
 ---
 
 ## 1. Purpose & Guardrails
 
-This document proposes a sustainable, low-cost storage and human-moderation architecture for **The Fifth Corner** — the Kayyamanu Community Research section (`community.html`) compatible with the existing **GitHub + Netlify** stack.
+This document proposes a sustainable, low-cost storage and human-moderation architecture for **Kayyamanu Community** — the Kayyamanu Community Research section (`community.html`) compatible with the existing **GitHub + Netlify** stack.
 
 ### Founder purpose (Issue #11 correction, recorded 2026-12-18 Pacific)
 
 - Recorded founder direction: “Justin describes Kayyamanu as a social research community for physics—an open place to share an idea, discover existing work, challenge it, collaborate, and develop it before it is a publication-ready paper.” ([Issue #11 comment](https://github.com/justingwynn24-png/Kayyamanu/issues/11#issuecomment-7859034693))
 - “No one must wait for formal validation to post an idea here, but posting is not validation.” Moderation before public display is an abuse/safety/format check and attribution step; it is **not** scientific validation. Published community entries must keep community feedback, preprints, peer-reviewed evidence, and confirmed results distinct.
-- Purpose of The Fifth Corner: **prior art, challenges, negative results, collaboration, and attribution**. Related/duplicate suggestions are an invitation to collaborate, not a gatekeeping rejection; contributors are attributed and version history is retained.
+- Purpose of Kayyamanu Community: **prior art, challenges, negative results, collaboration, and attribution**. Related/duplicate suggestions are an invitation to collaborate, not a gatekeeping rejection; contributors are attributed and version history is retained.
 - Motivation includes Justin's personal experience of barriers to submitting to arXiv/academic venues and attempts to publish. Do not describe this as a ban, a formal rejection, or a universal arXiv policy. Recovered history dates (reported 2025-03-21, 2025-03-22, 2025-06-22, UTC) are **archival dates pending verification**.
-- The founder direction asks for the invitation to be visible on the homepage **and** The Fifth Corner. This draft PR shows it only on `community.html`; homepage placement (`index.html` / `home.html`) is deferred because editing existing pages could conflict with other open review PRs and needs Justin's decision.
+- The founder direction asks for the invitation to be visible on the homepage **and** Kayyamanu Community. The 2027-01-01 prototype includes the new invitation on `index.html` and the full experience on `community.html`; a separate additional callout on `home.html` was not added.
 
 Hard constraints:
 - **Zero new paid services** in Phase 1 (stay strictly within existing included GitHub and Netlify free/included tiers).
@@ -113,7 +129,7 @@ Hard constraints:
 ## 6. Activation Checklist (Requires Justin's Explicit Approval)
 
 - [ ] Approve Community Research page copy, evidence tiers, and visual design on this draft PR.
-- [ ] Approve adding `Community` to the shared navigation bar across existing pages (kept untouched in this draft PR to avoid merge conflicts with PR #10 and the `.quad` fix PR).
+- [x] Use `Kayyamanu Community` consistently in the shared navigation across existing pages (2027-01-01 local prototype).
 - [ ] Choose Phase 1 intake option (Option A: Netlify Forms recommended) and confirm Netlify account form quota.
 - [ ] Add CSP headers and resolve Netlify root-publish exclusions (tracked separately in Issue #12).
 - [ ] Enable live submission endpoint only after the above checks pass.

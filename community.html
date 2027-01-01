@@ -4,25 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0a1119">
-<meta name="description" content="The Fifth Corner — Kayyamanu Community Research review-only prototype for prior-research lookup, side-by-side differing perspectives, and moderated contributions.">
+<meta name="description" content="Bring an idea at any stage. Kayyamanu helps you clarify it, map it, and find connections across science, the community, and research beyond the site.">
 <link rel="canonical" href="https://kayyamanu.com/community.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kayyamanu">
-<meta property="og:title" content="The Fifth Corner — Community Research (Review Prototype) | Kayyamanu">
-<meta property="og:description" content="The Fifth Corner — Kayyamanu Community Research review-only prototype for prior-research lookup, side-by-side differing perspectives, and moderated contributions.">
+<meta property="og:title" content="A Shared Thinking Space | Kayyamanu">
+<meta property="og:description" content="Bring an idea at any stage. Kayyamanu helps you clarify it, map it, and find connections across science, the community, and research beyond the site.">
 <meta property="og:url" content="https://kayyamanu.com/community.html">
 <meta property="og:image" content="https://kayyamanu.com/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="AI-generated imagined view of Saturn rising over an icy moon landscape, with the Kayyamanu wordmark and the tagline Why, Twice.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The Fifth Corner — Community Research (Review Prototype) | Kayyamanu">
-<meta name="twitter:description" content="The Fifth Corner — Kayyamanu Community Research review-only prototype for prior-research lookup, side-by-side differing perspectives, and moderated contributions.">
+<meta name="twitter:title" content="A Shared Thinking Space | Kayyamanu">
+<meta name="twitter:description" content="Bring an idea at any stage. Kayyamanu helps you clarify it, map it, and find connections across science, the community, and research beyond the site.">
 <meta name="twitter:image" content="https://kayyamanu.com/assets/og-image.jpg">
-<title>The Fifth Corner — Community Research (Review Prototype) | Kayyamanu</title>
+<title>A Shared Thinking Space | Kayyamanu</title>
 <link rel="icon" type="image/png" href="assets/kayyamanu-icon.png">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/community.css">
+<link rel="stylesheet" href="assets/brainstorm.css">
+<script defer src="assets/brainstorm-data.js"></script>
+<script defer src="assets/brainstorm.js"></script>
 <script defer src="assets/site.js"></script>
 <script defer src="assets/cinema.js"></script>
 <script defer src="assets/community.js"></script>
@@ -35,31 +38,194 @@
     <a class="link-arrow" href="#implementation-status">Implemented vs. Planned</a>
   </div>
 </div>
-<header class="header"><nav class="nav wrap" aria-label="Main navigation"><a class="brand" aria-label="Kayyamanu introduction" href="index.html"><img class="brand-graphic" src="assets/kayyamanu-logo-dark.png" alt="" width="210" height="50"><span class="brand-fallback" aria-hidden="true">KA<b>YY</b>AMANU</span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-navigation">Menu</button><div class="nav-links" id="site-navigation"><a href="home.html">Home</a><a href="perspectives.html">Perspectives</a><a href="gear-theory.html">Gear Theory</a><a href="saturn.html">Saturn</a><a href="research.html">Research</a><a href="community.html" aria-current="page">The Fifth Corner</a><a href="method.html">Method</a><a href="about.html">About</a></div></nav></header>
+<header class="header"><nav class="nav wrap" aria-label="Main navigation"><a class="brand" aria-label="Kayyamanu introduction" href="index.html"><img class="brand-graphic" src="assets/kayyamanu-logo-dark.png" alt="" width="210" height="50"><span class="brand-fallback" aria-hidden="true">KA<b>YY</b>AMANU</span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-navigation">Menu</button><div class="nav-links" id="site-navigation"><a href="home.html">Home</a><a href="perspectives.html">Perspectives</a><a href="gear-theory.html">Gear Theory</a><a href="saturn.html">Saturn</a><a href="research.html">Research</a><a href="community.html" aria-current="page">Kayyamanu Community</a><a href="method.html">Method</a><a href="about.html">About</a></div></nav></header>
 
 <main id="main">
-  <section class="page-head">
-    <div class="wrap">
-      <div class="eyebrow">The Fifth Corner · Community Research Prototype</div>
-      <h1>Compare vantages, not popularity.</h1>
-      <p class="lede">Kayyamanu is built on the four-corner premise: different accurate, partial, or conflicting accounts can reveal different pieces of the same question. This section is a structured home for prior research, independent replications, critiques, and open questions.</p>
-      <div class="btn-row">
-        <a class="btn" href="#lookup">Search prior research</a>
-        <a class="btn secondary" href="#perspectives-compare">Compare perspectives</a>
-        <a class="btn secondary" href="#contribute">Draft a contribution</a>
-        <a class="btn secondary" href="#why-kayyamanu">Why Kayyamanu exists</a>
-        <a class="btn secondary" href="fifth-corner.html">Watch: The Fifth Corner</a>
+  <section class="kb-hero" id="community-home">
+    <div class="wrap kb-hero-grid">
+      <div>
+        <div class="eyebrow">Kayyamanu Community · A shared thinking space</div>
+        <h1>Bring the idea you can’t stop thinking about.</h1>
+        <p class="lede">Share a question, hunch, sketch, or half-formed theory. Kayyamanu helps you see and explain it, then find the people, ideas, and research that could move it forward.</p>
+        <div class="btn-row">
+          <a class="btn" href="#brainstorm">Start a brainstorm</a>
+          <a class="btn secondary" href="#science-sections">Explore the science sections</a>
+        </div>
+        <p class="kb-hero-note"><strong>Unfinished ideas welcome.</strong> No academic credentials or publication-ready paper required. Posting opens an idea to comparison; it does not validate it.</p>
       </div>
-      <p class="cr-invite-line"><strong>Posting ≠ validation.</strong> No one must wait for formal validation to post an idea here.</p>
+      <div class="kb-hero-art" aria-hidden="true">
+        <svg viewBox="0 0 500 420">
+          <line class="kb-thread hot" x1="250" y1="185" x2="100" y2="80"/>
+          <line class="kb-thread" x1="250" y1="185" x2="400" y2="70"/>
+          <line class="kb-thread hot" x1="250" y1="185" x2="440" y2="220"/>
+          <line class="kb-thread" x1="250" y1="185" x2="360" y2="340"/>
+          <line class="kb-thread" x1="250" y1="185" x2="135" y2="335"/>
+          <line class="kb-thread hot" x1="250" y1="185" x2="55" y2="210"/>
+          <line class="kb-thread" x1="100" y1="80" x2="400" y2="70"/>
+          <line class="kb-thread" x1="100" y1="80" x2="55" y2="210"/>
+          <line class="kb-thread hot" x1="400" y1="70" x2="440" y2="220"/>
+          <line class="kb-thread" x1="55" y1="210" x2="135" y2="335"/>
+          <line class="kb-thread" x1="135" y1="335" x2="360" y2="340"/>
+          <line class="kb-thread hot" x1="360" y1="340" x2="440" y2="220"/>
+          <circle class="kb-web-node hot" cx="250" cy="185" r="58"/>
+          <circle class="kb-web-node" cx="100" cy="80" r="37"/>
+          <circle class="kb-web-node" cx="400" cy="70" r="37"/>
+          <circle class="kb-web-node hot" cx="440" cy="220" r="37"/>
+          <circle class="kb-web-node" cx="360" cy="340" r="37"/>
+          <circle class="kb-web-node" cx="135" cy="335" r="37"/>
+          <circle class="kb-web-node" cx="55" cy="210" r="37"/>
+          <text class="kb-web-label gold" x="250" y="181">YOUR IDEA</text>
+          <text class="kb-web-label gold" x="250" y="199">starts here</text>
+          <text class="kb-web-label" x="100" y="76">Life</text><text class="kb-web-label" x="100" y="92">&amp; Evolution</text>
+          <text class="kb-web-label" x="400" y="66">Computing</text><text class="kb-web-label" x="400" y="82">&amp; AI</text>
+          <text class="kb-web-label" x="440" y="216">Methods</text><text class="kb-web-label" x="440" y="232">&amp; Data</text>
+          <text class="kb-web-label" x="360" y="336">Math &amp;</text><text class="kb-web-label" x="360" y="352">Complexity</text>
+          <text class="kb-web-label" x="135" y="331">Earth &amp;</text><text class="kb-web-label" x="135" y="347">Environment</text>
+          <text class="kb-web-label" x="55" y="206">Mind &amp;</text><text class="kb-web-label" x="55" y="222">Behavior</text>
+        </svg>
+        <blockquote class="kb-web-quote">“Oh, what a web we weave—when we think together.”<small>Every idea is a thread</small></blockquote>
+      </div>
     </div>
   </section>
-<section class="cinema-interlude" aria-label="Illustration"><div class="interlude-art" style="background-image:url('assets/deep-field.webp')" aria-hidden="true"></div><div class="wrap"><blockquote>&ldquo;No observer has to be wrong for the combined picture to be more complete.&rdquo;</blockquote><cite>The Fifth Corner</cite><p class="data-note">AI-generated illustration (Gemini image model) &middot; not a photograph.</p></div></section>
+<section class="cinema-interlude" aria-label="Illustration"><div class="interlude-art" style="background-image:url('assets/deep-field.webp')" aria-hidden="true"></div><div class="wrap"><blockquote>&ldquo;No observer has to be wrong for the combined picture to be more complete.&rdquo;</blockquote><cite>Kayyamanu Community</cite><p class="data-note">AI-generated illustration (Gemini image model) &middot; not a photograph.</p></div></section>
 
+
+  <section class="section-sm rule-top" aria-label="How Kayyamanu works">
+    <div class="wrap kb-three">
+      <article class="kb-step"><div class="kb-step-number">01</div><h3>See your idea.</h3><p>Start with rough words. The local preview helps surface a working summary, science sections, and themes you can edit.</p></article>
+      <article class="kb-step"><div class="kb-step-number">02</div><h3>Find the unseen links.</h3><p>Discover possible connections on the site and beyond it: related ideas, useful methods, supporting evidence, and genuine challenges.</p></article>
+      <article class="kb-step"><div class="kb-step-number">03</div><h3>Build understanding together.</h3><p>Grow a web of relationships or a pyramid of reasoning. Keep contributors, sources, revisions, and open questions connected.</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="science-sections">
+    <div class="wrap">
+      <div class="kb-section-intro">
+        <div><div class="eyebrow">Explore by curiosity</div><h2>Find your field. Cross every boundary.</h2></div>
+        <p>Each section is a doorway into the same community. An idea can belong to several sections while keeping one shared conversation.</p>
+      </div>
+      <div id="kb-science-grid" class="kb-science-grid" aria-label="Science sections"></div>
+      <aside class="kb-scope-note"><strong>Community scope:</strong> Kayyamanu is dedicated to science, technology, nature, and questions about how the world works. It is not a venue for partisan politics, religious debate, personal attacks, or general-purpose social posting. Curious beginners and experienced researchers are equally welcome to think together.</aside>
+    </div>
+  </section>
+
+  <section class="section rule-top" id="brainstorm">
+    <div class="wrap">
+      <div class="kb-studio-head">
+        <div><div class="eyebrow">Kayyamanu’s brainstorm studio</div><h2>Your idea enters a network.</h2><p>Write or paste an idea. The prototype will suggest science sections, extract themes, find connections in a transparent sample library, and build two editable maps.</p></div>
+        <div class="kb-local-badge">Interactive local preview<br>No account · No auto-publish<br>No live AI or external search</div>
+      </div>
+
+      <div class="kb-studio">
+        <div class="kb-form-panel">
+          <h3>What are you thinking?</h3>
+          <p>A few rough sentences are enough. Load the example to see how the connection engine works.</p>
+          <form id="kb-brainstorm-form" class="kb-form" novalidate>
+            <div class="cr-field">
+              <label for="kb-title">Working title or question *</label>
+              <input id="kb-title" class="cr-input" type="text" required maxlength="220" placeholder="What if memory works more like an ecosystem?">
+            </div>
+            <div class="cr-field">
+              <label for="kb-idea">Your rough idea *</label>
+              <textarea id="kb-idea" class="cr-textarea" rows="8" required maxlength="8000" placeholder="Write the idea as it comes to you. It does not need to be polished."></textarea>
+              <span class="cr-hint">Avoid private personal information. This prototype processes your text in the browser and does not send it to a server.</span>
+            </div>
+            <div class="cr-grid-2">
+              <div class="cr-field">
+                <label for="kb-section">Starting section</label>
+                <select id="kb-section" class="cr-select"><option value="all-sciences">All Sciences / cross-field</option></select>
+              </div>
+              <div class="cr-field">
+                <label for="kb-need">What would help next?</label>
+                <select id="kb-need" class="cr-select">
+                  <option>Find related ideas and research</option>
+                  <option>Help me explain this clearly</option>
+                  <option>Challenge my assumptions</option>
+                  <option>Find potential collaborators</option>
+                  <option>Design a test or experiment</option>
+                </select>
+              </div>
+            </div>
+            <div class="cr-field">
+              <label for="kb-revision">What would change your mind? <span class="cr-hint">(optional)</span></label>
+              <textarea id="kb-revision" class="cr-textarea" rows="3" maxlength="2000" placeholder="An observation, counterexample, or result that would make you revise the idea."></textarea>
+            </div>
+            <div id="kb-form-error" class="cr-error" hidden role="alert"></div>
+            <div class="kb-form-footer">
+              <button type="submit" class="btn">Weave my idea</button>
+              <button type="button" id="kb-load-example" class="btn secondary">Load example</button>
+              <button type="button" id="kb-clear-studio" class="btn secondary">Clear</button>
+            </div>
+            <p class="kb-form-privacy">This version uses extractive summaries and keyword/concept matching against 12 visible sample records. Suggested links are leads to review, never scientific validation.</p>
+          </form>
+        </div>
+
+        <div class="kb-results" aria-live="polite">
+          <div id="kb-example-banner" class="kb-example-banner" hidden><strong>Illustrative example:</strong> this is how Kayyamanu can turn a rough idea into a connection map. Replace the text with your own and select “Weave my idea.”</div>
+          <div id="kb-results-empty" class="kb-results-empty" hidden>
+            <svg viewBox="0 0 160 140" aria-hidden="true"><path d="M80 70L25 25M80 70L135 25M80 70L145 90M80 70L80 130M80 70L15 95M25 25L135 25M15 95L80 130M145 90L80 130" fill="none" stroke="#e2b970" stroke-width="1"/><g fill="#132636" stroke="#e2b970"><circle cx="80" cy="70" r="20"/><circle cx="25" cy="25" r="12"/><circle cx="135" cy="25" r="12"/><circle cx="145" cy="90" r="12"/><circle cx="80" cy="130" r="12"/><circle cx="15" cy="95" r="12"/></g></svg>
+            <h3>Your web will grow here.</h3><p>Share an idea and Kayyamanu will sketch its first connections. You decide which threads belong.</p>
+          </div>
+
+          <div id="kb-results-content">
+            <div id="kb-brief" class="kb-brief"></div>
+            <div class="kb-view-shell">
+              <div class="kb-view-toolbar">
+                <div class="kb-tabs" role="tablist" aria-label="Brainstorm map view">
+                  <button type="button" class="kb-tab" role="tab" data-kb-view="web" id="kb-web-tab" aria-controls="kb-web-panel" aria-selected="true">Web View</button>
+                  <button type="button" class="kb-tab" role="tab" data-kb-view="pyramid" id="kb-pyramid-tab" aria-controls="kb-pyramid-panel" aria-selected="false" tabindex="-1">Pyramid View</button>
+                </div>
+                <div class="kb-filters" aria-label="Filter suggested connections">
+                  <button type="button" class="kb-filter" data-kb-filter="all" aria-pressed="true">All</button>
+                  <button type="button" class="kb-filter" data-kb-filter="inside" aria-pressed="false">On site</button>
+                  <button type="button" class="kb-filter" data-kb-filter="outside" aria-pressed="false">Off site</button>
+                </div>
+              </div>
+
+              <div id="kb-web-panel" role="tabpanel" aria-labelledby="kb-web-tab">
+                <div class="kb-web-layout">
+                  <div class="kb-web-canvas"><svg id="kb-web-svg" role="group" aria-label="Editable idea connection web"></svg></div>
+                  <aside id="kb-map-detail" class="kb-detail" aria-live="polite"></aside>
+                </div>
+                <div class="kb-connection-area">
+                  <h3>Suggested threads</h3>
+                  <p id="kb-connection-status" class="cr-meta-note"></p>
+                  <div id="kb-connection-list" class="kb-connection-list"></div>
+                </div>
+              </div>
+
+              <div id="kb-pyramid-panel" role="tabpanel" aria-labelledby="kb-pyramid-tab" hidden>
+                <div id="kb-pyramid" class="kb-pyramid"></div>
+              </div>
+            </div>
+            <div class="kb-export-row">
+              <button type="button" id="kb-copy" class="btn secondary">Copy brief</button>
+              <button type="button" id="kb-download" class="btn secondary">Download JSON map</button>
+              <p id="kb-export-status" class="kb-export-status" aria-live="polite">Local only. Nothing is posted publicly.</p>
+            </div>
+            <div class="kb-research-invite">
+              <h3>Ready to examine the idea more formally?</h3>
+              <p>Move from a shared brainstorm to prior research, structured perspectives, and a moderated research contribution without losing the distinction between curiosity and evidence.</p>
+              <a href="#lookup">Explore prior research ↓</a> · <a href="#contribute">Prepare a research contribution ↓</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm rule-top" aria-label="Community principles">
+    <div class="wrap kb-principles">
+      <article class="kb-principle"><h3>Clarity before consensus.</h3><p>The first job is to understand what someone means. Agreement, correction, and validation remain separate steps.</p></article>
+      <article class="kb-principle"><h3>People get credit.</h3><p>Ideas retain their origin, contributions, sources, and revision history. A new branch adds to the conversation rather than erasing it.</p></article>
+      <article class="kb-principle"><h3>Validation is not for sale.</h3><p>The public community can remain open while optional memberships support private notebooks and advanced thinking tools. Payment never buys scientific standing or popularity placement.</p></article>
+    </div>
+  </section>
   <!-- Founder purpose (Issue #11 founder correction, 2026-12-18 Pacific) -->
   <section class="section rule-top" id="why-kayyamanu" aria-labelledby="why-kayyamanu-title">
     <div class="wrap">
       <div class="eyebrow">Why Kayyamanu exists · Founder purpose</div>
-      <h2 id="why-kayyamanu-title">The Fifth Corner: a social research community for physics</h2>
+      <h2 id="why-kayyamanu-title">When a brainstorm becomes a research conversation</h2>
       <p class="lede">An open place to share an idea, discover existing work, challenge it, collaborate, and develop it before it is a publication-ready paper.</p>
 
       <div class="cr-grid-2">
@@ -74,7 +240,7 @@
           <p class="cr-kv"><strong>Proposed core line (pending Justin's approval):</strong> “an idea should not have to become a finished academic paper before becoming a conversation.”</p>
         </div>
         <div class="cr-card">
-          <div class="eyebrow">What The Fifth Corner is for</div>
+          <div class="eyebrow">What Kayyamanu Community is for</div>
           <ul class="cr-list">
             <li><strong>Prior art:</strong> discover existing work; related or duplicate suggestions are an invitation to collaborate, not a gatekeeping rejection.</li>
             <li><strong>Challenges:</strong> civil critique of claims, methods, and assumptions.</li>
@@ -208,7 +374,7 @@
   <section class="section rule-top" id="contribute">
     <div class="wrap">
       <div class="eyebrow">Moderated submission workflow · Review-Only Preview</div>
-      <h2>Draft a contribution to The Fifth Corner</h2>
+      <h2>Turn a brainstorm into a research contribution</h2>
       <p class="lede">This composer validates fields locally and generates a structured Markdown/JSON review bundle. <strong>No live public submission endpoint is connected and nothing is auto-published.</strong></p>
 
       <div class="cr-card">
@@ -333,12 +499,13 @@
           <div class="eyebrow">Community Guidelines &amp; Moderation</div>
           <h3>How review works</h3>
           <ul class="cr-list">
+            <li><strong>Topic scope:</strong> science, technology, nature, and questions about how the world works; no partisan campaigning, religious debate, or general-purpose social posting.</li>
             <li><strong>Civil challenge:</strong> critique claims, methods, and assumptions — never people.</li>
             <li><strong>Observation vs. inference:</strong> state what was measured or cited separately from what you infer.</li>
             <li><strong>Disclose AI assistance:</strong> AI agreement is never independent validation.</li>
             <li><strong>Human moderation before display:</strong> submissions enter a pending review queue; declined items receive a clear reason and a revision/appeal path.</li>
             <li><strong>Corrections with chronology:</strong> accepted entries keep dated version notes rather than silent rewrites.</li>
-            <li><strong>Posting ≠ validation:</strong> appearing on The Fifth Corner, or receiving community feedback, does not make a claim confirmed.</li>
+            <li><strong>Posting ≠ validation:</strong> appearing on Kayyamanu Community, or receiving community feedback, does not make a claim confirmed.</li>
             <li><strong>Attribution:</strong> contributors are attributed as they choose (display name or Anonymous), and version history is retained.</li>
           </ul>
         </div>
@@ -352,6 +519,9 @@
                 <tr><th>Capability</th><th>This Prototype</th><th>Planned Production</th></tr>
               </thead>
               <tbody>
+                <tr><td>Brainstorm studio</td><td>Local extractive summary, section/theme suggestions, and editable Web/Pyramid maps</td><td>Optional live AI clarification with user approval before sharing</td></tr>
+                <tr><td>Science sections</td><td>Eight sections plus All Sciences; each idea can carry multiple section tags</td><td>One shared idea record and conversation across every tagged section</td></tr>
+                <tr><td>Connection engine</td><td>Keyword/concept matching over 12 visible on-site and off-site sample records</td><td>Permission-aware community graph plus verified live research retrieval</td></tr>
                 <tr><td>Prior-research lookup</td><td>Client-side normalized DOI/URL/topic search over 4 public seed records</td><td>Static build-time index of approved public records</td></tr>
                 <tr><td>Differing views</td><td>Side-by-side comparison cards with evidence tiers, no voting</td><td>Versioned JSON/Markdown records merged via PR</td></tr>
                 <tr><td>Submissions</td><td>Local-only validation &amp; preview bundle (zero network POST)</td><td>Netlify Forms / Function intake → private moderation queue → human-approved PR</td></tr>
@@ -365,6 +535,6 @@
   </section>
 </main>
 
-<footer class="footer"><div class="wrap"><div class="footer-inner"><div><a href="index.html" aria-label="Kayyamanu introduction" class="brand"><img class="brand-graphic" src="assets/kayyamanu-logo-dark.png" alt="" width="210" height="50"><span class="brand-fallback" aria-hidden="true">KA<b>YY</b>AMANU</span></a><p class="foot-sub">Learning and Questioning Everything. Independent inquiry in motion, measurement, and perspective. Scientific claims remain open to correction.</p></div><div class="footer-links"><a href="method.html">Research method</a><a href="research.html">Research record</a><a href="community.html">The Fifth Corner</a><a href="about.html">About</a></div></div><div class="copyright">© 2026 Justin Gwynn · Kayyamanu · Why, Twice.</div></div></footer>
+<footer class="footer"><div class="wrap"><div class="footer-inner"><div><a href="index.html" aria-label="Kayyamanu introduction" class="brand"><img class="brand-graphic" src="assets/kayyamanu-logo-dark.png" alt="" width="210" height="50"><span class="brand-fallback" aria-hidden="true">KA<b>YY</b>AMANU</span></a><p class="foot-sub">Learning and Questioning Everything. Independent inquiry in motion, measurement, and perspective. Scientific claims remain open to correction.</p></div><div class="footer-links"><a href="method.html">Research method</a><a href="research.html">Research record</a><a href="community.html">Kayyamanu Community</a><a href="about.html">About</a></div></div><div class="copyright">© 2026 Justin Gwynn · Kayyamanu · Why, Twice.</div></div></footer>
 </body>
 </html>
