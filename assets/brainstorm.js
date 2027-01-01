@@ -304,6 +304,7 @@
       const actions = el('div', { class: 'btn-row' });
       const toggle = el('button', { type: 'button', class: added ? 'btn secondary' : 'btn' }, added ? 'Remove thread' : 'Add thread');
       toggle.addEventListener('click', () => {
+        if (window.KayyamanuMetrics) window.KayyamanuMetrics.track(added ? 'connection_thread_removed' : 'connection_thread_added', { source_kind: source.kind, source_type: source.type });
         if (added) state.accepted.delete(source.id);
         else state.accepted.add(source.id);
         renderConnections();
@@ -397,6 +398,9 @@
     state.view = 'web';
     document.querySelectorAll('[data-kb-filter]').forEach((button) => button.setAttribute('aria-pressed', String(button.getAttribute('data-kb-filter') === 'all')));
     renderOutput();
+    if (!state.example && window.KayyamanuMetrics) {
+      window.KayyamanuMetrics.track('brainstorm_generated', { section: state.draft.section, method: 'local_keyword_v1' });
+    }
   }
 
   function loadSample() {
@@ -450,6 +454,7 @@
     link.remove();
     URL.revokeObjectURL(url);
     document.getElementById('kb-export-status').textContent = 'Downloaded a local JSON map. Nothing was published.';
+    if (window.KayyamanuMetrics) window.KayyamanuMetrics.track('brainstorm_exported', { method: 'json' });
   }
 
   async function copyBrief() {
@@ -475,6 +480,7 @@
     try {
       await navigator.clipboard.writeText(lines.join('\n'));
       status.textContent = 'Copied a plain-text brainstorm brief.';
+      if (window.KayyamanuMetrics) window.KayyamanuMetrics.track('brainstorm_brief_copied', { method: 'clipboard' });
     } catch (_) {
       status.textContent = 'Clipboard access is unavailable. Use Download JSON instead.';
     }
@@ -492,6 +498,7 @@
       button.appendChild(el('span', { class: 'kb-card-action' }, 'Brainstorm here →'));
       button.addEventListener('click', () => {
         select.value = section.id;
+        if (window.KayyamanuMetrics) window.KayyamanuMetrics.track('science_section_selected', { section: section.id });
         document.getElementById('brainstorm').scrollIntoView({ behavior: 'smooth', block: 'start' });
         document.getElementById('kb-title').focus({ preventScroll: true });
       });
@@ -510,6 +517,7 @@
     all.appendChild(tags);
     all.addEventListener('click', () => {
       select.value = 'all-sciences';
+      if (window.KayyamanuMetrics) window.KayyamanuMetrics.track('science_section_selected', { section: 'all-sciences' });
       document.getElementById('brainstorm').scrollIntoView({ behavior: 'smooth', block: 'start' });
       document.getElementById('kb-title').focus({ preventScroll: true });
     });
@@ -529,6 +537,7 @@
     document.querySelectorAll('[data-kb-filter]').forEach((button) => {
       button.addEventListener('click', () => {
         state.filter = button.getAttribute('data-kb-filter');
+        if (window.KayyamanuMetrics) window.KayyamanuMetrics.track('connection_filter_selected', { filter: state.filter });
         document.querySelectorAll('[data-kb-filter]').forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
         renderConnections();
       });
@@ -538,6 +547,7 @@
     tabs.forEach((button, index) => {
       button.addEventListener('click', () => {
         state.view = button.getAttribute('data-kb-view');
+        if (window.KayyamanuMetrics) window.KayyamanuMetrics.track('brainstorm_view_changed', { view: state.view });
         syncTabs();
       });
       button.addEventListener('keydown', (event) => {

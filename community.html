@@ -29,6 +29,9 @@
 <script defer src="assets/site.js"></script>
 <script defer src="assets/cinema.js"></script>
 <script defer src="assets/community.js"></script>
+<link rel="stylesheet" href="assets/metrics.css">
+<script defer src="assets/metrics-config.js"></script>
+<script defer src="assets/metrics.js"></script>
 </head>
 <body class="">
 <a class="skip" href="#main">Skip to main content</a>
@@ -38,7 +41,7 @@
     <a class="link-arrow" href="#implementation-status">Implemented vs. Planned</a>
   </div>
 </div>
-<header class="header"><nav class="nav wrap" aria-label="Main navigation"><a class="brand" aria-label="Kayyamanu introduction" href="index.html"><img class="brand-graphic" src="assets/kayyamanu-logo-dark.png" alt="" width="210" height="50"><span class="brand-fallback" aria-hidden="true">KA<b>YY</b>AMANU</span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-navigation">Menu</button><div class="nav-links" id="site-navigation"><a href="home.html">Home</a><a href="perspectives.html">Perspectives</a><a href="gear-theory.html">Gear Theory</a><a href="saturn.html">Saturn</a><a href="research.html">Research</a><a href="community.html" aria-current="page">Kayyamanu Community</a><a href="method.html">Method</a><a href="about.html">About</a></div></nav></header>
+<header class="header"><nav class="nav wrap" aria-label="Main navigation"><a class="brand" aria-label="Kayyamanu introduction" href="index.html"><img class="brand-graphic" src="assets/kayyamanu-logo-dark.png" alt="" width="210" height="50"><span class="brand-fallback" aria-hidden="true">KA<b>YY</b>AMANU</span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-navigation">Menu</button><div class="nav-links" id="site-navigation"><a href="home.html">Home</a><a href="perspectives.html">Perspectives</a><a href="gear-theory.html">Gear Theory</a><a href="saturn.html">Saturn</a><a href="research.html">Research</a><a href="community.html" aria-current="page">Kayyamanu Community</a><a href="method.html">Method</a><a href="about.html">About</a><a href="privacy.html">Privacy</a></div></nav></header>
 
 <main id="main">
   <section class="kb-hero" id="community-home">
@@ -526,6 +529,7 @@
                 <tr><td>Differing views</td><td>Side-by-side comparison cards with evidence tiers, no voting</td><td>Versioned JSON/Markdown records merged via PR</td></tr>
                 <tr><td>Submissions</td><td>Local-only validation &amp; preview bundle (zero network POST)</td><td>Netlify Forms / Function intake → private moderation queue → human-approved PR</td></tr>
                 <tr><td>Anti-abuse &amp; privacy</td><td>No PII collected; safe DOM rendering (<code>textContent</code>)</td><td>Honeypot + Turnstile + rate limits + CSP + no public emails</td></tr>
+                <tr><td>Measurement</td><td>No Google requests with empty IDs; independent opt-ins and revocation</td><td>Consent-gated GA4 and Google Ads conversions without raw idea text; AdSense remains optional and disabled</td></tr>
               </tbody>
             </table>
           </div>
@@ -535,6 +539,6 @@
   </section>
 </main>
 
-<footer class="footer"><div class="wrap"><div class="footer-inner"><div><a href="index.html" aria-label="Kayyamanu introduction" class="brand"><img class="brand-graphic" src="assets/kayyamanu-logo-dark.png" alt="" width="210" height="50"><span class="brand-fallback" aria-hidden="true">KA<b>YY</b>AMANU</span></a><p class="foot-sub">Learning and Questioning Everything. Independent inquiry in motion, measurement, and perspective. Scientific claims remain open to correction.</p></div><div class="footer-links"><a href="method.html">Research method</a><a href="research.html">Research record</a><a href="community.html">Kayyamanu Community</a><a href="about.html">About</a></div></div><div class="copyright">© 2026 Justin Gwynn · Kayyamanu · Why, Twice.</div></div></footer>
+<footer class="footer"><div class="wrap"><div class="footer-inner"><div><a href="index.html" aria-label="Kayyamanu introduction" class="brand"><img class="brand-graphic" src="assets/kayyamanu-logo-dark.png" alt="" width="210" height="50"><span class="brand-fallback" aria-hidden="true">KA<b>YY</b>AMANU</span></a><p class="foot-sub">Learning and Questioning Everything. Independent inquiry in motion, measurement, and perspective. Scientific claims remain open to correction.</p></div><div class="footer-links"><a href="method.html">Research method</a><a href="research.html">Research record</a><a href="community.html">Kayyamanu Community</a><a href="about.html">About</a><a href="privacy.html">Privacy</a></div></div><div class="copyright">© 2026 Justin Gwynn · Kayyamanu · Why, Twice.</div></div></footer>
 </body>
 </html>

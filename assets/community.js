@@ -140,6 +140,9 @@
     if (!container || !status) return;
 
     const hits = searchRecords(query);
+    if (window.KayyamanuMetrics) {
+      window.KayyamanuMetrics.track('research_seed_search', { result_count: hits.length, match_type: String(query || '').trim() ? 'query' : 'browse' });
+    }
     container.textContent = '';
 
     if (!query || !query.trim()) {
@@ -479,6 +482,9 @@
       };
 
       currentBundle = buildPreviewBundle(payload);
+      if (window.KayyamanuMetrics) {
+        window.KayyamanuMetrics.track('research_contribution_preview', { contribution_type: contributionType, evidence_tier: evidenceTier });
+      }
       showingFormat = 'markdown';
 
       if (previewAck) {

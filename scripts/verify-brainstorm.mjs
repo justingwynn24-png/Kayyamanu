@@ -159,8 +159,12 @@ async function run() {
     const { sessionId } = await cdp.send("Target.attachToTarget", { targetId, flatten: true });
     await cdp.send("Page.enable", {}, sessionId);
     await cdp.send("Runtime.enable", {}, sessionId);
-    await cdp.send("Log.enable", {}, sessionId);
+    await cdp.send("Network.enable", {}, sessionId);
     const consoleErrors = [];
+    const googleRequests = [];
+    cdp.on("Network.requestWillBeSent", (params) => {
+      if (/google-analytics\.com|googletagmanager\.com|googleadservices\.com|doubleclick\.net|googlesyndication\.com/.test(params.request.url)) googleRequests.push(params.request.url);
+    });
     cdp.on("Runtime.consoleAPICalled", (params) => {
       if (params.type === "error") consoleErrors.push(params.args.map((arg) => arg.value ?? arg.description ?? "").join(" "));
     });
@@ -171,6 +175,7 @@ async function run() {
 
     for (const viewport of viewports) {
       consoleErrors.length = 0;
+      googleRequests.length = 0;
       await cdp.send("Emulation.setDeviceMetricsOverride", {
         width: viewport.width,
         height: viewport.height,
@@ -198,6 +203,9 @@ async function run() {
 
         record("empty state is hidden after generation", getComputedStyle(document.getElementById("kb-results-empty")).display === "none", getComputedStyle(document.getElementById("kb-results-empty")).display);
 
+        record("empty configuration shows no consent banner", !document.querySelector(".metrics-consent"), "banner absent");
+        record("empty configuration loads no Google tags", document.querySelectorAll("script[data-kayyamanu-google-tag]").length === 0, document.querySelectorAll("script[data-kayyamanu-google-tag]").length);
+
         const initialToggle = document.querySelector(".kb-connection-card.added .btn");
         initialToggle?.click();
         record("removing a thread changes the web", mapNodes() === 3, mapNodes());
@@ -221,6 +229,9 @@ async function run() {
         document.getElementById("kb-brainstorm-form").dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
         record("custom draft replaces example", document.querySelector("#kb-brief h3")?.textContent.startsWith("Voyager") && document.getElementById("kb-example-banner").hidden, document.querySelector("#kb-brief h3")?.textContent);
         record("user markup renders as text", document.querySelectorAll("#kb-brief img").length === 0 && document.querySelector("#kb-brief h3")?.textContent.includes("<img"), "textContent");
+
+        const activationEvents = window.dataLayer.filter((item) => item[0] === "event" && item[1] === "brainstorm_generated");
+        record("activation event excludes draft content", activationEvents.length > 0 && !JSON.stringify(activationEvents).includes("Voyager") && !JSON.stringify(activationEvents).includes("spacecraft trajectories"), JSON.stringify(activationEvents));
 
         let exportedBlob = null;
         const originalObjectURL = URL.createObjectURL;
@@ -269,6 +280,12 @@ async function run() {
         if (!check.pass) failures++;
         console.log((check.pass ? "[PASS] " : "[FAIL] ") + viewport.name + " | " + check.name + (check.evidence ? " | " + check.evidence : ""));
       }
+      if (googleRequests.length) {
+        failures++;
+        console.error("[FAIL]", viewport.name, "unexpected Google requests with empty configuration", googleRequests);
+      } else {
+        console.log("[PASS]", viewport.name, "zero Google requests with empty configuration");
+      }
       if (consoleErrors.length) {
         failures++;
         console.error("[FAIL]", viewport.name, "console errors", consoleErrors);
@@ -279,6 +296,59 @@ async function run() {
         const output = path.join(siteDir, "community-studio-" + viewport.name + ".png");
         fs.writeFileSync(output, Buffer.from(shot.data, "base64"));
         console.log("[SCREENSHOT]", output);
+      }
+    }
+    await cdp.send("Page.addScriptToEvaluateOnNewDocument", {
+      source: "Object.defineProperty(window, 'KAYYAMANU_METRICS', { value: { measurementId: 'G-TEST123', conversions: { brainstorm_generated: 'AW-TEST456/activate', research_contribution_preview: 'AW-TEST456/research' } }, writable: false });"
+    }, sessionId);
+    await cdp.send("Network.setBlockedURLs", { urls: ["*googletagmanager.com/*"] }, sessionId);
+    await cdp.send("Storage.clearDataForOrigin", { origin: "http://127.0.0.1:" + port, storageTypes: "local_storage" }, sessionId);
+    const configuredLoaded = new Promise((resolve) => cdp.on("Page.loadEventFired", resolve));
+    await cdp.send("Page.navigate", { url: "http://127.0.0.1:" + port + "/community.html" }, sessionId);
+    await configuredLoaded;
+    await new Promise((resolve) => setTimeout(resolve, 250));
+    const configuredResult = await cdp.send("Runtime.evaluate", {
+      expression: `(async () => {
+        const checks = [];
+        const record = (name, pass, evidence) => checks.push({ name, pass: Boolean(pass), evidence: String(evidence ?? '') });
+        const tags = () => Array.from(document.querySelectorAll('script[data-kayyamanu-google-tag]')).map((script) => script.dataset.kayyamanuGoogleTag);
+        record('configured banner requires a choice', !document.querySelector('.metrics-consent').hidden, 'visible');
+        record('no Google tag before opt-in', tags().length === 0, tags().join(','));
+        document.querySelector('[data-consent-analytics]').checked = true;
+        document.querySelector('.metrics-consent-actions .btn').click();
+        record('analytics opt-in loads only GA4', tags().includes('G-TEST123') && !tags().includes('AW-TEST456'), tags().join(','));
+        record('analytics consent granted', window.KayyamanuMetrics.getConsent().analytics === true, JSON.stringify(window.KayyamanuMetrics.getConsent()));
+        record('ads remain denied after analytics-only choice', window.KayyamanuMetrics.getConsent().marketing === false, JSON.stringify(window.KayyamanuMetrics.getConsent()));
+        window.KayyamanuMetrics.openSettings();
+        document.querySelector('[data-consent-marketing]').checked = true;
+        document.querySelector('.metrics-consent-actions .btn').click();
+        record('Ads opt-in loads conversion tag', tags().includes('AW-TEST456'), tags().join(','));
+        document.getElementById('kb-title').value = 'Private activation title';
+        document.getElementById('kb-idea').value = 'Private rough idea about DNA assembly and propagation that must never appear in measurement events.';
+        document.getElementById('kb-brainstorm-form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+        const conversions = window.dataLayer.filter((item) => item[0] === 'event' && item[1] === 'brainstorm_generated' && item[2] && item[2].send_to === 'AW-TEST456/activate');
+        record('conversion uses configured send_to', conversions.length === 1, conversions.length);
+        record('conversion excludes private draft text', !JSON.stringify(conversions).includes('Private activation') && !JSON.stringify(conversions).includes('Private rough idea'), JSON.stringify(conversions));
+        const consentCalls = window.dataLayer.filter((item) => item[0] === 'consent' && item[2]);
+        record('personalized advertising always denied', consentCalls.every((item) => item[2].ad_personalization === 'denied'), consentCalls.length);
+        window.KayyamanuMetrics.openSettings();
+        document.querySelector('.metrics-consent-actions .btn.secondary').click();
+        const finalConsent = window.KayyamanuMetrics.getConsent();
+        record('reject all revokes analytics and Ads', finalConsent.analytics === false && finalConsent.marketing === false, JSON.stringify(finalConsent));
+        const lastUpdate = window.dataLayer.filter((item) => item[0] === 'consent' && item[1] === 'update').at(-1);
+        record('revocation propagates denied state', lastUpdate && lastUpdate[2].analytics_storage === 'denied' && lastUpdate[2].ad_storage === 'denied' && lastUpdate[2].ad_user_data === 'denied', JSON.stringify(lastUpdate));
+        return checks;
+      })()`,
+      awaitPromise: true,
+      returnByValue: true
+    }, sessionId);
+    if (configuredResult.exceptionDetails) {
+      failures++;
+      console.error("[FAIL] configured consent browser", configuredResult.exceptionDetails.text, configuredResult.exceptionDetails.exception?.description || "");
+    } else {
+      for (const check of configuredResult.result.value) {
+        if (!check.pass) failures++;
+        console.log((check.pass ? "[PASS] " : "[FAIL] ") + "configured-consent | " + check.name + (check.evidence ? " | " + check.evidence : ""));
       }
     }
   } finally {

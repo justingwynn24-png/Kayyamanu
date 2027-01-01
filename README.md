@@ -12,6 +12,8 @@ It is not a declaration that physics is wrong. The purpose is to learn from esta
 - [Claims register](CLAIMS_REGISTER.yaml)
 - [Kayyamanu Community](community.html) — a shared thinking space for science and unfinished ideas
 - [Brainstorm studio](community.html#brainstorm) — local Web/Pyramid maps and on-site/off-site connection suggestions
+- [Privacy and measurement choices](privacy.html)
+- [Measurement and monetization plan](reviews/measurement-and-monetization.md)
 - [Research notebook](research/)
 - [Experiments](experiments/)
 - [Reviews](reviews/)
@@ -20,7 +22,7 @@ It is not a declaration that physics is wrong. The purpose is to learn from esta
 - [Editorial and website coordination](COORDINATION.md)
 
 ## Run or host
-This static site has no backend, accounts, trackers, external runtime dependencies or required build step. Serve the repository root with any static web host. For Netlify, use the included configuration. The three domain names are intended to resolve to one site; redirects and DNS must be set up at the host.
+This static site requires no backend, accounts, external runtime dependencies, or build step. Tracking and advertising are disabled by default; optional consent-gated GA4 and Google Ads measurement can be configured with public tag IDs. Serve the repository root with any static web host. For Netlify, use the included configuration. The three domain names are intended to resolve to one site; redirects and DNS must be set up at the host.
 
 ## Verify
 

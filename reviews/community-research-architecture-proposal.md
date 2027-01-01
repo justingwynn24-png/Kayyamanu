@@ -17,7 +17,8 @@ The current `community.html` prototype now includes:
 - on-site and off-site connection suggestions over **12 visible sample records**, with source links and explanations;
 - local brief copying and JSON export without publication or network submission;
 - a scope rule excluding partisan politics, religious debate, personal attacks, and general-purpose social posting;
-- a sustainability principle allowing paid private/advanced tools without selling scientific validation or popularity placement.
+- a sustainability principle allowing paid private/advanced tools without selling scientific validation or popularity placement;
+- consent-gated GA4 and Google Ads conversion infrastructure, with no default Google requests and AdSense disabled, documented in `reviews/measurement-and-monetization.md` and `privacy.html`.
 
 This version does **not** provide live AI, live external research retrieval, accounts, public posting, or automated validation. Those capabilities require the backend, privacy, source-verification, and moderation work described below. Live connection discovery must be permission-aware and must distinguish lexical/semantic similarity from scientific agreement.
 
