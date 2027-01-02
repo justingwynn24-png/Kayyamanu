@@ -21,7 +21,7 @@ The recommended launch sequence is **measurement → activation baseline → sma
 - `assets/metrics-config.js` holds public Google tag identifiers. Empty values disable all Google requests and consent prompts.
 - `assets/metrics.js` defaults Consent Mode v2 to denied, offers independent GA4 and Google Ads choices, and loads tags only after the corresponding opt-in.
 - Advertising personalization stays denied. Google Signals and ad-personalization signals are disabled in the site configuration, and ads-data redaction is enabled.
-- Consent is stored only in the visitor's browser under `kayyamanu.metrics.consent.v1` and can be changed or revoked.
+- Consent is stored only in the visitor's browser under `kayyamanu.metrics.consent.v1` and can be changed or revoked. An immediate **Undo rejection** action restores previous choices for 15 seconds.
 - `privacy.html` explains local processing, optional measurement, event parameters, withdrawal, Google products, and membership boundaries.
 - Product events contain no raw titles, rough ideas, revision notes, search queries, display names, contribution text, or exported-file contents.
 - `scripts/verify-brainstorm.mjs` checks default zero-request behavior, independent opt-ins, conversion parameters, content exclusion, and revocation with blocked test IDs.

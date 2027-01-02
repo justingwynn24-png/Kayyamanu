@@ -337,6 +337,13 @@ async function run() {
         record('reject all revokes analytics and Ads', finalConsent.analytics === false && finalConsent.marketing === false, JSON.stringify(finalConsent));
         const lastUpdate = window.dataLayer.filter((item) => item[0] === 'consent' && item[1] === 'update').at(-1);
         record('revocation propagates denied state', lastUpdate && lastUpdate[2].analytics_storage === 'denied' && lastUpdate[2].ad_storage === 'denied' && lastUpdate[2].ad_user_data === 'denied', JSON.stringify(lastUpdate));
+        record('rejection offers immediate undo', !document.querySelector('.metrics-undo').hidden, 'undo visible');
+        document.querySelector('[data-metrics-undo]').click();
+        const restoredConsent = window.KayyamanuMetrics.getConsent();
+        record('undo restores previous choices', restoredConsent.analytics === true && restoredConsent.marketing === true, JSON.stringify(restoredConsent));
+        const restoredUpdate = window.dataLayer.filter((item) => item[0] === 'consent' && item[1] === 'update').at(-1);
+        record('undo propagates restored consent', restoredUpdate && restoredUpdate[2].analytics_storage === 'granted' && restoredUpdate[2].ad_storage === 'granted', JSON.stringify(restoredUpdate));
+        record('undo prompt closes after recovery', document.querySelector('.metrics-undo').hidden, 'undo hidden');
         return checks;
       })()`,
       awaitPromise: true,
