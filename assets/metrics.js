@@ -7,6 +7,9 @@
   const SAFE_KEYS = new Set(['section', 'source_kind', 'source_type', 'view', 'filter', 'method', 'location', 'example', 'result_count', 'match_type', 'contribution_type', 'evidence_tier', 'send_to', 'value', 'currency']);
   let consent = { analytics: false, marketing: false };
   let banner = null;
+  let undoBanner = null;
+  let previousChoice = null;
+  let undoTimer = null;
 
   window.dataLayer = window.dataLayer || [];
   function gtag() {
@@ -115,7 +118,42 @@
     return node;
   }
 
+  function hideUndo() {
+    if (undoTimer) clearTimeout(undoTimer);
+    undoTimer = null;
+    if (undoBanner) undoBanner.hidden = true;
+  }
+
+  function showUndo(choice) {
+    previousChoice = choice;
+    if (!undoBanner) return;
+    undoBanner.hidden = false;
+    if (undoTimer) clearTimeout(undoTimer);
+    undoTimer = setTimeout(hideUndo, 15000);
+  }
+
+  function buildUndoBanner() {
+    undoBanner = make('aside', { class: 'metrics-undo', role: 'status', 'aria-live': 'polite', hidden: '' });
+    undoBanner.appendChild(make('span', null, 'Measurement is off. Was that a mistake?'));
+    const undo = make('button', { type: 'button', class: 'btn', 'data-metrics-undo': '' }, 'Undo rejection');
+    undo.addEventListener('click', () => {
+      consent = previousChoice ? Object.assign({}, previousChoice) : { analytics: false, marketing: false };
+      saveConsent();
+      hideUndo();
+      applyConsent();
+      activateConsentedServices();
+      hideUndo();
+      if (!consent.analytics && !consent.marketing) openSettings();
+    });
+    const dismiss = make('button', { type: 'button', class: 'btn secondary' }, 'Dismiss');
+    dismiss.addEventListener('click', hideUndo);
+    undoBanner.appendChild(undo);
+    undoBanner.appendChild(dismiss);
+    document.body.appendChild(undoBanner);
+  }
+
   function openSettings() {
+    hideUndo();
     if (!banner) return;
     banner.hidden = false;
     const first = banner.querySelector('input');
@@ -162,15 +200,19 @@
         marketing: marketingInput ? marketingInput.checked : false
       };
       saveConsent();
+      hideUndo();
       applyConsent();
       activateConsentedServices();
       closeSettings();
     });
     const reject = make('button', { type: 'button', class: 'btn secondary' }, 'Reject all');
     reject.addEventListener('click', () => {
+      const previous = Object.assign({}, consent);
       consent = { analytics: false, marketing: false };
       saveConsent();
+      hideUndo();
       applyConsent();
+      showUndo(previous);
       closeSettings();
     });
     const privacy = make('a', { class: 'btn secondary', href: 'privacy.html' }, 'Privacy details');
@@ -185,6 +227,7 @@
   function init() {
     if (!anyConfigured()) return;
     buildBanner();
+    buildUndoBanner();
     const hadSavedChoice = readConsent();
     applyConsent();
     activateConsentedServices();
